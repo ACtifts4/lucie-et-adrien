@@ -181,6 +181,16 @@ const pose = new IntersectionObserver(L => L.forEach(x => { if (x.isIntersecting
 poses.forEach(e => { e.classList.add("pose"); pose.observe(e) });
 
 
+/* ── Dentelle du formulaire : la hauteur tombe toujours sur un nombre entier de motifs, le dessin ne change donc jamais ── */
+const lettre = document.querySelector(".lettre");
+const caler = () => {
+  lettre.style.setProperty("--plus", "0px");
+  const d = parseFloat(getComputedStyle(lettre).borderTopWidth), h = lettre.getBoundingClientRect().height - 2 * d;
+  lettre.style.setProperty("--plus", Math.ceil(h / d) * d - h + "px");
+};
+const surLettre = new ResizeObserver(caler);
+[...lettre.children].forEach(e => surLettre.observe(e));
+
 /* ── Bouton flottant : masqué sur l'enveloppe et sur le formulaire ── */
 const etat = {};
 const guet = new IntersectionObserver(L => { L.forEach(x => etat[x.target.id || "pied"] = x.isIntersecting); $("flot").classList.toggle("vu", !Object.values(etat).some(Boolean)) });

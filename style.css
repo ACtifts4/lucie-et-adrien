@@ -313,3 +313,14 @@ footer .signe .script{font-size:clamp(34px,4.600vw,50px);color:#7d5a1c;margin-bo
 
 /* « & » simple, bien lisible */
 .script i,.texte h1 i,.mono i{font-style:normal;font-weight:400}
+
+/* Premiere page en profondeur : lumiere, ombres de feuillage, plans flous */
+.hero{background:#e4e8d6 url(img/fond-large.webp) 50% 50%/cover}
+@media(max-aspect-ratio:1/1){.hero{background-image:url(img/fond-haut.webp)}}
+.branche{filter:drop-shadow(0 14px 14px rgba(40,50,28,.34)) drop-shadow(0 2px 2px rgba(40,50,28,.22))}
+.loin{filter:blur(3px);opacity:.55}
+.env::before{content:"";position:absolute;z-index:-1;left:-7%;right:-7%;bottom:-13%;height:62%;border-radius:50%;background:radial-gradient(closest-side,rgba(40,50,28,.42),rgba(40,50,28,.16) 60%,#0000);filter:blur(10px);pointer-events:none}
+
+/* Complement de hauteur calcule pour la dentelle (app.js) ; hauteur en pixels entiers */
+.lettre{box-sizing:border-box}.lettre::before{inset:4px}
+.lettre>form,.lettre>.merci{margin-bottom:var(--plus,0px)}
