@@ -52,6 +52,7 @@ document.querySelectorAll("[data-photo]").forEach(e => {
 
 /* ── Petit « ouin » de bébé quand on répond non ── */
 const pleurs = new Audio("img/ouin.mp3"); pleurs.preload = "none"; pleurs.volume = .6;
+const froufrou = new Audio("img/confettis.mp3"); froufrou.preload = "none"; froufrou.volume = .7;
 
 /* ── Bande photomaton ── */
 $("cabine").append(...(C.photomaton || ["", "", "", ""]).map(p => p ? el("img", { src: p, alt: "Lucie & Adrien" }) : el("div", { className: "mono", ariaHidden: "true" }, el("span", {}, "L ", el("i", { textContent: "&" }), " A"))));
@@ -93,7 +94,7 @@ function ajouter(focus) {
   bloc.q = { nom: nom.parentNode, vient, dort };
   ote.addEventListener("click", () => { bloc.remove(); ranger(); $("ajout").focus() });
   bloc.addEventListener("input", e => { faute(e.target.closest(".faux"), ""); suite.hidden = val(vient) === "Non"; total() });
-  vient.addEventListener("change", e => { if (e.target.value === "Oui") { pleurs.pause(); coeurs(e.target.parentNode) } else { pleurs.currentTime = 0; pleurs.play().catch(() => {}) } });
+  vient.addEventListener("change", e => { if (e.target.value === "Oui") { pleurs.pause(); froufrou.currentTime = 0; froufrou.play().catch(() => {}); coeurs(e.target.parentNode) } else { froufrou.pause(); pleurs.currentTime = 0; pleurs.play().catch(() => {}) } });
   gens.append(bloc); ranger(); if (focus) nom.focus();
 }
 function ranger() {
@@ -154,7 +155,7 @@ function coeurs(bouton) {
   const forme = new Path2D("M0 9C-5 5-10 1-10-4A5.200 5.200 0 0 1 0-6A5.200 5.200 0 0 1 10-4C10 1 5 5 0 9Z");
   // rouge delave au centre, pigment plus dense au bord, comme une goutte d'aquarelle
   const goutte = (clair, plein, bord) => { const g = c.createRadialGradient(-2.500, -2, .5, 0, 0, 11.500); g.addColorStop(0, clair); g.addColorStop(.55, plein); g.addColorStop(1, bord); return g };
-  const teintes = [["#ffffff", "#fffdfa", "#f8ece6"], ["#ffffff", "#fffaf6", "#f3dfd8"], ["#e59a98", "#cb5a62", "#a83a48"], ["#efb9b3", "#da7d7e", "#bd5560"], ["#d97a7c", "#b84452", "#962f3f"], ["#f6d5cf", "#eaaca8", "#d08484"]].map(t => goutte(...t)), h = (a, b) => a + Math.random() * (b - a);
+  const teintes = [["#ffffff", "#fffdf8", "#efe9da"], ["#ffffff", "#fffbf0", "#eae2cd"], ["#d2595a", "#b32f38", "#8f1f2a"], ["#c64a4b", "#a62a33", "#7f1a25"], ["#ffffff", "#fdf8ea", "#e6dcc2"], ["#cf5450", "#ad3036", "#861d27"]].map(t => goutte(...t)), h = (a, b) => a + Math.random() * (b - a);
   const L = Array.from({ length: W < 600 ? 70 : 120 }, () => {
     const a = h(-Math.PI * .92, -Math.PI * .08), v = h(260, 820);
     return { x: r.left + r.width * h(.2, .8), y: r.top + r.height / 2, vx: Math.cos(a) * v * .75, vy: Math.sin(a) * v, t: h(.6, 1.5), rot: h(-.6, .6), vr: h(-2, 2), ph: h(0, 6.28), bat: h(3, 6), vie: h(2.2, 3.600), c: teintes[Math.floor(Math.random() * teintes.length)] };

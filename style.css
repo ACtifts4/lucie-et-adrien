@@ -46,18 +46,6 @@ a{color:inherit;text-underline-offset:4px}
 .prairie{position:absolute;z-index:5;bottom:-1px;left:50%;width:max(100%,950px);max-width:none;transform:translateX(-50%);pointer-events:none}
 .suite{position:absolute;z-index:6;bottom:14px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;white-space:nowrap;background:var(--papier);border-radius:2px;padding:9px 20px;font-weight:400;text-decoration:none;box-shadow:0 3px 10px rgba(47,58,36,.35);transition:opacity .6s 2.2s}
 .suite svg{width:18px;fill:none;stroke:var(--or);stroke-width:2.5;stroke-linecap:round}
-.ferme body{overflow:hidden;height:100svh}
-.ferme main,.ferme footer,.ferme .flot{display:none}
-.ferme .env{transform:translateY(-20svh)}
-.ferme .carte{transform:translateY(calc(var(--h) - var(--w)*.62))}
-.ferme .texte{visibility:hidden}
-.ferme .rabat{transform:none;z-index:5}
-.ferme .brin{transform:translate(43%,-52%) rotate(-24deg)}
-.ferme .sceau{opacity:1;visibility:visible;transform:none}
-.ferme .sceau:hover{transform:scale(1.05)}
-.ferme .env{cursor:pointer}
-.ferme .intro,.ferme .aide{opacity:1}
-.ferme .suite{opacity:0;visibility:hidden}
 
 /* Compte à rebours */
 .caps{font-size:clamp(15px,1.5vw,19px);letter-spacing:.16em;text-transform:uppercase}
@@ -99,7 +87,7 @@ a{color:inherit;text-underline-offset:4px}
 .rect .photo{left:14.500%;top:16%;width:71%;height:68%}
 .mono{display:grid;place-items:center;container-type:inline-size}
 .mono span{font:400 25cqw/1 var(--script);color:#8a6a28;white-space:nowrap;word-spacing:-.18em}
-.mur{position:relative;isolation:isolate;text-align:center;background:#a5b28e url(img/canson.webp) 0 0/300px;padding-bottom:clamp(150px,17vw,230px);overflow:hidden}
+.mur{position:relative;isolation:isolate;text-align:center;background:#efe3c7 url(img/canson-pierre.webp) 0 0/300px;padding-bottom:clamp(150px,17vw,230px);overflow:hidden}
 .mur::after{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;height:clamp(84px,9vw,130px);background:linear-gradient(#0000 0 14px,#c39a45 14px 16px,#0000 16px),linear-gradient(rgba(60,72,48,.4),#0000 12px),url(img/papier.webp) 0 0/300px;border-top:5px solid #d2ab55;box-shadow:0 -4px 8px rgba(28,36,18,.35)}
 .mur h2,.mur .caps{color:#26301c}
 .cadres{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr) minmax(0,1fr);gap:clamp(16px,3vw,44px);align-items:center;max-width:1040px;margin:26px auto 0}
@@ -175,7 +163,7 @@ footer .script{font-size:clamp(56px,10vw,92px);color:#26301c}
 .mur{padding-top:clamp(56px,7vw,90px)}
 
 /* Save the date */
-.planche{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,rgba(255,253,240,.34),#0000 62%),#a5b28e url(img/canson.webp) 0 0/300px;padding:38px 0;color:#1f2718}
+.planche{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,rgba(255,253,240,.34),#0000 62%),#c4d0b2 url(img/canson-doux.webp) 0 0/300px;padding:38px 0;color:#1f2718}
 .scene{--L:min(100vw,1400px);--u:calc(var(--L)*.0034);position:relative;width:var(--L);height:calc(var(--L)*.6);margin:auto}
 .scene>*{position:absolute}.scene img{max-width:none}
 .scene>img,.e-ab,.branche{filter:drop-shadow(0 1px 1px rgba(38,46,26,.3)) drop-shadow(2px 7px 7px rgba(38,46,26,.22))}
@@ -271,11 +259,12 @@ html:not(.ferme) .etoile:nth-of-type(-n+2){display:none}
 
 /* Ce qui sort de l'enveloppe avec le carton */
 .carte{transition:transform 1.9s cubic-bezier(.3,0,.12,1) .7s}
-.cabine{--a:-10deg;--l:.26;position:absolute;left:calc(var(--w)*(.005 - var(--l)/2));bottom:calc(var(--w)*.33);width:calc(var(--w)*var(--l));height:calc(var(--w)*var(--l)*4.150);padding:calc(var(--w)*.016);display:grid;grid-auto-rows:minmax(0,1fr);gap:calc(var(--w)*.013);background:#fffdf6;box-shadow:0 2px 3px rgba(50,42,24,.3),0 8px 16px -5px rgba(50,42,24,.4);transform-origin:50% 100%;transform:rotate(var(--a));transition:transform 1.8s cubic-bezier(.3,0,.12,1) 1.150s}
+.cabine{--a:-10deg;--l:.26;position:absolute;z-index:4;pointer-events:none;left:calc(var(--w)*(.005 - var(--l)/2));bottom:calc(var(--w)*.13);width:calc(var(--w)*var(--l));height:calc(var(--w)*var(--l)*4.150);padding:calc(var(--w)*.016);display:grid;grid-auto-rows:minmax(0,1fr);gap:calc(var(--w)*.013);background:#fffdf6;box-shadow:0 2px 3px rgba(50,42,24,.3),0 8px 16px -5px rgba(50,42,24,.4);transform-origin:50% 100%;transform:rotate(var(--a))}
+html:not(.ferme) .cabine{animation:photos 2.500s cubic-bezier(.4,0,.2,1) .95s both}
+@keyframes photos{0%{z-index:1;transform:translate(45%,34%) scale(.8)}52%{z-index:1;transform:translate(6%,-46%) rotate(-5deg)}53%{z-index:4}100%{z-index:4;transform:rotate(var(--a))}}
 .cabine>*{width:100%;height:100%;min-height:0;object-fit:cover;background:linear-gradient(150deg,#ebe6d4,#d9d3bb);box-shadow:inset 0 0 0 1px rgba(120,104,60,.18)}
 .cabine>:nth-child(even){background:linear-gradient(150deg,#d6dec6,#bccaa7)}
 .cabine .mono span{font-size:26cqw;color:#7d6124}
-.ferme .cabine{transform:translateY(135%);visibility:hidden}
 .petit{--g:82%;--b:3%;position:absolute;z-index:4;left:var(--g);bottom:var(--b);width:calc(var(--w)*.5);aspect-ratio:1/1.380;display:grid;place-items:center;background:#fffdf6 url(img/papier.webp) 0 0/260px;outline:1px solid #c9a24e;outline-offset:calc(var(--w)*-.016);box-shadow:0 2px 3px rgba(50,42,24,.35),0 10px 20px -5px rgba(50,42,24,.5);transform:rotate(8deg);pointer-events:none}
 html:not(.ferme) .petit{animation:sortie 2.600s cubic-bezier(.4,0,.2,1) 1.250s both}
 @keyframes sortie{0%{z-index:1;transform:translate(-62%,8%) scale(.8)}55%{z-index:1;transform:translate(-14%,-92%) rotate(5deg)}56%{z-index:4}100%{z-index:4;transform:rotate(8deg)}}
@@ -283,22 +272,13 @@ html:not(.ferme) .petit{animation:sortie 2.600s cubic-bezier(.4,0,.2,1) 1.250s b
 .petit p{text-align:center;color:var(--foret);font-size:calc(var(--w)*.036)}
 .petit span{display:block;font:400 calc(var(--w)*.084)/.95 var(--script);margin-bottom:.22em}
 .petit b{font-weight:400;letter-spacing:.06em}
-.ferme .petit{visibility:hidden}
 @media(max-width:760px){.cabine{--a:-4deg;--l:.18;left:calc(var(--w)*(.012 - var(--l)/2))}.petit{--g:64%;--b:-9%;width:calc(var(--w)*.4)}.petit p{font-size:calc(var(--w)*.033)}.petit span{font-size:calc(var(--w)*.069)}}
 
 /* Le sceau reste sur l'enveloppe ouverte */
 .sceau{opacity:1;visibility:visible;width:24%;margin-left:-12%;top:58%;transform:none;transition:top 1s cubic-bezier(.4,0,.2,1) .2s,width 1s .2s,margin 1s .2s,transform .4s;color:inherit}
-.ferme .sceau{width:28%;margin-left:-14%;top:47%}
 
 /* Le mot de la fin */
 footer{background:url(img/or.webp) 50% 0/1000px 300px repeat-x,#f8f2e3 url(img/canson-ivoire.webp) 0 0/300px;color:var(--foret);font-weight:400;padding:clamp(70px,8vw,110px) 24px clamp(200px,21vw,380px)}
-.cire{width:92px;height:auto;margin:0 auto 14px;display:block;filter:drop-shadow(0 3px 4px rgba(47,58,36,.35))}
-footer .hate{font-size:clamp(54px,9vw,104px);color:var(--foret)}
-.doux{max-width:30ch;margin:16px auto 0;font-style:italic;font-size:clamp(20px,2.2vw,25px);line-height:1.45;text-wrap:balance}
-.signe{margin-top:26px}.signe span{display:block}
-footer .signe .script{font-size:clamp(34px,4.600vw,50px);color:#7d5a1c;margin-bottom:6px}
-.fe{position:absolute;z-index:0;--b:clamp(110px,19vw,270px);width:var(--b);height:auto;max-width:none;left:calc(-10px - var(--b)*.755);top:calc(-10px - var(--b)*1.455);scale:-1 1;rotate:146deg;transform-origin:75.500% 97%;filter:drop-shadow(1px 5px 5px rgba(38,46,26,.22))}
-.fe.d{left:auto;right:calc(-10px - var(--b)*.245);scale:none;rotate:216deg}
 
 /* RSVP en belle ecriture */
 .titre-rsvp{font-family:"Petit Formal Script",var(--script);text-align:center;color:#fdf9ee;font-size:clamp(58px,9.500vw,116px);line-height:1.15;margin-bottom:clamp(20px,3vw,34px);text-shadow:0 2px 8px rgba(14,20,8,.45)}
@@ -308,14 +288,13 @@ footer .signe .script{font-size:clamp(34px,4.600vw,50px);color:#7d5a1c;margin-bo
 .c2{--b:clamp(120px,min(23vw,40svh),340px);right:-14px;top:-14px;rotate:180deg}
 /* Petit bouquet qui sort de l'enveloppe */
 .bouquet{position:absolute;width:calc(var(--w)*.82);max-width:none;height:auto;left:calc(var(--w)*.47);bottom:calc(var(--w)*.62);transform-origin:50% 100%;transform:rotate(17deg);transition:transform 1.9s cubic-bezier(.3,0,.12,1) .95s;filter:drop-shadow(0 4px 5px rgba(38,46,26,.25))}
-.ferme .bouquet{transform:translate(-30%,120%);visibility:hidden}
 @media(max-width:760px){.bouquet{width:calc(var(--w)*.66);left:calc(var(--w)*.49);bottom:calc(var(--w)*.42);transform:rotate(12deg)}}
 
 /* « & » simple, bien lisible */
 .script i,.texte h1 i,.mono i{font-style:normal;font-weight:400}
 
 /* Premiere page en profondeur : lumiere, ombres de feuillage, plans flous */
-.hero{background:#e4e8d6 url(img/fond-large.webp) 50% 50%/cover}
+.hero{background:#f7f0e2 url(img/fond-large.webp) 50% 50%/cover}
 @media(max-aspect-ratio:1/1){.hero{background-image:url(img/fond-haut.webp)}}
 .branche{filter:drop-shadow(0 14px 14px rgba(40,50,28,.34)) drop-shadow(0 2px 2px rgba(40,50,28,.22))}
 .loin{filter:blur(3px);opacity:.55}
@@ -324,3 +303,54 @@ footer .signe .script{font-size:clamp(34px,4.600vw,50px);color:#7d5a1c;margin-bo
 /* Complement de hauteur calcule pour la dentelle (app.js) ; hauteur en pixels entiers */
 .lettre{box-sizing:border-box}.lettre::before{inset:4px}
 .lettre>form,.lettre>.merci{margin-bottom:var(--plus,0px)}
+
+/* Etiquette de la cle : elle se balance puis s'arrete */
+.etq{transform-origin:240px 139px}
+.cle.la .etq{animation:etiquette 3.600s ease-in-out .35s both}
+@keyframes etiquette{0%{transform:rotate(-15deg)}16%{transform:rotate(11deg)}32%{transform:rotate(-7.500deg)}48%{transform:rotate(4.800deg)}64%{transform:rotate(-2.600deg)}80%{transform:rotate(1.200deg)}100%{transform:none}}
+
+/* Le mot de la fin : une vraie carte posee sur la page */
+footer{background:#f8f2e3 url(img/canson-ivoire.webp) 0 0/300px;padding:clamp(80px,9vw,130px) 24px clamp(190px,20vw,330px)}
+.mot{position:relative;z-index:1;width:min(640px,100%);margin:auto;padding:clamp(54px,8vw,84px) clamp(20px,6vw,64px) clamp(58px,8vw,80px);background:#fffdf6 url(img/papier.webp) 0 0/300px;outline:1px solid #c9a24e;outline-offset:-13px;box-shadow:0 2px 3px rgba(50,42,24,.25),0 22px 34px -14px rgba(50,42,24,.42);transform:rotate(-1.600deg)}
+footer .hate{font-size:clamp(46px,8vw,80px);line-height:1.05;color:var(--foret)}
+.doux{max-width:26ch;margin:14px auto 0;font-style:italic;font-size:clamp(20px,2.2vw,24px);line-height:1.45;text-wrap:balance}
+.signe{margin-top:22px}.signe span{display:block}
+footer .signe .script{font-size:clamp(32px,4.400vw,44px);color:#7d5a1c;margin-bottom:6px}
+.fleurs{position:absolute;width:clamp(150px,27vw,310px);max-width:none;height:auto;left:clamp(-150px,-11vw,-22px);bottom:clamp(-110px,-8vw,-56px);filter:drop-shadow(0 9px 9px rgba(40,50,28,.3));pointer-events:none}
+.cire{position:absolute;right:clamp(4px,3vw,30px);bottom:-34px;width:clamp(78px,10vw,104px);height:auto;transform:rotate(9deg);filter:drop-shadow(0 4px 4px rgba(47,58,36,.4))}
+.toutou{position:absolute;z-index:2;right:max(7vw,50% - 560px);bottom:10px;width:clamp(84px,10.500vw,150px);height:auto;filter:drop-shadow(0 5px 5px rgba(40,50,28,.3))}
+
+/* Gypsophile legere derriere le carton, elle monte avec lui */
+.gy{position:absolute;max-width:none;height:auto;width:calc(var(--w)*.86);right:calc(100% - var(--w)*.43);bottom:calc(var(--h)*.5);transform-origin:99% 99%;opacity:.72;transition:transform 2s cubic-bezier(.3,0,.12,1) .8s}
+.gy1{transform:rotate(-6deg)}
+.gy2{transform:scaleX(-1) rotate(4deg)}
+.gy3{width:calc(var(--w)*.74);bottom:calc(var(--h)*.6);transform:rotate(38deg);opacity:.6}
+footer .hate{font-size:clamp(38px,7vw,70px)}
+
+/* Enveloppe fermee */
+.ferme body{overflow:hidden;height:100svh}
+.ferme main,.ferme footer,.ferme .flot{display:none}
+.ferme .env{transform:translateY(-20svh)}
+.ferme .carte{transform:translateY(calc(var(--h) - var(--w)*.62))}
+.ferme .texte{visibility:hidden}
+.ferme .rabat{transform:none;z-index:5}
+.ferme .brin{transform:translate(43%,-52%) rotate(-24deg)}
+.ferme .sceau{opacity:1;visibility:visible;transform:none}
+.ferme .sceau:hover{transform:scale(1.05)}
+.ferme .env{cursor:pointer}
+.ferme .intro,.ferme .aide{opacity:1}
+.ferme .suite{opacity:0;visibility:hidden}
+.ferme .sceau{width:28%;margin-left:-14%;top:47%}
+.ferme .cabine,.ferme .petit{visibility:hidden}
+.ferme .bouquet{transform:translate(-30%,120%);visibility:hidden}
+
+/* La cle surgit, puis son etiquette se balance */
+.cle.pose{translate:none;transition:opacity .3s}
+.cle.la svg{animation:surgit .85s cubic-bezier(.3,.9,.4,1) both}
+@keyframes surgit{0%{transform:scale(.35) rotate(-10deg)}55%{transform:scale(1.09) rotate(3deg)}78%{transform:scale(.97) rotate(-1deg)}100%{transform:none}}
+.cle.la .etq{animation-delay:.8s;animation-fill-mode:none}
+@keyframes etiquette{0%{transform:none}10%{transform:rotate(-14deg)}25%{transform:rotate(11deg)}40%{transform:rotate(-8deg)}55%{transform:rotate(5deg)}70%{transform:rotate(-2.800deg)}85%{transform:rotate(1.200deg)}100%{transform:none}}
+.gy{width:calc(var(--w)*1.18);opacity:.8;bottom:calc(var(--h)*.56);filter:brightness(.9) saturate(1.15)}
+.gy1{transform:rotate(4deg)}.gy2{transform:scaleX(-1) rotate(7deg)}.gy3{width:calc(var(--w)*1.02);transform:rotate(40deg);opacity:.65;bottom:calc(var(--h)*.6)}
+.toutou{z-index:4;bottom:4px;width:clamp(92px,11vw,158px)}
+.ferme .gy{transform:translateY(130%) scale(.5);visibility:hidden}
