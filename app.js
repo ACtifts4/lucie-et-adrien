@@ -52,6 +52,7 @@ document.querySelectorAll("[data-photo]").forEach(e => {
 
 /* ── Lieu, horaires, prix ── */
 if (ou) {
+if (C.histoire) $("recit").textContent = C.histoire;
   $("txtLieu").replaceChildren(...(C.lieu ? [el("strong", { textContent: C.lieu })] : []), C.adresse || "L’adresse exacte arrive bientôt, sur cette page.");
   if (C.adresse) { $("carte").hidden = false; $("carte").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(ou) }
 }
@@ -137,7 +138,7 @@ function merci(P) {
 $("modif").addEventListener("click", () => { $("merci").hidden = true; $("form").hidden = false; $("rsvp").scrollIntoView() });
 
 /* ── Mouvement : chaque élément se pose quand il arrive à l'écran ── */
-const poses = document.querySelectorAll(".save,.e-ph,.e-va,.e-to,.e-ch,.e-ab,.e-bu,.jour li,.cadres .cadre,.lieu>div,.cle,.nappe");
+const poses = document.querySelectorAll(".save,.e-ph,.e-va,.e-ch,.e-ab,.e-bu,.recit,.jour li,.cadres .cadre,.lieu>div,.cle,.nappe");
 const pose = new IntersectionObserver(L => L.forEach(x => { if (x.isIntersecting) { x.target.classList.add("la"); pose.unobserve(x.target) } }), { threshold: .15 });
 poses.forEach(e => { e.classList.add("pose"); pose.observe(e) });
 

@@ -55,24 +55,41 @@
     <button class="sceau" id="ouvrir" type="button" aria-label="Ouvrir l'invitation"><img src="img/sceau.webp" alt="" width="420" height="420"></button>
   </div>
   <p class="aide caps">Touchez le sceau pour ouvrir</p>
-  <a class="suite" href="#planche">Découvrir la suite<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a>
+  <a class="suite" href="#nous">Découvrir la suite<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a>
 </header>
 
 <main id="contenu">
+
+<section class="mur" id="nous" aria-labelledby="tNous">
+  <p class="caps">Notre histoire</p>
+  <h2 id="tNous" class="script">Lucie <i>et</i> Adrien</h2>
+  <p class="recit" id="recit">Au bout de cinq ans ensemble, nous avons décidé de nous marier. Et ce grand jour, c’est avec vous que nous voulons le vivre.</p>
+  <div class="cadres">
+    <div class="cadre rect" data-photo="1"></div>
+    <div class="cadre ovale" data-photo="2"></div>
+    <div class="cadre rect" data-photo="3"></div>
+  </div>
+  <img class="vase g" src="img/vase.webp" alt="" width="675" height="900" loading="lazy">
+  <img class="vase d" src="img/vase.webp" alt="" width="675" height="900" loading="lazy">
+</section>
+
 <section class="planche" id="planche" aria-labelledby="tSave">
+  <i class="bande h"></i>
   <div class="scene">
-    <img class="e-eu vent" src="img/eucalyptus.webp" alt="" width="450" height="675">
-    <img class="e-ra vent" src="img/rameau.webp" alt="" width="450" height="675">
     <img class="e-bu" src="img/buisson.webp" alt="" width="850" height="450">
-    <div class="save"><img src="img/cadre-blanc.webp" alt="" width="1000" height="1340">
-      <div><h2 id="tSave" class="script">Save the date</h2><p class="script">Lucie <i>et</i> Adrien</p><p class="num" data-date="court">08.07.2028</p></div></div>
+    <img class="e-bu d" src="img/buisson.webp" alt="" width="850" height="450">
     <div class="cadre ovale e-ph" data-photo="0"></div>
+    <div class="save">
+      <img class="tour" src="img/cadre-blanc.webp" alt="" width="1000" height="1340">
+      <div class="mots"><h2 id="tSave" class="script">Save the date</h2><p class="script">Lucie <i>et</i> Adrien</p><p class="num" data-date="court">08.07.2028</p></div>
+      <div class="fl bas"><img class="g1 vent" src="img/gypso.webp" alt="" width="935" height="825"><img class="g2 vent" src="img/gypso.webp" alt="" width="935" height="825"><img class="u1 vent" src="img/eucalyptus.webp" alt="" width="450" height="675"><img class="r1 vent" src="img/rameau.webp" alt="" width="450" height="675"><img class="u2 vent" src="img/eucalyptus.webp" alt="" width="450" height="675"><img class="t2" src="img/tournesol.webp" alt="" width="405" height="405"><img class="t3" src="img/tournesol.webp" alt="" width="405" height="405"><img class="t1" src="img/tournesol.webp" alt="" width="405" height="405"></div>
+      <div class="fl haut"><img class="g1 vent" src="img/gypso.webp" alt="" width="935" height="825"><img class="u1 vent" src="img/eucalyptus.webp" alt="" width="450" height="675"><img class="r1 vent" src="img/rameau.webp" alt="" width="450" height="675"><img class="t2" src="img/tournesol.webp" alt="" width="405" height="405"></div>
+    </div>
     <img class="e-va" src="img/vase.webp" alt="" width="675" height="900">
-    <img class="e-to" src="img/tournesol.webp" alt="" width="405" height="405">
     <img class="e-ch" src="img/chien.webp" alt="Un Cavalier King Charles" width="410" height="540">
     <span class="e-ab"><img src="img/abeille.webp" alt="" width="210" height="180"></span>
   </div>
-  <img class="e-gy vent" src="img/gypso.webp" alt="" width="935" height="825">
+  <img class="prairie" src="img/prairie.webp" alt="" width="2000" height="350">
   <i class="bande b"></i>
 </section>
 
@@ -89,11 +106,11 @@
 </section>
 
 <section class="lieu" id="lieu" aria-label="Quand et où">
-  <i class="bande h"></i><i class="bande b"></i>
+  <figure class="chateau"><i class="bande h"></i><img src="img/chateau.webp" alt="Le château, peint à l’aquarelle" width="1600" height="1067" loading="lazy"><i class="bande b"></i></figure>
+  <i class="bande b"></i>
   <div><p class="caps">Quand</p><h2 class="script" data-date="jour">samedi</h2>
     <p><span data-date="num">8 juillet</span> <span data-date="an">2028</span></p>
     <p class="agenda"><a id="gcal" class="pt" href="#" target="_blank" rel="noopener">Google Agenda</a><button type="button" class="pt" id="ics">Calendrier iPhone</button></p></div>
-  <div class="cadre ovale"><img class="photo" src="img/chateau.webp" alt="Le château, peint à l’aquarelle"><img class="bord" src="img/cadre-ovale.webp" alt="" width="600" height="780"></div>
   <div><p class="caps">Où</p><h2 class="script">au château</h2>
     <p id="txtLieu">L’adresse exacte arrive bientôt, sur cette page.</p>
     <p class="agenda"><a id="carte" class="pt" href="#" target="_blank" rel="noopener" hidden>Voir la carte</a></p></div>
@@ -110,19 +127,6 @@
   </ol>
   <p class="note" id="noteH">Les horaires seront ajoutés ici dès qu’ils seront fixés.</p>
 </section>
-
-<section class="mur" id="nous" aria-labelledby="tNous">
-  <p class="caps">Les amoureux</p>
-  <h2 id="tNous" class="script">Lucie <i>et</i> Adrien</h2>
-  <div class="cadres">
-    <div class="cadre rect" data-photo="1"></div>
-    <div class="cadre ovale" data-photo="2"></div>
-    <div class="cadre rect" data-photo="3"></div>
-  </div>
-  <img class="vase g" src="img/vase.webp" alt="" width="675" height="900" loading="lazy">
-  <img class="vase d" src="img/vase.webp" alt="" width="675" height="900" loading="lazy">
-</section>
-
 
 <section class="dormir" id="dormir" aria-labelledby="tDormir">
   <div class="cle">
