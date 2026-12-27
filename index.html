@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mariage de Lucie &amp; Adrien</title>
-<meta name="claude:search" content="Faire-part de mariage en ligne, vert sauge, ivoire et or, décor champêtre à l'aquarelle. On touche un sceau de cire pour ouvrir l'enveloppe, puis on trouve la date, un compte à rebours, le lieu, le programme, la nuit sur place et un formulaire de réponse. Invitation digitale, save the date, RSVP.">
+<meta name="claude:search" content="Faire-part de mariage en ligne, vert sauge, ivoire et or, décor champêtre et vintage à l'aquarelle, enveloppe en papier gaufré et cadres dorés. On touche un sceau de cire pour ouvrir l'enveloppe, puis on trouve la date, un compte à rebours, le lieu, le programme, la nuit sur place et un formulaire de réponse. Invitation digitale, save the date, RSVP.">
 <meta name="description" content="Vous êtes invités ! La date, le lieu et votre réponse, tout est ici.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Mariage de Lucie &amp; Adrien">
@@ -24,14 +24,17 @@
 <body>
 
 <header class="hero" id="accueil">
-  <img class="glycine" src="img/glycine.webp" alt="" width="1600" height="650">
+  <img class="guirlande" src="img/guirlande.webp" alt="" width="1600" height="500">
+  <img class="vase g" src="img/vase.webp" alt="" width="675" height="900">
+  <img class="vase d" src="img/vase.webp" alt="" width="675" height="900">
   <div class="intro"><p class="script">Une lettre pour vous</p></div>
 
   <div class="env">
     <div class="dos"></div>
     <div class="slot"><div class="carte">
       <svg viewBox="0 0 480 860" preserveAspectRatio="none" aria-hidden="true">
-        <path id="forme" d="M14 112C58 112 92 92 96 50C142 56 178 46 202 22Q240-8 278 22C302 46 338 56 384 50C388 92 422 112 466 112V870H14Z" fill="#fdfaf2"/>
+        <defs><pattern id="pap" width="200" height="200" patternUnits="userSpaceOnUse"><image href="img/papier.webp" width="200" height="200"/></pattern></defs>
+        <path d="M14 112C58 112 92 92 96 50C142 56 178 46 202 22Q240-8 278 22C302 46 338 56 384 50C388 92 422 112 466 112V870H14Z" fill="url(#pap)"/>
         <path d="M28 124C70 121 104 98 108 63C150 67 186 56 210 32Q240 8 270 32C294 56 330 67 372 63C376 98 410 121 452 124V870H28Z" fill="none" stroke="#b8923f" stroke-width="1.6"/>
       </svg>
       <div class="texte">
@@ -41,41 +44,22 @@
       </div>
       <img class="vue" src="img/chateau-aquarelle.webp" alt="" width="1600" height="1067">
     </div></div>
-    <svg class="poche" viewBox="0 0 600 396" aria-hidden="true">
-      <defs>
-        <linearGradient id="pg" x1="0" x2="1"><stop offset="0" stop-color="#8b9b74"/><stop offset="1" stop-color="#97a780"/></linearGradient>
-        <linearGradient id="pd" x1="1" x2="0"><stop offset="0" stop-color="#7f8f69"/><stop offset="1" stop-color="#8d9d77"/></linearGradient>
-        <linearGradient id="pb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a3b28c"/><stop offset="1" stop-color="#8fa079"/></linearGradient>
-        <filter id="om" x="-5%" y="-10%" width="110%" height="120%"><feDropShadow dx="0" dy="-2" stdDeviation="5" flood-color="#2f3a24" flood-opacity=".38"/></filter>
-      </defs>
-      <path d="M0 8Q0 0 9 6L330 236L12 392Q0 396 0 384Z" fill="url(#pg)"/>
-      <path d="M600 8Q600 0 591 6L270 236L588 392Q600 396 600 384Z" fill="url(#pd)"/>
-      <path d="M4 390L276 194Q300 178 324 194L596 390Q594 396 586 396H14Q6 396 4 390Z" fill="url(#pb)" filter="url(#om)"/>
-      <path d="M14 388L280 199Q300 186 320 199L586 388" fill="none" stroke="#c4a254" stroke-width="1.3" opacity=".75"/>
-    </svg>
+    <img class="poche" src="img/env-poche.webp" alt="" width="1100" height="726">
     <div class="rabat">
-      <svg class="ext" viewBox="0 0 600 270" aria-hidden="true">
-        <defs><linearGradient id="re" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9dac86"/><stop offset="1" stop-color="#b0be9a"/></linearGradient></defs>
-        <path d="M8 0H592Q602 3 592 11L326 250Q300 272 274 250L8 11Q-2 3 8 0Z" fill="url(#re)"/>
-        <path d="M30 14L280 239Q300 256 320 239L570 14" fill="none" stroke="#c4a254" stroke-width="1.5"/>
-      </svg>
-      <svg class="int" viewBox="0 0 600 270" aria-hidden="true">
-        <defs><clipPath id="ci"><path d="M34 270L282 42Q300 28 318 42L566 270Z"/></clipPath></defs>
-        <path d="M8 270H592Q602 267 592 259L326 20Q300-2 274 20L8 259Q-2 267 8 270Z" fill="#8c9c76"/>
-        <image href="img/chateau.webp" x="20" y="-78" width="560" height="374" clip-path="url(#ci)" preserveAspectRatio="xMidYMid slice"/>
-        <path d="M34 270L282 42Q300 28 318 42L566 270" fill="none" stroke="#c4a254" stroke-width="2"/>
-      </svg>
+      <img class="ext" src="img/env-rabat.webp" alt="" width="1100" height="495">
+      <img class="int" src="img/env-doublure.webp" alt="" width="1100" height="495">
     </div>
-    <img class="bouquet" src="img/bouquet.webp" alt="" width="825" height="935">
+    <img class="bouquet" src="img/bouquet.webp" alt="" width="825" height="880">
     <button class="sceau" id="ouvrir" type="button" aria-label="Ouvrir l'invitation"><img src="img/sceau.webp" alt="" width="420" height="420"></button>
   </div>
   <p class="aide">Touchez le sceau pour l’ouvrir</p>
-  <img class="prairie" src="img/prairie.webp" alt="" width="2000" height="450">
+  <img class="prairie" src="img/prairie.webp" alt="" width="2000" height="400">
   <a class="suite" href="#compte">Découvrir la suite<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a>
 </header>
 
 <main id="contenu">
 <section class="compte" id="compte" aria-labelledby="tCompte">
+  <i class="bande h"></i><i class="bande b"></i>
   <h2 id="tCompte" class="script">Le compte à rebours</h2>
   <div class="chiffres" id="chiffres" role="timer">
     <div><b id="cJ">–</b><span>jours</span></div>
@@ -88,10 +72,22 @@
 </section>
 
 <section class="lieu" id="lieu" aria-labelledby="tLieu">
+  <div class="cadre ovale medaillon" data-photo="0"></div>
   <h2 id="tLieu" class="script">Rendez-vous au château</h2>
   <img src="img/chateau-aquarelle.webp" width="1600" height="1067" loading="lazy" alt="Aquarelle du château : une tour ronde au toit d’ardoise, des volets rouges et un grand saule pleureur">
   <p id="txtLieu">L’adresse exacte arrive bientôt, sur cette page.</p>
   <a class="bouton" id="carte" hidden target="_blank" rel="noopener">Voir l’itinéraire</a>
+</section>
+
+<section class="mur" id="nous" aria-labelledby="tNous">
+  <h2 id="tNous" class="script">Lucie &amp; Adrien</h2>
+  <div class="cadres">
+    <div class="cadre rect" data-photo="1"></div>
+    <div class="cadre ovale" data-photo="2"></div>
+    <div class="cadre rect" data-photo="3"></div>
+  </div>
+  <img class="vase g" src="img/vase.webp" alt="" width="675" height="900" loading="lazy">
+  <img class="vase d" src="img/vase.webp" alt="" width="675" height="900" loading="lazy">
 </section>
 
 <section class="jour" id="programme" aria-labelledby="tJour">
@@ -126,10 +122,12 @@
 
 <section class="rsvp" id="rsvp" aria-labelledby="tRsvp">
   <div class="lettre">
-    <img class="coin" src="img/bouquet.webp" alt="" width="825" height="935" loading="lazy">
+    <div class="timbre" aria-hidden="true"><img src="img/chateau.webp" alt="" width="1600" height="1067" loading="lazy"><b>L &amp; A</b><span data-date="an">2028</span></div>
+    <svg class="cachet" viewBox="0 0 200 110" aria-hidden="true"><g fill="none" stroke="#3c4830" stroke-width="2.200"><circle cx="54" cy="55" r="46"/><circle cx="54" cy="55" r="31"/><path d="M98 30q12-9 25 0t25 0 25 0 25 0M102 47q12-9 25 0t25 0 25 0 20 0M102 64q12-9 25 0t25 0 25 0 20 0M98 81q12-9 25 0t25 0 25 0 25 0"/></g><text x="54" y="53" text-anchor="middle" font-size="17" font-weight="700" fill="#3c4830" id="cachet1">8 juil.</text><text x="54" y="70" text-anchor="middle" font-size="16" font-weight="700" fill="#3c4830" data-date="an">2028</text></svg>
+    <img class="coin" src="img/bouquet.webp" alt="" width="825" height="880" loading="lazy">
     <form id="form" novalidate>
       <h2 id="tRsvp" class="script">Serez-vous des nôtres ?</h2>
-      <p class="chapo">Une seule réponse suffit pour toute la famille : ajoutez chaque personne ici.<span id="avant"></span></p>
+      <p class="chapo">Une seule réponse suffit pour toute la famille.<span id="avant"></span></p>
       <div id="gens"></div>
       <button type="button" class="ajout" id="ajout">+ Ajouter une personne</button>
       <label class="champ" for="mot">Un petit mot pour nous <small>facultatif</small><textarea id="mot" rows="3" maxlength="1000"></textarea></label>
@@ -151,8 +149,9 @@
 <footer>
   <p class="script">Lucie &amp; Adrien</p>
   <p data-date="long">samedi 8 juillet 2028</p>
+  <img class="chien" src="img/chien.webp" alt="Un Cavalier King Charles assis dans la gypsophile" width="410" height="540" loading="lazy">
   <img class="abeille" src="img/abeille.webp" alt="" width="210" height="180" loading="lazy">
-  <img class="prairie" src="img/prairie.webp" alt="" width="2000" height="450" loading="lazy">
+  <img class="prairie" src="img/prairie.webp" alt="" width="2000" height="400" loading="lazy">
 </footer>
 <a class="flot" id="flot" href="#rsvp">Répondre</a>
 

@@ -41,6 +41,16 @@ $("ics").addEventListener("click", () => {
   el("a", { href: u, download: "mariage-lucie-adrien.ics" }).click(); setTimeout(() => URL.revokeObjectURL(u), 5000);
 });
 
+$("cachet1").textContent = f({ day: "numeric", month: "short" });
+
+/* ── Cadres dorés ── */
+document.querySelectorAll("[data-photo]").forEach(e => {
+  const p = (C.photos || [])[e.dataset.photo], o = e.classList.contains("ovale");
+  e.append(p ? el("img", { className: "photo", src: p, alt: "Lucie et Adrien", loading: "lazy" })
+             : el("div", { className: "photo mono", ariaHidden: "true" }, el("span", { textContent: "L & A" })),
+    el("img", { className: "bord", src: `img/cadre-${o ? "ovale" : "rect"}.webp`, alt: "", width: o ? 600 : 660, height: o ? 780 : 600 }));
+});
+
 /* ── Lieu, horaires, prix ── */
 if (ou) {
   $("txtLieu").replaceChildren(...(C.lieu ? [el("strong", { textContent: C.lieu })] : []), C.adresse || "L’adresse exacte arrive bientôt, sur cette page.");
