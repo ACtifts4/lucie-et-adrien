@@ -18,9 +18,10 @@ window.MARIAGE = {
 
   // Vos photos dans les cadres dorés. Mettez-les dans le dossier img/,
   // puis écrivez leur nom, ex. "img/nous-1.jpg". Vide = votre monogramme.
-  // Ordre : médaillon sous le compte à rebours, puis les 3 cadres du mur
-  // (gauche, ovale du milieu, droite).
-  photos: ["", "", "", ""],
+  // Ordre : 1 = cadre de la première page + médaillon, 2-3-4 = cadres du mur
+  // (gauche, ovale du milieu, droite), 5-6 = les deux photos glissées dans
+  // l'enveloppe (vide = le chien et le château).
+  photos: ["", "", "", "", "", ""],
 
   // Date limite de réponse, ex. "1er mai 2028". Vide = rien ne s'affiche.
   repondreAvant: "",

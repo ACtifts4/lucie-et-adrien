@@ -33,7 +33,7 @@ function compte() {
 tic = setInterval(compte, 1000); compte();
 
 const brut = d => `${d.getFullYear()}${p2(d.getMonth() + 1)}${p2(d.getDate())}`, deb = brut(jour), fin = brut(new Date(A, M - 1, J + 1));
-const titre = "Mariage de Lucie & Adrien", ou = [C.lieu, C.adresse].filter(Boolean).join(", ");
+const titre = "Mariage de Lucie et Adrien", ou = [C.lieu, C.adresse].filter(Boolean).join(", ");
 $("gcal").href = "https://calendar.google.com/calendar/render?" + new URLSearchParams({ action: "TEMPLATE", text: titre, dates: `${deb}/${fin}`, location: ou });
 $("ics").addEventListener("click", () => {
   const t = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Mariage//FR", "BEGIN:VEVENT", `UID:mariage-${deb}@lucie-adrien`, `DTSTAMP:${deb}T000000Z`, `DTSTART;VALUE=DATE:${deb}`, `DTEND;VALUE=DATE:${fin}`, "SUMMARY:" + titre, "LOCATION:" + ou.replace(/([,;\\])/g, "\\$1"), "END:VEVENT", "END:VCALENDAR", ""].join("\r\n");
@@ -47,9 +47,11 @@ $("cachet1").textContent = f({ day: "numeric", month: "short" });
 document.querySelectorAll("[data-photo]").forEach(e => {
   const p = (C.photos || [])[e.dataset.photo], o = e.classList.contains("ovale");
   e.append(p ? el("img", { className: "photo", src: p, alt: "Lucie et Adrien", loading: "lazy" })
-             : el("div", { className: "photo mono", ariaHidden: "true" }, el("span", { textContent: "L & A" })),
+             : el("div", { className: "photo mono", ariaHidden: "true" }, el("span", {}, "L ", el("i", { textContent: "et" }), " A")),
     el("img", { className: "bord", src: `img/cadre-${o ? "ovale" : "rect"}.webp`, alt: "", width: o ? 600 : 660, height: o ? 780 : 600 }));
 });
+
+document.querySelectorAll("[data-pola]").forEach(e => { const p = (C.photos || [])[e.dataset.pola]; if (p) { e.src = p; e.alt = "Lucie et Adrien"; e.className = "vraie" } });
 
 /* ── Lieu, horaires, prix ── */
 if (ou) {
