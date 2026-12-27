@@ -41,6 +41,7 @@ $("ics").addEventListener("click", () => {
   el("a", { href: u, download: "mariage-lucie-adrien.ics" }).click(); setTimeout(() => URL.revokeObjectURL(u), 5000);
 });
 
+$("cachet1").textContent = f({ day: "numeric", month: "short" });
 
 /* ── Cadres dorés ── */
 document.querySelectorAll("[data-photo]").forEach(e => {
@@ -52,7 +53,7 @@ document.querySelectorAll("[data-photo]").forEach(e => {
 
 /* ── Lieu, horaires, prix ── */
 if (ou) {
-  $("txtLieu").replaceChildren(...(C.lieu ? [el("strong", { textContent: C.lieu })] : []), C.adresse || "On vous donne l’adresse ici très bientôt.");
+  $("txtLieu").replaceChildren(...(C.lieu ? [el("strong", { textContent: C.lieu })] : []), C.adresse || "L’adresse exacte arrive bientôt, sur cette page.");
   if (C.adresse) { $("carte").hidden = false; $("carte").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(ou) }
 }
 document.querySelectorAll("[data-h]").forEach(e => { e.textContent = C.heures[e.dataset.h] || ""; e.hidden = !e.textContent });
@@ -73,11 +74,11 @@ function question(texte, type, nom, choix, deux) {
 }
 function ajouter(focus) {
   const k = "p" + (++n), nom = el("input", { id: k + "-nom", autocomplete: n === 1 ? "name" : "off", maxLength: 100 });
-  const vient = question("Vous venez ?", "radio", k + "-vient", [["Oui", "Oui !"], ["Non", "Non, snif"]], true);
-  const dort = question("Vous dormez sur place ?", "radio", k + "-dort", [["Oui", `Oui (${C.prixNuit} € la nuit)`], ["Non", "Non"]], true);
-  const regime = question("Un régime alimentaire particulier ?", "checkbox", k + "-regime", REG.map(r => [r, r]));
+  const vient = question("Vous venez\u00a0?", "radio", k + "-vient", [["Oui", "Oui, avec joie"], ["Non", "Non, hélas"]], true);
+  const dort = question("Vous dormez sur place\u00a0?", "radio", k + "-dort", [["Oui", `Oui (${C.prixNuit} € la nuit)`], ["Non", "Non"]], true);
+  const regime = question("Un régime alimentaire particulier\u00a0?", "checkbox", k + "-regime", REG.map(r => [r, r]));
   const all = el("input", { id: k + "-all", maxLength: 300, placeholder: "Arachides, fruits de mer…" });
-  const suite = el("div", { hidden: true }, dort, regime, el("label", { className: "champ" }, "Allergies ou autres précisions", all));
+  const suite = el("div", {}, dort, regime, el("label", { className: "champ" }, "Allergies ou autres précisions", all));
   const ote = el("button", { type: "button", textContent: "Retirer" });
   const tete = el("span");
   const bloc = el("fieldset", { className: "pers" }, el("legend", {}, tete, ote), el("label", { className: "champ" }, "Prénom et nom", nom), vient, suite);
@@ -85,7 +86,7 @@ function ajouter(focus) {
   bloc.lire = () => { const v = val(vient) === "Oui"; return { nom: nom.value.trim(), vient: val(vient), dort: v ? val(dort) : "", regime: v ? [...regime.querySelectorAll(":checked")].map(i => i.value).join(", ") : "", allergies: v ? all.value.trim() : "" } };
   bloc.q = { nom: nom.parentNode, vient, dort };
   ote.addEventListener("click", () => { bloc.remove(); ranger(); $("ajout").focus() });
-  bloc.addEventListener("input", e => { faute(e.target.closest(".faux"), ""); suite.hidden = val(vient) !== "Oui"; total() });
+  bloc.addEventListener("input", e => { faute(e.target.closest(".faux"), ""); suite.hidden = val(vient) === "Non"; total() });
   gens.append(bloc); ranger(); if (focus) nom.focus();
 }
 function ranger() {
@@ -129,8 +130,8 @@ $("form").addEventListener("submit", async e => {
 });
 function merci(P) {
   const oui = P.some(p => p.vient === "Oui");
-  $("mT").textContent = oui ? "Youpi, à très vite !" : "Vous allez nous manquer";
-  $("mP").textContent = oui ? `C’est bien noté. Rendez-vous le ${D.long}.` : "C’est bien noté. Merci de nous avoir répondu.";
+  $("mT").textContent = oui ? "Merci, à très vite !" : "Merci de nous avoir répondu";
+  $("mP").textContent = oui ? `Votre réponse est bien enregistrée. Rendez-vous le ${D.long}.` : "Votre réponse est bien enregistrée. Vous nous manquerez.";
   $("mL").replaceChildren(...P.map(p => el("li", {}, el("strong", { textContent: p.nom }), " : " + (p.vient === "Oui" ? ["présent·e", p.dort === "Oui" ? "dort sur place" : "ne dort pas sur place", p.regime, p.allergies].filter(Boolean).join(", ") : "absent·e"))));
   $("form").hidden = true; $("merci").hidden = false; $("merci").focus({ preventScroll: true }); $("rsvp").scrollIntoView();
 }

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mariage de Lucie &amp; Adrien</title>
-<meta name="claude:search" content="Faire-part de mariage en ligne, sobre et champêtre, vert sauge et ivoire. On ouvre une enveloppe fermée par un sceau de cire, puis on trouve la date, un compte à rebours, le lieu, le programme, la nuit sur place et un formulaire de réponse. Invitation digitale, save the date, RSVP.">
+<meta name="claude:search" content="Faire-part de mariage en ligne, vert sauge, ivoire et or, décor champêtre et vintage à l'aquarelle, enveloppe en papier Canson posée sur un napperon de dentelle, perles et cadres dorés. On touche un sceau de cire pour ouvrir l'enveloppe, puis on trouve la date, un compte à rebours, le lieu, le programme, la nuit sur place et un formulaire de réponse. Invitation digitale, save the date, RSVP.">
 <meta name="description" content="Vous êtes invités ! La date, le lieu et votre réponse, tout est ici.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Mariage de Lucie &amp; Adrien">
@@ -17,24 +17,28 @@
 <link rel="icon" type="image/webp" href="img/sceau.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IM+Fell+English:ital@0;1&family=Pinyon+Script&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Pinyon+Script&display=swap">
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.classList.add("ferme")</script>
 </head>
 <body>
 
 <header class="hero" id="accueil">
-  <div class="intro"><p>Vous avez du courrier</p></div>
+  <img class="vase" src="img/vase.webp" alt="">
+  <div class="cadre ovale portrait" data-photo="0"></div>
+  <div class="intro"><p class="script">Une lettre pour vous</p></div>
 
   <div class="env">
+    <img class="napperon" src="img/napperon.webp" alt="" width="860" height="860">
     <div class="dos"></div>
     <div class="slot"><div class="carte">
       <svg viewBox="0 0 480 860" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M14 112C58 112 92 92 96 50C142 56 178 46 202 22Q240-8 278 22C302 46 338 56 384 50C388 92 422 112 466 112V870H14Z" fill="#fdfaf2"/>
+        <defs><pattern id="pap" width="200" height="200" patternUnits="userSpaceOnUse"><image href="img/papier.webp" width="200" height="200"/></pattern></defs>
+        <path d="M14 112C58 112 92 92 96 50C142 56 178 46 202 22Q240-8 278 22C302 46 338 56 384 50C388 92 422 112 466 112V870H14Z" fill="url(#pap)"/>
         <path d="M28 124C70 121 104 98 108 63C150 67 186 56 210 32Q240 8 270 32C294 56 330 67 372 63C376 98 410 121 452 124V870H28Z" fill="none" stroke="#b8923f" stroke-width="1.6"/>
       </svg>
       <div class="texte">
-        <p>On se marie !</p>
+        <p>Nous nous marions !</p>
         <h1><span>Lucie</span> <i>&amp;</i> <span>Adrien</span></h1>
         <p class="date"><span data-date="jour">samedi</span><b data-date="num">8 juillet</b><span data-date="an">2028</span></p>
       </div>
@@ -46,53 +50,55 @@
       <img class="int" src="img/env-doublure.webp" alt="" width="1100" height="495">
     </div>
     <img class="brin" src="img/brin.webp" alt="" width="850" height="450">
+    <img class="perles" src="img/perles.webp" alt="" width="700" height="445">
     <button class="sceau" id="ouvrir" type="button" aria-label="Ouvrir l'invitation"><img src="img/sceau.webp" alt="" width="420" height="420"></button>
   </div>
   <p class="aide">Touchez le sceau pour l’ouvrir</p>
-  <a class="suite" href="#compte">La suite<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a>
+  <a class="suite" href="#compte">Découvrir la suite<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a>
 </header>
 
 <main id="contenu">
 <section class="compte" id="compte" aria-labelledby="tCompte">
   <i class="bande h"></i><i class="bande b"></i>
-  <h2 id="tCompte">Encore un peu de patience</h2>
+  <h2 id="tCompte" class="script">Le compte à rebours</h2>
   <div class="chiffres" id="chiffres" role="timer">
     <div><b id="cJ">–</b><span>jours</span></div>
     <div><b id="cH">–</b><span>heures</span></div>
     <div><b id="cM">–</b><span>minutes</span></div>
     <div><b id="cS">–</b><span>secondes</span></div>
   </div>
-  <p id="phrase">et on se dit oui, le <span data-date="long">samedi 8 juillet 2028</span></p>
+  <p id="phrase">avant le <span data-date="long">samedi 8 juillet 2028</span></p>
   <p class="agenda">Notez la date : <a id="gcal" href="#" target="_blank" rel="noopener">Google Agenda</a><button type="button" id="ics">Calendrier iPhone</button></p>
 </section>
 
 <section class="lieu" id="lieu" aria-labelledby="tLieu">
-  <h2 id="tLieu">Ça se passe au château</h2>
+  <div class="cadre ovale medaillon" data-photo="0"></div>
+  <h2 id="tLieu" class="script">Rendez-vous au château</h2>
   <img src="img/chateau-aquarelle.webp" width="1600" height="1067" loading="lazy" alt="Aquarelle du château : une tour ronde au toit d’ardoise, des volets rouges et un grand saule pleureur">
-  <p id="txtLieu">Oui, un vrai. On vous donne l’adresse ici très bientôt.</p>
+  <p id="txtLieu">L’adresse exacte arrive bientôt, sur cette page.</p>
   <a class="bouton" id="carte" hidden target="_blank" rel="noopener">Voir l’itinéraire</a>
 </section>
 
 <section class="mur" id="nous" aria-labelledby="tNous">
   <h2 id="tNous" class="script">Lucie &amp; Adrien</h2>
   <div class="cadres">
-    <div class="cadre rect" data-photo="0"></div>
-    <div class="cadre ovale" data-photo="1"></div>
-    <div class="cadre rect" data-photo="2"></div>
+    <div class="cadre rect" data-photo="1"></div>
+    <div class="cadre ovale" data-photo="2"></div>
+    <div class="cadre rect" data-photo="3"></div>
   </div>
   <img class="vase g" src="img/vase.webp" alt="" width="675" height="900" loading="lazy">
   <img class="vase d" src="img/vase.webp" alt="" width="675" height="900" loading="lazy">
 </section>
 
 <section class="jour" id="programme" aria-labelledby="tJour">
-  <h2 id="tJour">Le programme</h2>
+  <h2 id="tJour" class="script">Le jour J</h2>
   <ol>
-    <li><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="31" cy="46" r="17"/><circle cx="49" cy="46" r="17"/><path d="M42 21l3-6h8l3 6-7 8z M42 21h14 M49 29l-3-8 3-6 3 6z"/></svg><h3>La cérémonie</h3><b data-h="ceremonie"></b><p>On se dit oui. Prévoyez un mouchoir, on prévoit le nôtre.</p></li>
-    <li><svg viewBox="0 0 80 80" aria-hidden="true"><path d="M20 18l15 5c1 10-3 17-10 17-7-1-9-10-5-22zM25 40l-5 22M13 60l14 4M60 18l-15 5c-1 10 3 17 10 17 7-1 9-10 5-22zM55 40l5 22M67 60l-14 4M19 28l15 3M61 28l-15 3M40 8v6M32 10l2 5M48 10l-2 5"/></svg><h3>Le vin d’honneur</h3><b data-h="cocktail"></b><p>On trinque, et on rate quelques photos de groupe.</p></li>
-    <li><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="42" r="19"/><circle cx="40" cy="42" r="12"/><path d="M11 20v11c0 4 6 4 6 0V20M14 20v44M66 64V20c-6 4-7 14-6 23h6"/></svg><h3>Le dîner</h3><b data-h="diner"></b><p>Venez avec de l’appétit, on s’occupe du reste.</p></li>
-    <li><svg viewBox="0 0 80 80" aria-hidden="true"><path d="M6 16c20 18 48 18 68 0M18 25v5M40 30v5M62 25v5"/><path d="M18 30c-5 4-5 11 0 13 5-2 5-9 0-13zM40 35c-5 4-5 11 0 13 5-2 5-9 0-13zM62 30c-5 4-5 11 0 13 5-2 5-9 0-13zM28 66V54l12-3v12M28 66a4 3 0 1 1-1-3M40 63a4 3 0 1 1-1-3"/></svg><h3>La fête</h3><b data-h="fete"></b><p>Danser bien n’est pas obligatoire. Danser, si.</p></li>
+    <li><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="31" cy="46" r="17"/><circle cx="49" cy="46" r="17"/><path d="M42 21l3-6h8l3 6-7 8z M42 21h14 M49 29l-3-8 3-6 3 6z"/></svg><h3>La cérémonie</h3><b data-h="ceremonie"></b><p>On se dit oui, et vous êtes aux premières loges.</p></li>
+    <li><svg viewBox="0 0 80 80" aria-hidden="true"><path d="M20 18l15 5c1 10-3 17-10 17-7-1-9-10-5-22zM25 40l-5 22M13 60l14 4M60 18l-15 5c-1 10 3 17 10 17 7-1 9-10 5-22zM55 40l5 22M67 60l-14 4M19 28l15 3M61 28l-15 3M40 8v6M32 10l2 5M48 10l-2 5"/></svg><h3>Le vin d’honneur</h3><b data-h="cocktail"></b><p>Des bulles, des bouchées et des retrouvailles.</p></li>
+    <li><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="42" r="19"/><circle cx="40" cy="42" r="12"/><path d="M11 20v11c0 4 6 4 6 0V20M14 20v44M66 64V20c-6 4-7 14-6 23h6"/></svg><h3>Le dîner</h3><b data-h="diner"></b><p>Une grande tablée, et on prend son temps.</p></li>
+    <li><svg viewBox="0 0 80 80" aria-hidden="true"><path d="M6 16c20 18 48 18 68 0M18 25v5M40 30v5M62 25v5"/><path d="M18 30c-5 4-5 11 0 13 5-2 5-9 0-13zM40 35c-5 4-5 11 0 13 5-2 5-9 0-13zM62 30c-5 4-5 11 0 13 5-2 5-9 0-13zM28 66V54l12-3v12M28 66a4 3 0 1 1-1-3M40 63a4 3 0 1 1-1-3"/></svg><h3>La fête</h3><b data-h="fete"></b><p>Prévoyez des chaussures pour danser.</p></li>
   </ol>
-  <p class="note" id="noteH">On ajoute les horaires dès qu’on les connaît.</p>
+  <p class="note" id="noteH">Les horaires seront ajoutés ici dès qu’ils seront fixés.</p>
 </section>
 
 <section class="dormir" id="dormir" aria-labelledby="tDormir">
@@ -103,36 +109,39 @@
       <g filter="url(#o2)" transform="rotate(-14 110 210)"><path fill="url(#or)" fill-rule="evenodd" d="M110 40c14 0 22 10 21 22 13-6 29 2 29 18 0 17-16 24-29 19 1 11-5 20-12 23v16h9v12h-9v176h-18V150h-9v-12h9v-16c-7-3-13-12-12-23-13 5-29-2-29-19 0-16 16-24 29-18-1-12 7-22 21-22zm0 14a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM80 71a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM140 71a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM119 268h34v14h-10v12h10v18h-14v-9h-7v9h-13z"/></g>
       <path d="M98 78C150 60 190 90 214 128" fill="none" stroke="#f4eddb" stroke-width="4"/><path d="M98 78C140 82 180 104 214 128" fill="none" stroke="#d9cdb0" stroke-width="3"/>
       <g filter="url(#o2)" transform="rotate(9 230 250)"><path fill="#fdfaf2" fill-rule="evenodd" d="M190 116h64l42 40v216q0 10-10 10H158q-10 0-10-10V156zM222 130a9 9 0 1 0 0 18a9 9 0 1 0 0-18z"/><path d="M193 126h58l36 34v202q0 10-10 10H167q-10 0-10-10V160z" fill="none" stroke="#b8923f" stroke-width="1.5"/>
-      <text x="222" y="258" text-anchor="middle" font-size="62" font-weight="600" fill="#3c4830" id="prix">25 €</text><text x="222" y="300" text-anchor="middle" font-size="25" fill="#3c4830">la nuit</text><text x="222" y="330" text-anchor="middle" font-size="22" fill="#3c4830">par personne</text></g>
+      <text x="222" y="258" text-anchor="middle" font-size="76" font-weight="600" fill="#3c4830" id="prix">25 €</text><text x="222" y="300" text-anchor="middle" font-size="25" fill="#3c4830">la nuit</text><text x="222" y="330" text-anchor="middle" font-size="22" fill="#3c4830">par personne</text></g>
     </svg>
   </div>
   <div>
-    <h2 id="tDormir">Dormir sur place</h2>
-    <p>Pas envie de reprendre la route après la fête ? Restez avec nous.</p>
-    <p>C’est <strong><span data-prix>25</span> € la nuit par personne</strong>. Cochez la case dans votre réponse, qu’on vous garde un lit.</p>
-    <a class="bouton" href="#rsvp">Je réponds</a>
+    <h2 id="tDormir" class="script">Dormir sur place</h2>
+    <p>Pas de route à reprendre après la fête : vous pouvez passer la nuit avec nous.</p>
+    <p>La nuit coûte <strong><span data-prix>25</span> € par personne</strong>. Dites-nous dans votre réponse qui reste dormir, pour que nous préparions les couchages.</p>
+    <a class="bouton" href="#rsvp">Répondre à l’invitation</a>
   </div>
 </section>
 
 <section class="rsvp" id="rsvp" aria-labelledby="tRsvp">
   <div class="lettre">
     <div class="timbre" aria-hidden="true"><img src="img/chateau.webp" alt="" width="1600" height="1067" loading="lazy"><b>L &amp; A</b><span data-date="an">2028</span></div>
+    <svg class="cachet" viewBox="0 0 200 110" aria-hidden="true"><g fill="none" stroke="#3c4830" stroke-width="2.200"><circle cx="54" cy="55" r="46"/><circle cx="54" cy="55" r="31"/><path d="M98 30q12-9 25 0t25 0 25 0 25 0M102 47q12-9 25 0t25 0 25 0 20 0M102 64q12-9 25 0t25 0 25 0 20 0M98 81q12-9 25 0t25 0 25 0 25 0"/></g><text x="54" y="53" text-anchor="middle" font-size="17" font-weight="700" fill="#3c4830" id="cachet1">8 juil.</text><text x="54" y="70" text-anchor="middle" font-size="16" font-weight="700" fill="#3c4830" data-date="an">2028</text></svg>
+    <img class="coin" src="img/bouquet.webp" alt="" width="825" height="880" loading="lazy">
     <form id="form" novalidate>
-      <h2 id="tRsvp">Alors, vous venez ?</h2>
+      <p class="sur">RSVP</p>
+      <h2 id="tRsvp" class="script">Serez-vous des nôtres ?</h2>
       <p class="chapo">Une seule réponse suffit pour toute la famille.<span id="avant"></span></p>
       <div id="gens"></div>
       <button type="button" class="ajout" id="ajout">+ Ajouter une personne</button>
-      <label class="champ" for="mot">Un petit mot, une blague, une chanson à passer ? <small>facultatif</small><textarea id="mot" rows="3" maxlength="1000"></textarea></label>
+      <label class="champ" for="mot">Un petit mot pour nous <small>facultatif</small><textarea id="mot" rows="3" maxlength="1000"></textarea></label>
       <div class="miel" aria-hidden="true"><label>Ne pas remplir<input id="site" tabindex="-1" autocomplete="off"></label></div>
       <p class="total" id="total" aria-live="polite" hidden></p>
       <p class="erreur" id="erreur" role="alert" hidden></p>
-      <button class="envoi" id="envoi" type="submit">Envoyer</button>
-      <p class="prive">Vos réponses, allergies comprises, ne servent qu’à organiser le mariage.</p>
+      <button class="envoi" id="envoi" type="submit">Envoyer notre réponse</button>
+      <p class="prive">Vos réponses, allergies comprises, servent uniquement à organiser le mariage.</p>
     </form>
     <div class="merci" id="merci" tabindex="-1" hidden>
       <img src="img/sceau.webp" alt="" width="420" height="420">
-      <h2 id="mT"></h2><p id="mP"></p><ul id="mL"></ul>
-      <button type="button" class="ajout" id="modif">Modifier la réponse</button>
+      <h2 class="script" id="mT"></h2><p id="mP"></p><ul id="mL"></ul>
+      <button type="button" class="ajout" id="modif">Modifier notre réponse</button>
     </div>
   </div>
 </section>
@@ -140,7 +149,7 @@
 
 <footer>
   <p class="script">Lucie &amp; Adrien</p>
-  <p>On a hâte de vous voir. Le chien aussi.</p>
+  <p data-date="long">samedi 8 juillet 2028</p>
   <img class="chien" src="img/chien.webp" alt="Un Cavalier King Charles assis dans la gypsophile" width="410" height="540" loading="lazy">
   <img class="abeille" src="img/abeille.webp" alt="" width="210" height="180" loading="lazy">
   <img class="prairie" src="img/prairie.webp" alt="" width="2000" height="400" loading="lazy">
