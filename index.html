@@ -25,6 +25,7 @@
 <body>
 
 <header class="hero" id="accueil">
+  <canvas class="chute" id="chute" aria-hidden="true"></canvas>
   <img class="branche loin f1 vent" src="img/gypso.webp" alt="" width="935" height="825">
   <img class="branche loin f2 vent" src="img/eucalyptus.webp" alt="" width="450" height="675">
   <img class="branche loin f3 vent" src="img/eucalyptus.webp" alt="" width="450" height="675">
@@ -52,10 +53,12 @@
     <div class="rabat">
       <img class="ext" src="img/env-rabat.webp" alt="" width="1100" height="495">
       <img class="int" src="img/env-doublure.webp" alt="" width="1100" height="495">
+      <svg class="filet" viewBox="0 0 600 270" aria-hidden="true"><defs><linearGradient id="gOr" x1="0" x2="1"><stop offset="0" stop-color="#b8862f"/><stop offset=".25" stop-color="#f0d58d"/><stop offset=".5" stop-color="#b98a35"/><stop offset=".75" stop-color="#f3dc9a"/><stop offset="1" stop-color="#b07e2a"/></linearGradient></defs><path d="M30 9L282 233Q300 248 318 233L570 9"/><path class="eclat" pathLength="100" d="M30 9L282 233Q300 248 318 233L570 9"/></svg>
     </div>
     <img class="brin" src="img/brin.webp" alt="" width="850" height="450">
     <img class="brin deux" src="img/brin.webp" alt="" width="850" height="450">
-    <button class="sceau" id="ouvrir" type="button" aria-label="Ouvrir l'invitation"><img src="img/sceau.webp" alt="" width="420" height="420"></button>
+    <button class="sceau" id="ouvrir" type="button" aria-label="Ouvrir l'invitation"><img src="img/sceau.webp" alt="" width="420" height="420"><i class="jonc"></i></button>
+    <i class="etoile" style="left:41%;top:35%;--t:17px;--r:0s"></i><i class="etoile" style="left:61.5%;top:63%;--t:13px;--r:1.3s"></i><i class="etoile" style="left:5%;top:8%;--t:14px;--r:2.1s"></i><i class="etoile" style="left:94%;top:12%;--t:18px;--r:0.7s"></i><i class="etoile" style="left:97%;top:88%;--t:13px;--r:2.9s"></i><i class="etoile" style="left:3%;top:82%;--t:16px;--r:1.7s"></i><i class="etoile" style="left:24%;top:-16%;--t:12px;--r:3.3s"></i><i class="etoile" style="left:78%;top:113%;--t:15px;--r:0.4s"></i><i class="etoile" style="left:70%;top:-20%;--t:14px;--r:2.5s"></i>
   </div>
   <p class="aide caps">Touchez le sceau pour ouvrir</p>
   <a class="suite" href="#nous">Découvrir la suite<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a>
@@ -126,7 +129,7 @@
     <li><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="31" cy="46" r="17"/><circle cx="49" cy="46" r="17"/><path d="M42 21l3-6h8l3 6-7 8z M42 21h14 M49 29l-3-8 3-6 3 6z"/></svg><h3>La cérémonie</h3><b data-h="ceremonie"></b><p>On se dit oui, et vous êtes aux premières loges.</p></li>
     <li><svg viewBox="0 0 80 80" aria-hidden="true"><path d="M20 18l15 5c1 10-3 17-10 17-7-1-9-10-5-22zM25 40l-5 22M13 60l14 4M60 18l-15 5c-1 10 3 17 10 17 7-1 9-10 5-22zM55 40l5 22M67 60l-14 4M19 28l15 3M61 28l-15 3M40 8v6M32 10l2 5M48 10l-2 5"/></svg><h3>Le vin d’honneur</h3><b data-h="cocktail"></b><p>Des bulles, des bouchées et des retrouvailles.</p></li>
     <li><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="42" r="19"/><circle cx="40" cy="42" r="12"/><path d="M11 20v11c0 4 6 4 6 0V20M14 20v44M66 64V20c-6 4-7 14-6 23h6"/></svg><h3>Le dîner</h3><b data-h="diner"></b><p>Une grande tablée, et on prend son temps.</p></li>
-    <li><svg viewBox="0 0 80 80" aria-hidden="true"><path d="M6 16c20 18 48 18 68 0M18 25v5M40 30v5M62 25v5"/><path d="M18 30c-5 4-5 11 0 13 5-2 5-9 0-13zM40 35c-5 4-5 11 0 13 5-2 5-9 0-13zM62 30c-5 4-5 11 0 13 5-2 5-9 0-13zM28 66V54l12-3v12M28 66a4 3 0 1 1-1-3M40 63a4 3 0 1 1-1-3"/></svg><h3>La fête</h3><b data-h="fete"></b><p>Prévoyez des chaussures pour danser.</p></li>
+    <li><svg class="disco" viewBox="0 0 80 80" aria-hidden="true"><path class="fac" style="--r:0.00s" d="M31.2 24.2L34.3 24.2L29.1 31.9L23.2 31.9Z"/><path class="fac" style="--r:0.37s" d="M34.3 24.2L40.0 24.2L40.0 31.9L29.1 31.9Z"/><path class="fac" style="--r:0.74s" d="M40.0 31.9L50.9 31.9L52.9 43.0L40.0 43.0Z"/><path class="fac" style="--r:1.11s" d="M20.2 43.0L27.1 43.0L29.1 54.1L23.2 54.1Z"/><path class="fac" style="--r:1.48s" d="M52.9 43.0L59.8 43.0L56.8 54.1L50.9 54.1Z"/><path class="fac" style="--r:1.85s" d="M29.1 54.1L40.0 54.1L40.0 61.8L34.3 61.8Z"/><path class="fac" style="--r:2.22s" d="M45.7 24.2L48.8 24.2L56.8 31.9L50.9 31.9Z"/><path class="fac" style="--r:0.19s" d="M40.0 54.1L50.9 54.1L45.7 61.8L40.0 61.8Z"/><path class="fac" style="--r:0.56s" d="M56.8 31.9L57.9 31.9L61.0 43.0L59.8 43.0Z"/><path class="fac" style="--r:0.93s" d="M22.1 31.9L23.2 31.9L20.2 43.0L19.0 43.0Z"/><path class="fac" style="--r:1.30s" d="M29.1 31.9L40.0 31.9L40.0 43.0L27.1 43.0Z"/><circle cx="40" cy="43" r="21"/><path stroke-width=".8" d="M39.4 22.0L35.6 22.5L32.0 23.8L28.7 25.8L25.8 28.4L23.4 31.5L21.7 35.1L20.6 39.0L20.2 43.0L20.6 47.0L21.7 50.9L23.4 54.5L25.8 57.6L28.7 60.2L32.0 62.2L35.6 63.5L39.4 64.0M39.6 22.0L37.1 22.5L34.8 23.8L32.6 25.8L30.8 28.4L29.2 31.5L28.1 35.1L27.4 39.0L27.1 43.0L27.4 47.0L28.1 50.9L29.2 54.5L30.8 57.6L32.6 60.2L34.8 62.2L37.1 63.5L39.6 64.0M40.0 22.0L40.0 22.5L40.0 23.8L40.0 25.8L40.0 28.4L40.0 31.5L40.0 35.1L40.0 39.0L40.0 43.0L40.0 47.0L40.0 50.9L40.0 54.5L40.0 57.6L40.0 60.2L40.0 62.2L40.0 63.5L40.0 64.0M40.4 22.0L42.9 22.5L45.2 23.8L47.4 25.8L49.2 28.4L50.8 31.5L51.9 35.1L52.6 39.0L52.9 43.0L52.6 47.0L51.9 50.9L50.8 54.5L49.2 57.6L47.4 60.2L45.2 62.2L42.9 63.5L40.4 64.0M40.6 22.0L44.4 22.5L48.0 23.8L51.3 25.8L54.2 28.4L56.6 31.5L58.3 35.1L59.4 39.0L59.8 43.0L59.4 47.0L58.3 50.9L56.6 54.5L54.2 57.6L51.3 60.2L48.0 62.2L44.4 63.5L40.6 64.0M30.6 24.2H49.4M22.1 31.9H57.9M19.0 43.0H61.0M22.1 54.1H57.9M30.6 61.8H49.4"/><path d="M40 4v15M37 22v-3h6v3"/><path class="ray" d="M9 20l5 3M71 20l-5 3M7 46h6M73 46h-6M14 69l4-4M66 69l-4-4"/></svg><h3>La fiesta</h3><b data-h="fete"></b><p>Prévoyez des chaussures pour danser.</p></li>
   </ol>
   <p class="note" id="noteH">Les horaires seront ajoutés ici dès qu’ils seront fixés.</p>
 </section>

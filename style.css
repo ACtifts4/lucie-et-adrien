@@ -18,7 +18,7 @@ a{color:inherit;text-underline-offset:4px}
 
 /* L'enveloppe */
 .hero{position:relative;isolation:isolate;height:100svh;min-height:540px;overflow:hidden;background:url(img/papier-blanc.webp) 50% 0/900px}
-.mur::before,.dormir::before{content:"";position:absolute;inset:0;z-index:-1;background:url(img/damas.webp) 50% 0/210px;opacity:.2;pointer-events:none}
+.mur::before{content:"";position:absolute;inset:0;z-index:-1;background:url(img/damas.webp) 50% 0/210px;opacity:.2;pointer-events:none}
 .napperon{position:absolute;width:122%;max-width:none;left:-11%;top:50%;transform:translateY(-50%);filter:drop-shadow(0 1px 1px rgba(70,66,50,.35)) drop-shadow(0 6px 10px rgba(70,66,50,.28))}
 .env{position:absolute;z-index:2;left:50%;bottom:10svh;width:var(--w);height:calc(var(--w)*.66);margin-left:calc(var(--w)/-2);perspective:1400px;transition:transform 1.3s cubic-bezier(.5,0,.2,1)}
 .dos{position:absolute;inset:0 1px 1px;background:#6f8159;border-radius:5px;box-shadow:0 2px 3px rgba(50,42,24,.4),0 12px 22px -6px rgba(50,42,24,.5)}
@@ -240,12 +240,11 @@ footer .script{font-size:clamp(56px,10vw,92px);color:#26301c}
 .chateau .bande{z-index:1}.chateau img{--f:linear-gradient(#000 58%,rgba(0,0,0,.86) 68%,rgba(0,0,0,.5) 82%,rgba(0,0,0,.16) 93%,#0000);-webkit-mask-image:var(--f);mask-image:var(--f)}
 .lieu>div:nth-of-type(1){justify-self:end;width:min(100%,460px)}.lieu>div:nth-of-type(2){justify-self:start;width:min(100%,460px)}
 
-/* Les couleurs : sauge, ivoire, dore, vert profond */
+/* Les couleurs : sauge, ivoire, vert clair, vert profond */
 .planche .bande,.chateau .bande.h,.lieu>.bande.b{background-image:url(img/dentelle-ivoire.svg)}
 .jour{max-width:none;background:#f8f2e3 url(img/canson-ivoire.webp) 0 0/300px}
 .jour ol,.jour>p,.jour>h2{max-width:1160px;margin-inline:auto}
-.dormir{background:linear-gradient(100deg,#dcc48c,#ecdcae 45%,#e0ca94)}
-.dormir::before{opacity:.5}
+.dormir{background:#d9e1c8 url(img/canson-clair.webp) 0 0/300px}
 .rsvp{background:#6d8054 url(img/canson.webp) 0 0/300px;background-blend-mode:multiply}
 
 /* Le tour en dentelle */
@@ -267,3 +266,24 @@ footer .script{font-size:clamp(56px,10vw,92px);color:#26301c}
 .lettre::after{content:"";position:absolute;inset:-3px;z-index:-1;background:#fdfaf2}
 @media(max-width:899px){.lieu>div:nth-of-type(2){margin-top:26px}}
 .coeurs{position:fixed;inset:0;z-index:50;width:100%;height:100%;pointer-events:none}
+
+/* Premiere page : or et fleurs */
+.hero::before,.hero::after{content:"";position:absolute;z-index:-1;left:0;right:0;height:300px;background:url(img/or.webp) 50% 0/1000px 300px repeat-x;pointer-events:none}
+.hero::before{top:0}.hero::after{bottom:0;transform:scale(-1)}
+.chute{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none}
+.intro .script{color:#8a6420;background:linear-gradient(105deg,#7d5a1c 0 44%,#a67a2c 48%,#d3a94f 50%,#a67a2c 52%,#7d5a1c 56%) 100% 0/320% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding:.12em .1em;margin-block:-.12em;animation:lustre 7s ease-in-out infinite}
+@keyframes lustre{0%,35%{background-position:100% 0}80%,100%{background-position:0 0}}
+.filet{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:url(#gOr);stroke-width:2.400;stroke-linejoin:round;stroke-linecap:round;backface-visibility:hidden;-webkit-backface-visibility:hidden;filter:drop-shadow(0 1px .6px rgba(50,60,38,.55))}
+.eclat{stroke:#fffbe6;stroke-width:3;stroke-dasharray:7 113;stroke-dashoffset:10;opacity:.95;animation:file 5s ease-in-out infinite}
+@keyframes file{0%,25%{stroke-dashoffset:10}80%,100%{stroke-dashoffset:-104}}
+.jonc{position:absolute;inset:16.500%;border-radius:50%;background:conic-gradient(#a87a2c,#f7e4a8,#b8872f,#e6c573,#9c6f24,#f9eab8,#b8872f,#a87a2c);-webkit-mask:radial-gradient(closest-side,#0000 calc(100% - 3.500px),#000 calc(100% - 3px));mask:radial-gradient(closest-side,#0000 calc(100% - 3.500px),#000 calc(100% - 3px));animation:tourne 9s linear infinite}
+@keyframes tourne{to{transform:rotate(1turn)}}
+.etoile{position:absolute;z-index:7;width:var(--t);height:var(--t);margin:calc(var(--t)/-2);background:radial-gradient(circle,#fffdf0 0 12%,#ecca74 45%,#b98a35);clip-path:polygon(50% 0,56% 44%,100% 50%,56% 56%,50% 100%,44% 56%,0 50%,44% 44%);opacity:0;pointer-events:none;animation:brille 4s ease-in-out var(--r) infinite}
+@keyframes brille{0%,55%,100%{opacity:0;transform:scale(.2) rotate(-20deg)}22%{opacity:1;transform:none}38%{opacity:.8;transform:scale(.8) rotate(12deg)}}
+html:not(.ferme) .etoile:nth-of-type(-n+2){display:none}
+@media(prefers-reduced-motion:reduce){.chute{display:none}.etoile{opacity:.8}}
+
+/* Boule disco */
+.disco{overflow:visible}.jour .fac{fill:#d9b45c;stroke:none;animation:facette 2.400s ease-in-out var(--r) infinite}
+.jour .ray{stroke:#b98a35;animation:facette 1.600s ease-in-out infinite}
+@keyframes facette{0%,100%{opacity:.25}45%{opacity:1}}

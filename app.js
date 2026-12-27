@@ -57,7 +57,7 @@ if (ou) {
   if (C.adresse) { $("carte").hidden = false; $("carte").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(ou) }
 }
 document.querySelectorAll("[data-h]").forEach(e => { e.textContent = C.heures[e.dataset.h] || ""; e.hidden = !e.textContent });
-$("noteH").hidden = Object.values(C.heures).some(Boolean);
+if (Object.values(C.heures).some(Boolean)) { $("noteH").textContent = "Horaires provisoires : ils peuvent encore changer un peu."; $("noteH").hidden = !C.horairesProvisoires }
 $("prix").textContent = C.prixNuit + " €";
 document.querySelectorAll("[data-prix]").forEach(e => e.textContent = C.prixNuit);
 if (C.repondreAvant) $("avant").textContent = ` Merci de répondre avant le ${C.repondreAvant}.`;
@@ -184,6 +184,36 @@ if (!matchMedia("(prefers-reduced-motion:reduce)").matches) {
     if (e.gamma === null || scrollY > innerHeight) return;
     base ??= e.beta; glisse(e.gamma / 25, (e.beta - base) / 25);
   });
+}
+
+/* ── Première page : gypsophile, pétales et feuille d'or qui tombent doucement ── */
+if (!matchMedia("(prefers-reduced-motion:reduce)").matches) {
+  const toile = $("chute"), c = toile.getContext("2d"), h = (a, b) => a + Math.random() * (b - a);
+  let W, H, L = [], boucle = 0, avant = 0;
+  const neuve = haut => { const t = Math.random(), z = h(.55, 1.250); return { g: t < .5 ? 0 : t < .78 ? 1 : 2, z, x: h(0, W), y: haut ? -20 : h(-20, H), v: h(16, 30) * z, a: h(0, 6.28), va: h(-.5, .5), ph: h(0, 6.28), f: h(.5, 1) } };
+  const taille = () => { const d = Math.min(devicePixelRatio || 1, 2); W = toile.clientWidth; H = toile.clientHeight; toile.width = W * d; toile.height = H * d; c.setTransform(d, 0, 0, d, 0, 0); const n = W < 600 ? 20 : 40; if (L.length !== n) L = Array.from({ length: n }, () => neuve(false)) };
+  const dessine = (p, t) => {
+    c.save(); c.translate(p.x, p.y); c.rotate(p.a); c.scale(p.z, p.z * (p.g ? .35 + .65 * Math.abs(Math.cos(t * p.f + p.ph)) : 1)); c.lineWidth = .7;
+    if (p.g === 0) { // fleur de gypsophile
+      c.fillStyle = "#fff"; c.strokeStyle = "rgba(122,134,92,.6)";
+      for (let i = 0; i < 5; i++) { c.rotate(1.2566); c.beginPath(); c.ellipse(0, -4.600, 2.900, 4.100, 0, 0, 6.29); c.fill(); c.stroke() }
+      c.fillStyle = "#d8b25a"; c.beginPath(); c.arc(0, 0, 1.900, 0, 6.29); c.fill();
+    } else if (p.g === 1) { // pétale ivoire
+      c.beginPath(); c.moveTo(0, 9); c.bezierCurveTo(-9, 3, -6, -8, 0, -7); c.bezierCurveTo(6, -8, 9, 3, 0, 9);
+      c.fillStyle = "#fbf1dc"; c.fill(); c.strokeStyle = "rgba(190,152,84,.7)"; c.stroke();
+    } else { // éclat de feuille d'or
+      const o = Math.abs(Math.cos(t * p.f * 1.600 + p.ph)); c.fillStyle = `hsl(42 ${58 + o * 22}% ${46 + o * 34}%)`;
+      c.beginPath(); c.moveTo(-4, -1.500); c.lineTo(-.5, -4); c.lineTo(3.600, -2.200); c.lineTo(3, 2.400); c.lineTo(-1.600, 3.500); c.fill();
+    }
+    c.restore();
+  };
+  const image = m => {
+    const dt = Math.min(.05, (m - avant) / 1000), t = m / 1000; avant = m; c.clearRect(0, 0, W, H);
+    L.forEach((p, i) => { p.y += p.v * dt; p.x += Math.sin(t * p.f + p.ph) * 13 * dt; p.a += p.va * dt; if (p.y > H + 20) L[i] = neuve(true); dessine(L[i], t) });
+    boucle = requestAnimationFrame(image);
+  };
+  addEventListener("resize", taille); taille();
+  new IntersectionObserver(([x]) => { cancelAnimationFrame(boucle); if (x.isIntersecting) { avant = performance.now(); boucle = requestAnimationFrame(image) } }).observe(toile);
 }
 
 /* ── Bouton flottant : masqué sur l'enveloppe et sur le formulaire ── */

@@ -14,7 +14,9 @@ window.MARIAGE = {
   adresse: "49560 Cléré-sur-Layon",
 
   // Horaires, ex. "15 h". Vide = rien ne s'affiche.
-  heures: { ceremonie: "", cocktail: "", diner: "", fete: "" },
+  heures: { ceremonie: "15 h", cocktail: "16 h 30", diner: "19 h", fete: "22 h 30" },
+  // true = le site précise que les horaires peuvent encore changer. Mettez false quand ils sont sûrs.
+  horairesProvisoires: true,
 
   // Nuit sur place, en euros par personne
   prixNuit: 25,
