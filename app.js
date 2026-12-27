@@ -51,8 +51,8 @@ document.querySelectorAll("[data-photo]").forEach(e => {
 });
 
 /* ── Lieu, horaires, prix ── */
-if (ou) {
 if (C.histoire) $("recit").textContent = C.histoire;
+if (ou) {
   $("txtLieu").replaceChildren(...(C.lieu ? [el("strong", { textContent: C.lieu })] : []), C.adresse || "L’adresse exacte arrive bientôt, sur cette page.");
   if (C.adresse) { $("carte").hidden = false; $("carte").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(ou) }
 }
@@ -74,7 +74,7 @@ function question(texte, type, nom, choix, deux) {
 }
 function ajouter(focus) {
   const k = "p" + (++n), nom = el("input", { id: k + "-nom", autocomplete: n === 1 ? "name" : "off", maxLength: 100 });
-  const vient = question("Vous venez\u00a0?", "radio", k + "-vient", [["Oui", "Oui, avec joie"], ["Non", "Non, hélas"]], true);
+  const vient = question("Vous venez\u00a0?", "radio", k + "-vient", [["Oui", "Oui, avec joie"], ["Non", "Non, j’ai mieux à faire"]], true);
   const dort = question("Vous dormez sur place\u00a0?", "radio", k + "-dort", [["Oui", `Oui (${C.prixNuit} € la nuit)`], ["Non", "Non"]], true);
   const regime = question("Un régime alimentaire particulier\u00a0?", "checkbox", k + "-regime", REG.map(r => [r, r]));
   const all = el("input", { id: k + "-all", maxLength: 300, placeholder: "Arachides, fruits de mer…" });
@@ -87,6 +87,7 @@ function ajouter(focus) {
   bloc.q = { nom: nom.parentNode, vient, dort };
   ote.addEventListener("click", () => { bloc.remove(); ranger(); $("ajout").focus() });
   bloc.addEventListener("input", e => { faute(e.target.closest(".faux"), ""); suite.hidden = val(vient) === "Non"; total() });
+  vient.addEventListener("change", e => { if (e.target.value === "Oui") coeurs(e.target.parentNode) });
   gens.append(bloc); ranger(); if (focus) nom.focus();
 }
 function ranger() {
@@ -136,6 +137,35 @@ function merci(P) {
   $("form").hidden = true; $("merci").hidden = false; $("merci").focus({ preventScroll: true }); $("rsvp").scrollIntoView();
 }
 $("modif").addEventListener("click", () => { $("merci").hidden = true; $("form").hidden = false; $("rsvp").scrollIntoView() });
+
+/* ── « Oui, avec joie » : confettis en forme de cœur, verts et blancs ── */
+function coeurs(bouton) {
+  if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  document.querySelector(".coeurs")?.remove();
+  const W = innerWidth, H = innerHeight, d = Math.min(devicePixelRatio || 1, 2), r = bouton.getBoundingClientRect();
+  const toile = el("canvas", { className: "coeurs", width: W * d, height: H * d, ariaHidden: "true" }), c = toile.getContext("2d");
+  document.body.append(toile);
+  const forme = new Path2D("M0 9C-5 5-10 1-10-4A5.200 5.200 0 0 1 0-6A5.200 5.200 0 0 1 10-4C10 1 5 5 0 9Z");
+  const teintes = ["#ffffff", "#fffdf4", "#a5b28e", "#7f9466", "#5f7a48", "#cbd8b5"], h = (a, b) => a + Math.random() * (b - a);
+  const L = Array.from({ length: W < 600 ? 70 : 120 }, () => {
+    const a = h(-Math.PI * .92, -Math.PI * .08), v = h(260, 820);
+    return { x: r.left + r.width * h(.2, .8), y: r.top + r.height / 2, vx: Math.cos(a) * v * .75, vy: Math.sin(a) * v, t: h(.6, 1.5), rot: h(-.6, .6), vr: h(-2, 2), ph: h(0, 6.28), bat: h(3, 6), vie: h(2.2, 3.600), c: teintes[Math.floor(Math.random() * teintes.length)] };
+  });
+  let avant = performance.now(), age = 0;
+  requestAnimationFrame(function image(t) {
+    const dt = Math.min(.04, Math.max(0, (t - avant) / 1000)); avant = t; age += dt;
+    c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, W, H);
+    let reste = false;
+    for (const p of L) {
+      if (age > p.vie) continue; reste = true;
+      p.vx *= 1 - 1.500 * dt; p.vy = Math.min(p.vy * (1 - .9 * dt) + 640 * dt, 210); p.rot += p.vr * dt;
+      p.x += (p.vx + Math.sin(age * 2.500 + p.ph) * 34) * dt; p.y += p.vy * dt;
+      c.save(); c.translate(p.x, p.y); c.rotate(p.rot); c.scale(p.t * (.45 + .55 * Math.abs(Math.cos(age * p.bat + p.ph))), p.t);
+      c.globalAlpha = Math.min(1, (p.vie - age) / .7); c.fillStyle = p.c; c.fill(forme); c.lineWidth = .9; c.strokeStyle = "rgba(76,96,58,.55)"; c.stroke(forme); c.restore();
+    }
+    reste ? requestAnimationFrame(image) : toile.remove();
+  });
+}
 
 /* ── Mouvement : chaque élément se pose quand il arrive à l'écran ── */
 const poses = document.querySelectorAll(".save,.e-ph,.e-va,.e-ch,.e-ab,.e-bu,.recit,.jour li,.cadres .cadre,.lieu>div,.cle,.nappe");
