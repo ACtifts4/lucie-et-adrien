@@ -55,7 +55,13 @@ const pleurs = new Audio("img/ouin.mp3"); pleurs.preload = "none"; pleurs.volume
 const froufrou = new Audio("img/confettis.mp3"); froufrou.preload = "none"; froufrou.volume = .7;
 
 /* ── Bande photomaton ── */
-$("cabine").append(...(C.photomaton || ["", "", "", ""]).map(p => p ? el("img", { src: p, alt: "Lucie & Adrien" }) : el("div", { className: "mono", ariaHidden: "true" }, el("span", {}, "L ", el("i", { textContent: "&" }), " A"))));
+const bande = () => (C.photomaton || ["", "", "", ""]).map(p => p ? el("img", { src: p, alt: "Lucie & Adrien" }) : el("div", { className: "mono", ariaHidden: "true" }, el("span", {}, "L ", el("i", { textContent: "&" }), " A")));
+$("cabine").append(...bande());
+$("pellicule").append(...bande());
+
+/* ── Fin : jours restants ── */
+const reste = Math.ceil((jour - new Date()) / 864e5);
+$("reste").textContent = reste > 1 ? `Plus que ${reste} dodos.` : reste === 1 ? "C’est demain !" : reste === 0 ? "C’est aujourd’hui !" : "";
 
 /* ── Lieu, horaires, prix ── */
 if (C.histoire) $("recit").textContent = C.histoire;
