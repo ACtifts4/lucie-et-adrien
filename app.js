@@ -41,7 +41,6 @@ $("ics").addEventListener("click", () => {
   el("a", { href: u, download: "mariage-lucie-adrien.ics" }).click(); setTimeout(() => URL.revokeObjectURL(u), 5000);
 });
 
-$("cachet1").textContent = f({ day: "numeric", month: "short" });
 
 /* ── Cadres dorés ── */
 document.querySelectorAll("[data-photo]").forEach(e => {
@@ -53,7 +52,7 @@ document.querySelectorAll("[data-photo]").forEach(e => {
 
 /* ── Lieu, horaires, prix ── */
 if (ou) {
-  $("txtLieu").replaceChildren(...(C.lieu ? [el("strong", { textContent: C.lieu })] : []), C.adresse || "L’adresse exacte arrive bientôt, sur cette page.");
+  $("txtLieu").replaceChildren(...(C.lieu ? [el("strong", { textContent: C.lieu })] : []), C.adresse || "On vous donne l’adresse ici très bientôt.");
   if (C.adresse) { $("carte").hidden = false; $("carte").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(ou) }
 }
 document.querySelectorAll("[data-h]").forEach(e => { e.textContent = C.heures[e.dataset.h] || ""; e.hidden = !e.textContent });
@@ -74,7 +73,7 @@ function question(texte, type, nom, choix, deux) {
 }
 function ajouter(focus) {
   const k = "p" + (++n), nom = el("input", { id: k + "-nom", autocomplete: n === 1 ? "name" : "off", maxLength: 100 });
-  const vient = question("Vous venez ?", "radio", k + "-vient", [["Oui", "Oui, avec joie"], ["Non", "Non, hélas"]], true);
+  const vient = question("Vous venez ?", "radio", k + "-vient", [["Oui", "Oui !"], ["Non", "Non, snif"]], true);
   const dort = question("Vous dormez sur place ?", "radio", k + "-dort", [["Oui", `Oui (${C.prixNuit} € la nuit)`], ["Non", "Non"]], true);
   const regime = question("Un régime alimentaire particulier ?", "checkbox", k + "-regime", REG.map(r => [r, r]));
   const all = el("input", { id: k + "-all", maxLength: 300, placeholder: "Arachides, fruits de mer…" });
@@ -130,8 +129,8 @@ $("form").addEventListener("submit", async e => {
 });
 function merci(P) {
   const oui = P.some(p => p.vient === "Oui");
-  $("mT").textContent = oui ? "Merci, à très vite !" : "Merci de nous avoir répondu";
-  $("mP").textContent = oui ? `Votre réponse est bien enregistrée. Rendez-vous le ${D.long}.` : "Votre réponse est bien enregistrée. Vous nous manquerez.";
+  $("mT").textContent = oui ? "Youpi, à très vite !" : "Vous allez nous manquer";
+  $("mP").textContent = oui ? `C’est bien noté. Rendez-vous le ${D.long}.` : "C’est bien noté. Merci de nous avoir répondu.";
   $("mL").replaceChildren(...P.map(p => el("li", {}, el("strong", { textContent: p.nom }), " : " + (p.vient === "Oui" ? ["présent·e", p.dort === "Oui" ? "dort sur place" : "ne dort pas sur place", p.regime, p.allergies].filter(Boolean).join(", ") : "absent·e"))));
   $("form").hidden = true; $("merci").hidden = false; $("merci").focus({ preventScroll: true }); $("rsvp").scrollIntoView();
 }
