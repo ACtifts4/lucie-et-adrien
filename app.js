@@ -4,7 +4,7 @@ const el = (n, p = {}, ...k) => { const e = Object.assign(document.createElement
 
 /* ── Enveloppe ── */
 let vue = false; try { vue = sessionStorage.getItem("ouverte") === "1" } catch (e) {}
-const ouvrir = () => { racine.classList.remove("ferme"); try { sessionStorage.setItem("ouverte", "1") } catch (e) {} };
+const ouvrir = () => { racine.classList.remove("ferme"); document.getElementById("ouvrir").disabled = true; try { sessionStorage.setItem("ouverte", "1") } catch (e) {} };
 document.querySelector(".env").addEventListener("click", ouvrir); // toute l’enveloppe, sceau compris
 if (vue || location.hash.length > 1) { ouvrir(); if (location.hash.length > 1) document.querySelector(location.hash.replace(/[^#\w-]/g, ""))?.scrollIntoView() }
 
@@ -33,7 +33,7 @@ function compte() {
 tic = setInterval(compte, 1000); compte();
 
 const brut = d => `${d.getFullYear()}${p2(d.getMonth() + 1)}${p2(d.getDate())}`, deb = brut(jour), fin = brut(new Date(A, M - 1, J + 1));
-const titre = "Mariage de Lucie et Adrien", ou = [C.lieu, C.adresse].filter(Boolean).join(", ");
+const titre = "Mariage de Lucie & Adrien", ou = [C.lieu, C.adresse].filter(Boolean).join(", ");
 $("gcal").href = "https://calendar.google.com/calendar/render?" + new URLSearchParams({ action: "TEMPLATE", text: titre, dates: `${deb}/${fin}`, location: ou });
 $("ics").addEventListener("click", () => {
   const t = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Mariage//FR", "BEGIN:VEVENT", `UID:mariage-${deb}@lucie-adrien`, `DTSTAMP:${deb}T000000Z`, `DTSTART;VALUE=DATE:${deb}`, `DTEND;VALUE=DATE:${fin}`, "SUMMARY:" + titre, "LOCATION:" + ou.replace(/([,;\\])/g, "\\$1"), "END:VEVENT", "END:VCALENDAR", ""].join("\r\n");
@@ -45,10 +45,16 @@ $("ics").addEventListener("click", () => {
 /* ── Cadres dorés ── */
 document.querySelectorAll("[data-photo]").forEach(e => {
   const p = (C.photos || [])[e.dataset.photo], o = e.classList.contains("ovale");
-  e.append(p ? el("img", { className: "photo", src: p, alt: "Lucie et Adrien", loading: "lazy" })
-             : el("div", { className: "photo mono", ariaHidden: "true" }, el("span", {}, "L ", el("i", { textContent: "et" }), " A")),
+  e.append(p ? el("img", { className: "photo", src: p, alt: "Lucie & Adrien", loading: "lazy" })
+             : el("div", { className: "photo mono", ariaHidden: "true" }, el("span", {}, "L ", el("i", { textContent: "&" }), " A")),
     el("img", { className: "bord", src: `img/cadre-${o ? "ovale" : "rect"}.webp`, alt: "", width: o ? 600 : 660, height: o ? 780 : 600 }));
 });
+
+/* ── Petit « ouin » de bébé quand on répond non ── */
+const pleurs = new Audio("img/ouin.mp3"); pleurs.preload = "none"; pleurs.volume = .6;
+
+/* ── Bande photomaton ── */
+$("cabine").append(...(C.photomaton || ["", "", "", ""]).map(p => p ? el("img", { src: p, alt: "Lucie & Adrien" }) : el("div", { className: "mono", ariaHidden: "true" }, el("span", {}, "L ", el("i", { textContent: "&" }), " A"))));
 
 /* ── Lieu, horaires, prix ── */
 if (C.histoire) $("recit").textContent = C.histoire;
@@ -87,7 +93,7 @@ function ajouter(focus) {
   bloc.q = { nom: nom.parentNode, vient, dort };
   ote.addEventListener("click", () => { bloc.remove(); ranger(); $("ajout").focus() });
   bloc.addEventListener("input", e => { faute(e.target.closest(".faux"), ""); suite.hidden = val(vient) === "Non"; total() });
-  vient.addEventListener("change", e => { if (e.target.value === "Oui") coeurs(e.target.parentNode) });
+  vient.addEventListener("change", e => { if (e.target.value === "Oui") { pleurs.pause(); coeurs(e.target.parentNode) } else { pleurs.currentTime = 0; pleurs.play().catch(() => {}) } });
   gens.append(bloc); ranger(); if (focus) nom.focus();
 }
 function ranger() {
@@ -170,21 +176,10 @@ function coeurs(bouton) {
 }
 
 /* ── Mouvement : chaque élément se pose quand il arrive à l'écran ── */
-const poses = document.querySelectorAll(".save,.e-ph,.e-va,.e-ch,.e-ab,.e-bu,.recit,.jour li,.cadres .cadre,.lieu>div,.cle,.nappe");
+const poses = document.querySelectorAll(".save,.e-ph,.e-va,.e-ch,.e-ab,.e-bu,.recit,.jour li,.cadres .cadre,.lieu>div,.cle");
 const pose = new IntersectionObserver(L => L.forEach(x => { if (x.isIntersecting) { x.target.classList.add("la"); pose.unobserve(x.target) } }), { threshold: .15 });
 poses.forEach(e => { e.classList.add("pose"); pose.observe(e) });
 
-/* ── Première page : les deux plans de branches glissent selon la souris ou l'inclinaison du téléphone ── */
-if (!matchMedia("(prefers-reduced-motion:reduce)").matches) {
-  const hero = document.getElementById("accueil"), borne = v => Math.max(-1, Math.min(1, v)).toFixed(3);
-  const glisse = (x, y) => { hero.style.setProperty("--px", borne(x)); hero.style.setProperty("--py", borne(y)) };
-  hero.addEventListener("pointermove", e => { if (e.pointerType === "mouse") glisse(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1) });
-  let base = null;
-  addEventListener("deviceorientation", e => {
-    if (e.gamma === null || scrollY > innerHeight) return;
-    base ??= e.beta; glisse(e.gamma / 25, (e.beta - base) / 25);
-  });
-}
 
 /* ── Bouton flottant : masqué sur l'enveloppe et sur le formulaire ── */
 const etat = {};

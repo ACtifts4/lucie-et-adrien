@@ -27,6 +27,10 @@ window.MARIAGE = {
   // (gauche, ovale du milieu, droite).
   photos: ["", "", "", ""],
 
+  // La bande photomaton qui sort de l'enveloppe : 4 petites photos, de haut en bas.
+  // Presque carrées, ex. "img/cabine-1.jpg". Vide = votre monogramme.
+  photomaton: ["", "", "", ""],
+
   // Date limite de réponse, ex. "1er mai 2028". Vide = rien ne s'affiche.
   repondreAvant: "",
 
