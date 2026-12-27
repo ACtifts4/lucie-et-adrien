@@ -73,7 +73,7 @@ a{color:inherit;text-underline-offset:4px}
 .compte #phrase{font-style:italic;font-size:clamp(20px,2.4vw,26px)}
 
 /* Quand et où */
-.lieu{position:relative;background:#a5b28e url(img/canson.webp) 0 0/300px;color:#26301c;text-align:center;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px) minmax(0,1fr);gap:clamp(20px,4vw,60px);align-items:center;padding-block:clamp(100px,10vw,140px)}
+.lieu{position:relative;background:#868f62 url(img/canson-olive.webp) 0 0/300px;color:#141a0d;text-align:center;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px) minmax(0,1fr);gap:clamp(20px,4vw,60px);align-items:center;padding-block:clamp(100px,10vw,140px)}
 .lieu h2{color:inherit}.lieu p{max-width:26ch;margin-inline:auto;font-size:20px}.lieu p.caps{font-size:clamp(15px,1.5vw,19px);color:inherit}
 .lieu strong{display:block;font-weight:400;font-size:24px}
 .lieu .photo{object-position:33% 40%}

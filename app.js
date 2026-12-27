@@ -138,7 +138,7 @@ function merci(P) {
 }
 $("modif").addEventListener("click", () => { $("merci").hidden = true; $("form").hidden = false; $("rsvp").scrollIntoView() });
 
-/* ── « Oui, avec joie » : confettis en forme de cœur, verts et blancs ── */
+/* ── « Oui, avec joie » : confettis en forme de cœur, blancs et rouges aquarelle ── */
 function coeurs(bouton) {
   if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
   document.querySelector(".coeurs")?.remove();
@@ -146,7 +146,9 @@ function coeurs(bouton) {
   const toile = el("canvas", { className: "coeurs", width: W * d, height: H * d, ariaHidden: "true" }), c = toile.getContext("2d");
   document.body.append(toile);
   const forme = new Path2D("M0 9C-5 5-10 1-10-4A5.200 5.200 0 0 1 0-6A5.200 5.200 0 0 1 10-4C10 1 5 5 0 9Z");
-  const teintes = ["#ffffff", "#fffdf4", "#a5b28e", "#7f9466", "#5f7a48", "#cbd8b5"], h = (a, b) => a + Math.random() * (b - a);
+  // rouge delave au centre, pigment plus dense au bord, comme une goutte d'aquarelle
+  const goutte = (clair, plein, bord) => { const g = c.createRadialGradient(-2.500, -2, .5, 0, 0, 11.500); g.addColorStop(0, clair); g.addColorStop(.55, plein); g.addColorStop(1, bord); return g };
+  const teintes = [["#ffffff", "#fffdfa", "#f8ece6"], ["#ffffff", "#fffaf6", "#f3dfd8"], ["#e59a98", "#cb5a62", "#a83a48"], ["#efb9b3", "#da7d7e", "#bd5560"], ["#d97a7c", "#b84452", "#962f3f"], ["#f6d5cf", "#eaaca8", "#d08484"]].map(t => goutte(...t)), h = (a, b) => a + Math.random() * (b - a);
   const L = Array.from({ length: W < 600 ? 70 : 120 }, () => {
     const a = h(-Math.PI * .92, -Math.PI * .08), v = h(260, 820);
     return { x: r.left + r.width * h(.2, .8), y: r.top + r.height / 2, vx: Math.cos(a) * v * .75, vy: Math.sin(a) * v, t: h(.6, 1.5), rot: h(-.6, .6), vr: h(-2, 2), ph: h(0, 6.28), bat: h(3, 6), vie: h(2.2, 3.600), c: teintes[Math.floor(Math.random() * teintes.length)] };
@@ -161,7 +163,7 @@ function coeurs(bouton) {
       p.vx *= 1 - 1.500 * dt; p.vy = Math.min(p.vy * (1 - .9 * dt) + 640 * dt, 210); p.rot += p.vr * dt;
       p.x += (p.vx + Math.sin(age * 2.500 + p.ph) * 34) * dt; p.y += p.vy * dt;
       c.save(); c.translate(p.x, p.y); c.rotate(p.rot); c.scale(p.t * (.45 + .55 * Math.abs(Math.cos(age * p.bat + p.ph))), p.t);
-      c.globalAlpha = Math.min(1, (p.vie - age) / .7); c.fillStyle = p.c; c.fill(forme); c.lineWidth = .9; c.strokeStyle = "rgba(76,96,58,.55)"; c.stroke(forme); c.restore();
+      c.globalAlpha = Math.min(.94, (p.vie - age) / .7); c.fillStyle = p.c; c.fill(forme); c.lineWidth = .7; c.strokeStyle = "rgba(150,52,64,.5)"; c.stroke(forme); c.restore();
     }
     reste ? requestAnimationFrame(image) : toile.remove();
   });
