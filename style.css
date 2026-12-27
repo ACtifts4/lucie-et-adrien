@@ -309,10 +309,6 @@ footer{background:url(img/or.webp) 50% 0/1000px 300px repeat-x,#f8f2e3 url(img/c
 
 
 /* Gypsophile legere derriere le carton, elle monte avec lui */
-.gy{position:absolute;max-width:none;height:auto;width:calc(var(--w)*.86);right:calc(100% - var(--w)*.43);bottom:calc(var(--h)*.5);transform-origin:99% 99%;opacity:.72;transition:transform 2s cubic-bezier(.3,0,.12,1) .8s}
-.gy1{transform:rotate(-6deg)}
-.gy2{transform:scaleX(-1) rotate(4deg)}
-.gy3{width:calc(var(--w)*.74);bottom:calc(var(--h)*.6);transform:rotate(38deg);opacity:.6}
 
 /* Enveloppe fermee */
 .ferme body{overflow:hidden;height:100svh}
@@ -337,9 +333,6 @@ footer{background:url(img/or.webp) 50% 0/1000px 300px repeat-x,#f8f2e3 url(img/c
 @keyframes surgit{0%{transform:scale(.35) rotate(-10deg)}55%{transform:scale(1.09) rotate(3deg)}78%{transform:scale(.97) rotate(-1deg)}100%{transform:none}}
 .cle.la .etq{animation-delay:.8s;animation-fill-mode:none}
 @keyframes etiquette{0%{transform:none}10%{transform:rotate(-14deg)}25%{transform:rotate(11deg)}40%{transform:rotate(-8deg)}55%{transform:rotate(5deg)}70%{transform:rotate(-2.800deg)}85%{transform:rotate(1.200deg)}100%{transform:none}}
-.gy{width:calc(var(--w)*1.18);opacity:.8;bottom:calc(var(--h)*.56);filter:brightness(.9) saturate(1.15)}
-.gy1{transform:rotate(4deg)}.gy2{transform:scaleX(-1) rotate(7deg)}.gy3{width:calc(var(--w)*1.02);transform:rotate(40deg);opacity:.65;bottom:calc(var(--h)*.6)}
-.ferme .gy{transform:translateY(130%) scale(.5);visibility:hidden}
 
 /* Le mot de la fin : grande ecriture et bande photo, rien d'autre */
 footer{background:#f7f0e2 url(img/satin-large.webp) 50% 60%/cover;color:var(--foret);font-weight:400;text-align:left;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(30px,6vw,110px);padding:clamp(70px,8vw,120px) max(7vw,50% - 560px);min-height:min(86svh,760px)}
@@ -354,3 +347,11 @@ footer .hate{font-size:min(23vw,120px)}
 .pellicule{width:calc(100vw + 30px);margin-left:-39px;padding:9px;gap:8px;grid-template-columns:repeat(4,1fr);transform:rotate(-3.500deg)}}
 @media(min-width:900px){.ferme .env{transform:translateY(-20svh) scale(1.24)}}
 @media(max-width:899px){.ferme .aide{margin-bottom:22px}}
+
+/* Gypsophile posee sur l'enveloppe ouverte, a cote de la bande photo */
+.gypso2{position:absolute;z-index:5;width:43%;height:auto;left:4%;bottom:-5%;transform-origin:90% 90%;filter:drop-shadow(0 2px 2px rgba(40,52,30,.35));pointer-events:none}
+html:not(.ferme) .gypso2{animation:pose 1.300s cubic-bezier(.2,.7,.2,1) 2.900s both}
+.ferme .gypso2{visibility:hidden}
+html:not(.ferme) .brin{opacity:0;transition:opacity .6s}
+@keyframes pose{from{opacity:0;transform:translate(6%,10%) rotate(9deg) scale(.86)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){html:not(.ferme) .gypso2{animation:none}}
