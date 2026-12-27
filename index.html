@@ -17,23 +17,19 @@
 <link rel="icon" type="image/webp" href="img/sceau.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Pinyon+Script&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Pinyon+Script&display=swap">
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.classList.add("ferme")</script>
 </head>
 <body>
 
 <header class="hero" id="accueil">
-  <img class="vase" src="img/vase.webp" alt="">
-  <div class="cadre ovale portrait" data-photo="0"></div>
   <div class="intro"><p class="caps">Nous nous marions !</p><p class="script">Lucie <i>et</i> Adrien</p></div>
 
   <div class="env">
     <img class="napperon" src="img/napperon.webp" alt="" width="860" height="860">
     <div class="dos"></div>
     <div class="slot"><div class="carte">
-      <div class="pola g"><img data-pola="4" src="img/chien.webp" alt=""></div>
-      <div class="pola d"><img data-pola="5" src="img/chateau.webp" alt=""></div>
       <svg viewBox="0 0 480 860" preserveAspectRatio="none" aria-hidden="true">
         <defs><pattern id="pap" width="200" height="200" patternUnits="userSpaceOnUse"><image href="img/papier.webp" width="200" height="200"/></pattern></defs>
         <path d="M14 112C58 112 92 92 96 50C142 56 178 46 202 22Q240-8 278 22C302 46 338 56 384 50C388 92 422 112 466 112V870H14Z" fill="url(#pap)"/>
@@ -44,7 +40,6 @@
         <h1><span>Lucie</span> <i>et</i> <span>Adrien</span></h1>
         <p class="date"><span data-date="jour">samedi</span><b data-date="num">8 juillet</b><span data-date="an">2028</span></p>
       </div>
-      <img class="vue" src="img/chateau-aquarelle.webp" alt="" width="1600" height="1067">
     </div></div>
     <img class="poche" src="img/env-poche.webp" alt="" width="1100" height="726">
     <div class="rabat">
@@ -52,47 +47,40 @@
       <img class="int" src="img/env-doublure.webp" alt="" width="1100" height="495">
     </div>
     <img class="brin" src="img/brin.webp" alt="" width="850" height="450">
+    <img class="brin deux" src="img/brin.webp" alt="" width="850" height="450">
     <button class="sceau" id="ouvrir" type="button" aria-label="Ouvrir l'invitation"><img src="img/sceau.webp" alt="" width="420" height="420"></button>
   </div>
-  <p class="aide">Touchez le sceau pour ouvrir l’invitation</p>
+  <p class="aide">Touchez le sceau pour ouvrir</p>
   <a class="suite" href="#compte">Découvrir la suite<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a>
 </header>
 
 <main id="contenu">
 <section class="compte" id="compte" aria-labelledby="tCompte">
-  <i class="bande h"></i><i class="bande b"></i>
-  <h2 id="tCompte" class="script">Le compte à rebours</h2>
+  <p class="caps">Réservez votre journée</p>
+  <h2 id="tCompte" class="script"><span data-date="num">8 juillet</span> <span data-date="an">2028</span></h2>
   <div class="chiffres" id="chiffres" role="timer">
     <div><b id="cJ">–</b><span>jours</span></div>
     <div><b id="cH">–</b><span>heures</span></div>
     <div><b id="cM">–</b><span>minutes</span></div>
     <div><b id="cS">–</b><span>secondes</span></div>
   </div>
-  <p id="phrase">avant le <span data-date="long">samedi 8 juillet 2028</span></p>
-  <p class="agenda">Notez la date : <a id="gcal" href="#" target="_blank" rel="noopener">Google Agenda</a><button type="button" id="ics">Calendrier iPhone</button></p>
+  <p id="phrase">avant de se dire oui</p>
 </section>
 
-<section class="lieu" id="lieu" aria-labelledby="tLieu">
-  <div class="cadre ovale medaillon" data-photo="0"></div>
-  <h2 id="tLieu" class="script">Rendez-vous au château</h2>
-  <img src="img/chateau-aquarelle.webp" width="1600" height="1067" loading="lazy" alt="Aquarelle du château : une tour ronde au toit d’ardoise, des volets rouges et un grand saule pleureur">
-  <p id="txtLieu">L’adresse exacte arrive bientôt, sur cette page.</p>
-  <a class="bouton" id="carte" hidden target="_blank" rel="noopener">Voir l’itinéraire</a>
-</section>
-
-<section class="mur" id="nous" aria-labelledby="tNous">
-  <h2 id="tNous" class="script">Lucie <i>et</i> Adrien</h2>
-  <div class="cadres">
-    <div class="cadre rect" data-photo="1"></div>
-    <div class="cadre ovale" data-photo="2"></div>
-    <div class="cadre rect" data-photo="3"></div>
-  </div>
-  <img class="vase g" src="img/vase.webp" alt="" width="675" height="900" loading="lazy">
-  <img class="vase d" src="img/vase.webp" alt="" width="675" height="900" loading="lazy">
+<section class="lieu" id="lieu" aria-label="Quand et où">
+  <i class="bande h"></i><i class="bande b"></i>
+  <div><p class="caps">Quand</p><h2 class="script" data-date="jour">samedi</h2>
+    <p><span data-date="num">8 juillet</span> <span data-date="an">2028</span></p>
+    <p class="agenda"><a id="gcal" class="pt" href="#" target="_blank" rel="noopener">Google Agenda</a><button type="button" class="pt" id="ics">Calendrier iPhone</button></p></div>
+  <div class="cadre ovale"><img class="photo" src="img/chateau.webp" alt="Le château, peint à l’aquarelle"><img class="bord" src="img/cadre-ovale.webp" alt="" width="600" height="780"></div>
+  <div><p class="caps">Où</p><h2 class="script">au château</h2>
+    <p id="txtLieu">L’adresse exacte arrive bientôt, sur cette page.</p>
+    <p class="agenda"><a id="carte" class="pt" href="#" target="_blank" rel="noopener" hidden>Voir la carte</a></p></div>
 </section>
 
 <section class="jour" id="programme" aria-labelledby="tJour">
-  <h2 id="tJour" class="script">Le jour J</h2>
+  <p class="caps">Le programme</p>
+  <h2 id="tJour" class="script">de la journée</h2>
   <ol>
     <li><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="31" cy="46" r="17"/><circle cx="49" cy="46" r="17"/><path d="M42 21l3-6h8l3 6-7 8z M42 21h14 M49 29l-3-8 3-6 3 6z"/></svg><h3>La cérémonie</h3><b data-h="ceremonie"></b><p>On se dit oui, et vous êtes aux premières loges.</p></li>
     <li><svg viewBox="0 0 80 80" aria-hidden="true"><path d="M20 18l15 5c1 10-3 17-10 17-7-1-9-10-5-22zM25 40l-5 22M13 60l14 4M60 18l-15 5c-1 10 3 17 10 17 7-1 9-10 5-22zM55 40l5 22M67 60l-14 4M19 28l15 3M61 28l-15 3M40 8v6M32 10l2 5M48 10l-2 5"/></svg><h3>Le vin d’honneur</h3><b data-h="cocktail"></b><p>Des bulles, des bouchées et des retrouvailles.</p></li>
@@ -102,6 +90,19 @@
   <p class="note" id="noteH">Les horaires seront ajoutés ici dès qu’ils seront fixés.</p>
 </section>
 
+<section class="mur" id="nous" aria-labelledby="tNous">
+  <p class="caps">Les amoureux</p>
+  <h2 id="tNous" class="script">Lucie <i>et</i> Adrien</h2>
+  <div class="cadres">
+    <div class="cadre rect" data-photo="0"></div>
+    <div class="cadre ovale" data-photo="1"></div>
+    <div class="cadre rect" data-photo="2"></div>
+  </div>
+  <img class="vase g" src="img/vase.webp" alt="" width="675" height="900" loading="lazy">
+  <img class="vase d" src="img/vase.webp" alt="" width="675" height="900" loading="lazy">
+</section>
+
+
 <section class="dormir" id="dormir" aria-labelledby="tDormir">
   <div class="cle">
     <svg viewBox="0 0 360 420" role="img" aria-label="Une clé ancienne avec son étiquette">
@@ -110,10 +111,11 @@
       <g filter="url(#o2)" transform="rotate(-14 110 210)"><path fill="url(#or)" fill-rule="evenodd" d="M110 40c14 0 22 10 21 22 13-6 29 2 29 18 0 17-16 24-29 19 1 11-5 20-12 23v16h9v12h-9v176h-18V150h-9v-12h9v-16c-7-3-13-12-12-23-13 5-29-2-29-19 0-16 16-24 29-18-1-12 7-22 21-22zm0 14a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM80 71a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM140 71a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM119 268h34v14h-10v12h10v18h-14v-9h-7v9h-13z"/></g>
       <path d="M98 78C150 60 190 90 214 128" fill="none" stroke="#f4eddb" stroke-width="4"/><path d="M98 78C140 82 180 104 214 128" fill="none" stroke="#d9cdb0" stroke-width="3"/>
       <g filter="url(#o2)" transform="rotate(9 230 250)"><path fill="#fdfaf2" fill-rule="evenodd" d="M190 116h64l42 40v216q0 10-10 10H158q-10 0-10-10V156zM222 130a9 9 0 1 0 0 18a9 9 0 1 0 0-18z"/><path d="M193 126h58l36 34v202q0 10-10 10H167q-10 0-10-10V160z" fill="none" stroke="#b8923f" stroke-width="1.5"/>
-      <text x="222" y="258" text-anchor="middle" font-size="76" font-weight="600" fill="#3c4830" id="prix">25 €</text><text x="222" y="300" text-anchor="middle" font-size="25" fill="#3c4830">la nuit</text><text x="222" y="330" text-anchor="middle" font-size="22" fill="#3c4830">par personne</text></g>
+      <text x="222" y="258" text-anchor="middle" font-size="58" font-weight="600" fill="#3c4830" id="prix">25 €</text><text x="222" y="300" text-anchor="middle" font-size="25" fill="#3c4830">la nuit</text><text x="222" y="330" text-anchor="middle" font-size="22" fill="#3c4830">par personne</text></g>
     </svg>
   </div>
   <div>
+    <p class="caps">Après la fête</p>
     <h2 id="tDormir" class="script">Dormir sur place</h2>
     <p>Pas de route à reprendre après la fête : vous pouvez passer la nuit avec nous.</p>
     <p>La nuit coûte <strong><span data-prix>25</span> € par personne</strong>. Dites-nous dans votre réponse qui reste dormir, pour que nous préparions les couchages.</p>
@@ -122,12 +124,9 @@
 </section>
 
 <section class="rsvp" id="rsvp" aria-labelledby="tRsvp">
+  <div class="nappe"><img src="img/napperon.webp" alt="" width="860" height="860" loading="lazy"><b class="caps">RSVP</b></div>
   <div class="lettre">
-    <div class="timbre" aria-hidden="true"><img src="img/chateau.webp" alt="" width="1600" height="1067" loading="lazy"><b>L et A</b><span data-date="an">2028</span></div>
-    <svg class="cachet" viewBox="0 0 200 110" aria-hidden="true"><g fill="none" stroke="#3c4830" stroke-width="2.200"><circle cx="54" cy="55" r="46"/><circle cx="54" cy="55" r="31"/><path d="M98 30q12-9 25 0t25 0 25 0 25 0M102 47q12-9 25 0t25 0 25 0 20 0M102 64q12-9 25 0t25 0 25 0 20 0M98 81q12-9 25 0t25 0 25 0 25 0"/></g><text x="54" y="53" text-anchor="middle" font-size="17" font-weight="700" fill="#3c4830" id="cachet1">8 juil.</text><text x="54" y="70" text-anchor="middle" font-size="16" font-weight="700" fill="#3c4830" data-date="an">2028</text></svg>
-    <img class="coin" src="img/bouquet.webp" alt="" width="825" height="880" loading="lazy">
     <form id="form" novalidate>
-      <p class="sur">RSVP</p>
       <h2 id="tRsvp" class="script">Serez-vous des nôtres ?</h2>
       <p class="chapo">Une seule réponse suffit pour toute la famille.<span id="avant"></span></p>
       <div id="gens"></div>
@@ -149,6 +148,7 @@
 </main>
 
 <footer>
+  <i class="bande h"></i>
   <p class="script">Lucie <i>et</i> Adrien</p>
   <p data-date="long">samedi 8 juillet 2028</p>
   <img class="chien" src="img/chien.webp" alt="Un Cavalier King Charles assis dans la gypsophile" width="410" height="540" loading="lazy">
