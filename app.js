@@ -20,7 +20,7 @@ let tic;
 function compte() {
   const r = jour - Date.now();
   if (r <= 0) {
-    clearInterval(tic); $("chiffres").hidden = true;
+    clearInterval(tic); $("chiffres").hidden = document.querySelector(".compte .caps").hidden = true;
     const auj = Date.now() < new Date(A, M - 1, J + 1);
     $("tCompte").textContent = auj ? "C’est aujourd’hui !" : "Nous sommes mariés !";
     $("phrase").textContent = auj ? "À tout à l’heure." : "Merci d’avoir partagé ce jour avec nous.";

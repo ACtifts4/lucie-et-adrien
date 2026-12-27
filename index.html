@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mariage de Lucie et Adrien</title>
-<meta name="claude:search" content="Faire-part de mariage en ligne, vert sauge, ivoire et or, décor champêtre et vintage à l'aquarelle, enveloppe en papier Canson posée sur un napperon de dentelle et cadres dorés. On touche un sceau de cire pour ouvrir l'enveloppe, puis on trouve la date, un compte à rebours, le lieu, le programme, la nuit sur place et un formulaire de réponse. Invitation digitale, save the date, RSVP.">
+<meta name="claude:search" content="Faire-part de mariage en ligne, vintage et champêtre, vert olive, sauge, ivoire et or. Une enveloppe fermée par un sceau de cire, posée sur un napperon devant un château peint à l’aquarelle, puis le compte à rebours, la date et le lieu, le programme, un mur de cadres dorés, la nuit sur place et le formulaire RSVP. Invitation digitale, save the date.">
 <meta name="description" content="Vous êtes invités ! La date, le lieu et votre réponse, tout est ici.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Mariage de Lucie et Adrien">
@@ -13,11 +13,12 @@
 <meta property="og:image" content="https://actifts4.github.io/lucie-et-adrien/img/partage.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#a7b592">
+<meta name="theme-color" content="#6c7150">
 <link rel="icon" type="image/webp" href="img/sceau.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Pinyon+Script&display=swap">
+<link rel="preload" as="image" href="img/decor.webp">
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.classList.add("ferme")</script>
 </head>
@@ -50,7 +51,7 @@
     <img class="brin deux" src="img/brin.webp" alt="" width="850" height="450">
     <button class="sceau" id="ouvrir" type="button" aria-label="Ouvrir l'invitation"><img src="img/sceau.webp" alt="" width="420" height="420"></button>
   </div>
-  <p class="aide">Touchez le sceau pour ouvrir</p>
+  <p class="aide caps">Touchez le sceau pour ouvrir</p>
   <a class="suite" href="#compte">Découvrir la suite<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a>
 </header>
 
@@ -130,7 +131,7 @@
       <h2 id="tRsvp" class="script">Serez-vous des nôtres ?</h2>
       <p class="chapo">Une seule réponse suffit pour toute la famille.<span id="avant"></span></p>
       <div id="gens"></div>
-      <button type="button" class="ajout" id="ajout">+ Ajouter une personne</button>
+      <button type="button" class="ajout" id="ajout">Ajouter une personne</button>
       <label class="champ" for="mot">Un petit mot pour nous <small>facultatif</small><textarea id="mot" rows="3" maxlength="1000"></textarea></label>
       <div class="miel" aria-hidden="true"><label>Ne pas remplir<input id="site" tabindex="-1" autocomplete="off"></label></div>
       <p class="total" id="total" aria-live="polite" hidden></p>
