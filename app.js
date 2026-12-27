@@ -142,6 +142,18 @@ const poses = document.querySelectorAll(".save,.e-ph,.e-va,.e-ch,.e-ab,.e-bu,.re
 const pose = new IntersectionObserver(L => L.forEach(x => { if (x.isIntersecting) { x.target.classList.add("la"); pose.unobserve(x.target) } }), { threshold: .15 });
 poses.forEach(e => { e.classList.add("pose"); pose.observe(e) });
 
+/* ── Première page : les deux plans de branches glissent selon la souris ou l'inclinaison du téléphone ── */
+if (!matchMedia("(prefers-reduced-motion:reduce)").matches) {
+  const hero = document.getElementById("accueil"), borne = v => Math.max(-1, Math.min(1, v)).toFixed(3);
+  const glisse = (x, y) => { hero.style.setProperty("--px", borne(x)); hero.style.setProperty("--py", borne(y)) };
+  hero.addEventListener("pointermove", e => { if (e.pointerType === "mouse") glisse(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1) });
+  let base = null;
+  addEventListener("deviceorientation", e => {
+    if (e.gamma === null || scrollY > innerHeight) return;
+    base ??= e.beta; glisse(e.gamma / 25, (e.beta - base) / 25);
+  });
+}
+
 /* ── Bouton flottant : masqué sur l'enveloppe et sur le formulaire ── */
 const etat = {};
 const guet = new IntersectionObserver(L => { L.forEach(x => etat[x.target.id || "pied"] = x.isIntersecting); $("flot").classList.toggle("vu", !Object.values(etat).some(Boolean)) });
