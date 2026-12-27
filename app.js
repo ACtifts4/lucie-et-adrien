@@ -1,0 +1,134 @@
+{
+const C = window.MARIAGE, $ = id => document.getElementById(id), racine = document.documentElement;
+const el = (n, p = {}, ...k) => { const e = Object.assign(document.createElement(n), p); e.append(...k); return e };
+
+/* ── Enveloppe ── */
+let vue = false; try { vue = sessionStorage.getItem("ouverte") === "1" } catch (e) {}
+const ouvrir = () => { racine.classList.remove("ferme"); try { sessionStorage.setItem("ouverte", "1") } catch (e) {} };
+document.querySelector(".env").addEventListener("click", ouvrir); // toute l’enveloppe, sceau compris
+if (vue || location.hash.length > 1) { ouvrir(); if (location.hash.length > 1) document.querySelector(location.hash.replace(/[^#\w-]/g, ""))?.scrollIntoView() }
+
+/* ── Date ── */
+const [A, M, J] = C.date.split("-").map(Number), jour = new Date(A, M - 1, J);
+const f = o => jour.toLocaleDateString("fr-FR", o), num = J === 1 ? "1er" : J;
+const mois = f({ month: "long" }), sem = f({ weekday: "long" });
+const D = { jour: sem, num: `${num} ${mois}`, an: String(A), long: `${sem} ${num} ${mois} ${A}` };
+document.querySelectorAll("[data-date]").forEach(e => e.textContent = D[e.dataset.date]);
+
+const p2 = n => String(n).padStart(2, "0");
+let tic;
+function compte() {
+  const r = jour - Date.now();
+  if (r <= 0) {
+    clearInterval(tic); $("chiffres").hidden = true;
+    const auj = Date.now() < new Date(A, M - 1, J + 1);
+    $("tCompte").textContent = auj ? "C’est aujourd’hui !" : "Nous sommes mariés !";
+    $("phrase").textContent = auj ? "À tout à l’heure." : "Merci d’avoir partagé ce jour avec nous.";
+    document.querySelector(".agenda").hidden = true; return;
+  }
+  const s = Math.floor(r / 1000);
+  $("cJ").textContent = Math.floor(s / 86400); $("cH").textContent = p2(Math.floor(s / 3600) % 24);
+  $("cM").textContent = p2(Math.floor(s / 60) % 60); $("cS").textContent = p2(s % 60);
+}
+tic = setInterval(compte, 1000); compte();
+
+const brut = d => `${d.getFullYear()}${p2(d.getMonth() + 1)}${p2(d.getDate())}`, deb = brut(jour), fin = brut(new Date(A, M - 1, J + 1));
+const titre = "Mariage de Lucie & Adrien", ou = [C.lieu, C.adresse].filter(Boolean).join(", ");
+$("gcal").href = "https://calendar.google.com/calendar/render?" + new URLSearchParams({ action: "TEMPLATE", text: titre, dates: `${deb}/${fin}`, location: ou });
+$("ics").addEventListener("click", () => {
+  const t = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Mariage//FR", "BEGIN:VEVENT", `UID:mariage-${deb}@lucie-adrien`, `DTSTAMP:${deb}T000000Z`, `DTSTART;VALUE=DATE:${deb}`, `DTEND;VALUE=DATE:${fin}`, "SUMMARY:" + titre, "LOCATION:" + ou.replace(/([,;\\])/g, "\\$1"), "END:VEVENT", "END:VCALENDAR", ""].join("\r\n");
+  const u = URL.createObjectURL(new Blob([t], { type: "text/calendar" }));
+  el("a", { href: u, download: "mariage-lucie-adrien.ics" }).click(); setTimeout(() => URL.revokeObjectURL(u), 5000);
+});
+
+/* ── Lieu, horaires, prix ── */
+if (ou) {
+  $("txtLieu").replaceChildren(...(C.lieu ? [el("strong", { textContent: C.lieu })] : []), C.adresse || "L’adresse exacte arrive bientôt, sur cette page.");
+  if (C.adresse) { $("carte").hidden = false; $("carte").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(ou) }
+}
+document.querySelectorAll("[data-h]").forEach(e => { e.textContent = C.heures[e.dataset.h] || ""; e.hidden = !e.textContent });
+$("noteH").hidden = Object.values(C.heures).some(Boolean);
+$("prix").textContent = C.prixNuit + " €";
+document.querySelectorAll("[data-prix]").forEach(e => e.textContent = C.prixNuit);
+if (C.repondreAvant) $("avant").textContent = ` Merci de répondre avant le ${C.repondreAvant}.`;
+
+/* ── Réponse ── */
+const REG = ["Végétarien", "Végan", "Sans gluten", "Sans lactose", "Sans porc", "Halal"];
+const gens = $("gens"); let n = 0;
+const neuf = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+let id = neuf();
+function question(texte, type, nom, choix, deux) {
+  return el("fieldset", { className: "q" }, el("legend", { textContent: texte }),
+    el("div", { className: "choix" + (deux ? " deux" : "") }, ...choix.map(([v, t], i) =>
+      el("label", {}, el("input", { type, name: nom, value: v, id: `${nom}-${i}` }), el("span", { textContent: t })))));
+}
+function ajouter(focus) {
+  const k = "p" + (++n), nom = el("input", { id: k + "-nom", autocomplete: n === 1 ? "name" : "off", maxLength: 100 });
+  const vient = question("Vous venez ?", "radio", k + "-vient", [["Oui", "Oui, avec joie"], ["Non", "Non, hélas"]], true);
+  const dort = question("Vous dormez sur place ?", "radio", k + "-dort", [["Oui", `Oui (${C.prixNuit} € la nuit)`], ["Non", "Non"]], true);
+  const regime = question("Un régime alimentaire particulier ?", "checkbox", k + "-regime", REG.map(r => [r, r]));
+  const all = el("input", { id: k + "-all", maxLength: 300, placeholder: "Arachides, fruits de mer…" });
+  const suite = el("div", { hidden: true }, dort, regime, el("label", { className: "champ" }, "Allergies ou autres précisions", all));
+  const ote = el("button", { type: "button", textContent: "Retirer" });
+  const tete = el("span");
+  const bloc = el("fieldset", { className: "pers" }, el("legend", {}, tete, ote), el("label", { className: "champ" }, "Prénom et nom", nom), vient, suite);
+  const val = q => q.querySelector("input:checked")?.value || "";
+  bloc.lire = () => { const v = val(vient) === "Oui"; return { nom: nom.value.trim(), vient: val(vient), dort: v ? val(dort) : "", regime: v ? [...regime.querySelectorAll(":checked")].map(i => i.value).join(", ") : "", allergies: v ? all.value.trim() : "" } };
+  bloc.q = { nom: nom.parentNode, vient, dort };
+  ote.addEventListener("click", () => { bloc.remove(); ranger(); $("ajout").focus() });
+  bloc.addEventListener("input", e => { faute(e.target.closest(".faux"), ""); suite.hidden = val(vient) !== "Oui"; total() });
+  gens.append(bloc); ranger(); if (focus) nom.focus();
+}
+function ranger() {
+  const L = [...gens.children];
+  L.forEach((b, i) => { b.querySelector("legend span").textContent = i ? `Personne ${i + 1}` : "Vous"; b.querySelector("legend button").hidden = L.length < 2 });
+  total();
+}
+function total() {
+  const d = [...gens.children].map(b => b.lire()).filter(p => p.dort === "Oui").length;
+  $("total").hidden = !d;
+  $("total").textContent = d ? `${d} personne${d > 1 ? "s" : ""} sur place : ${d * C.prixNuit} € pour la nuit.` : "";
+}
+function faute(q, texte) {
+  if (!q) return; q.classList.toggle("faux", !!texte); q.querySelector(".msg")?.remove();
+  q.querySelectorAll("input").forEach(i => texte ? i.setAttribute("aria-invalid", "true") : i.removeAttribute("aria-invalid"));
+  if (texte) q.append(el("span", { className: "msg", textContent: texte }));
+}
+const erreur = t => { $("erreur").textContent = t; $("erreur").hidden = !t };
+$("ajout").addEventListener("click", () => ajouter(true));
+ajouter();
+
+$("form").addEventListener("submit", async e => {
+  e.preventDefault(); erreur("");
+  if ($("site").value) return;
+  const blocs = [...gens.children], personnes = blocs.map(b => b.lire()); let premier;
+  blocs.forEach((b, i) => {
+    const p = personnes[i], v = [["nom", !p.nom, "Écrivez le prénom et le nom."], ["vient", !p.vient, "Choisissez oui ou non."], ["dort", p.vient === "Oui" && !p.dort, "Choisissez oui ou non."]];
+    v.forEach(([c, ko, t]) => { faute(b.q[c], ko ? t : ""); if (ko) premier ||= b.q[c].querySelector("input") });
+  });
+  if (premier) { premier.focus(); return }
+  if (!C.reponses) { erreur("Aperçu du site : l’envoi n’est pas encore activé, votre réponse n’a pas été enregistrée."); return }
+  const b = $("envoi"), t = b.textContent; b.disabled = true; b.textContent = "Envoi en cours…";
+  const stop = new AbortController(), delai = setTimeout(() => stop.abort(), 25000);
+  try {
+    // text/plain : seul format que Google Apps Script accepte sans requête préalable
+    const r = await fetch(C.reponses, { method: "POST", body: JSON.stringify({ id, personnes, message: $("mot").value.trim() }), signal: stop.signal });
+    if (!(await r.json()).ok) throw 0;
+    merci(personnes);
+  } catch (x) { erreur("Votre réponse n’est pas partie. Vérifiez votre connexion, puis réessayez : rien n’est effacé.") }
+  clearTimeout(delai); b.disabled = false; b.textContent = t;
+});
+function merci(P) {
+  const oui = P.some(p => p.vient === "Oui");
+  $("mT").textContent = oui ? "Merci, à très vite !" : "Merci de nous avoir répondu";
+  $("mP").textContent = oui ? `Votre réponse est bien enregistrée. Rendez-vous le ${D.long}.` : "Votre réponse est bien enregistrée. Vous nous manquerez.";
+  $("mL").replaceChildren(...P.map(p => el("li", {}, el("strong", { textContent: p.nom }), " : " + (p.vient === "Oui" ? ["présent·e", p.dort === "Oui" ? "dort sur place" : "ne dort pas sur place", p.regime, p.allergies].filter(Boolean).join(", ") : "absent·e"))));
+  $("form").hidden = true; $("merci").hidden = false; $("merci").focus({ preventScroll: true }); $("rsvp").scrollIntoView();
+}
+$("modif").addEventListener("click", () => { $("merci").hidden = true; $("form").hidden = false; $("rsvp").scrollIntoView() });
+
+/* ── Bouton flottant : masqué sur l'enveloppe et sur le formulaire ── */
+const etat = {};
+const guet = new IntersectionObserver(L => { L.forEach(x => etat[x.target.id || "pied"] = x.isIntersecting); $("flot").classList.toggle("vu", !Object.values(etat).some(Boolean)) });
+[$("accueil"), $("dormir"), $("rsvp"), document.querySelector("footer")].forEach(x => guet.observe(x));
+}
