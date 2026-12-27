@@ -51,17 +51,30 @@ document.querySelectorAll("[data-photo]").forEach(e => {
 });
 
 /* ── Petit « ouin » de bébé quand on répond non ── */
-const pleurs = new Audio("img/ouin.mp3"); pleurs.preload = "none"; pleurs.volume = .6;
-const froufrou = new Audio("img/confettis.mp3"); froufrou.preload = "none"; froufrou.volume = .7;
+// Sons charges et decodes d'avance : ils partent a l'instant du clic
+const sons = {}, prets = {}; let ondes = null, joue = null;
+["yeah", "ouin"].forEach(n => sons[n] = fetch(`img/${n}.mp3`).then(r => r.ok ? r.arrayBuffer() : null).catch(() => null));
+const preparer = () => {
+  const Ctx = window.AudioContext || window.webkitAudioContext;
+  if (!ondes && Ctx) {
+    ondes = new Ctx();
+    for (const n in sons) sons[n].then(b => b && ondes.decodeAudioData(b, s => prets[n] = s, () => {}));
+  }
+  ondes?.resume?.()?.catch?.(() => {});
+};
+["pointerdown", "touchend", "keydown"].forEach(e => addEventListener(e, preparer, { passive: true }));
+const son = (n, force) => {
+  preparer(); try { joue?.stop() } catch { }
+  if (!prets[n]) return;
+  joue = ondes.createBufferSource(); const v = ondes.createGain(); v.gain.value = force;
+  joue.buffer = prets[n]; joue.connect(v).connect(ondes.destination); joue.start();
+};
 
 /* ── Bande photomaton ── */
 const bande = () => (C.photomaton || ["", "", "", ""]).map(p => p ? el("img", { src: p, alt: "Lucie & Adrien" }) : el("div", { className: "mono", ariaHidden: "true" }, el("span", {}, "L ", el("i", { textContent: "&" }), " A")));
 $("cabine").append(...bande());
 $("pellicule").append(...bande());
 
-/* ── Fin : jours restants ── */
-const reste = Math.ceil((jour - new Date()) / 864e5);
-$("reste").textContent = reste > 1 ? `Plus que ${reste} dodos.` : reste === 1 ? "C’est demain !" : reste === 0 ? "C’est aujourd’hui !" : "";
 
 /* ── Lieu, horaires, prix ── */
 if (C.histoire) $("recit").textContent = C.histoire;
@@ -100,7 +113,7 @@ function ajouter(focus) {
   bloc.q = { nom: nom.parentNode, vient, dort };
   ote.addEventListener("click", () => { bloc.remove(); ranger(); $("ajout").focus() });
   bloc.addEventListener("input", e => { faute(e.target.closest(".faux"), ""); suite.hidden = val(vient) === "Non"; total() });
-  vient.addEventListener("change", e => { if (e.target.value === "Oui") { pleurs.pause(); froufrou.currentTime = 0; froufrou.play().catch(() => {}); coeurs(e.target.parentNode) } else { froufrou.pause(); pleurs.currentTime = 0; pleurs.play().catch(() => {}) } });
+  vient.addEventListener("change", e => { if (e.target.value === "Oui") { son("yeah", .8); coeurs(e.target.parentNode) } else son("ouin", .6); });
   gens.append(bloc); ranger(); if (focus) nom.focus();
 }
 function ranger() {
@@ -190,10 +203,11 @@ poses.forEach(e => { e.classList.add("pose"); pose.observe(e) });
 
 /* ── Dentelle du formulaire : la hauteur tombe toujours sur un nombre entier de motifs, le dessin ne change donc jamais ── */
 const lettre = document.querySelector(".lettre");
+let plus = 0;
 const caler = () => {
-  lettre.style.setProperty("--plus", "0px");
-  const d = parseFloat(getComputedStyle(lettre).borderTopWidth), h = lettre.getBoundingClientRect().height - 2 * d;
-  lettre.style.setProperty("--plus", Math.ceil(h / d) * d - h + "px");
+  const d = parseFloat(getComputedStyle(lettre).borderTopWidth), h = lettre.getBoundingClientRect().height - 2 * d - plus;
+  const p = Math.round((Math.ceil((h - .5) / d) * d - h) * 100) / 100;
+  if (Math.abs(p - plus) > .3) lettre.style.setProperty("--plus", (plus = p) + "px");
 };
 const surLettre = new ResizeObserver(caler);
 [...lettre.children].forEach(e => surLettre.observe(e));

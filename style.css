@@ -222,7 +222,7 @@ footer .script{font-size:clamp(56px,10vw,92px);color:#26301c}
 .rsvp{background:#6d8054 url(img/canson.webp) 0 0/300px;background-blend-mode:multiply}
 
 /* Le tour en dentelle */
-.lettre{--d:34px;border:var(--d) solid #0000;border-image:url(img/dentelle-tour.svg) 44/var(--d)/0 round;background:#fdfaf2;background-clip:padding-box;box-shadow:none;outline:0;border-radius:0;max-width:790px;padding:clamp(40px,6vw,60px) clamp(16px,5vw,52px);filter:drop-shadow(0 8px 14px rgba(14,20,8,.5))}
+.lettre{--d:34px;border:var(--d) solid #0000;border-image:url(img/dentelle-tour.svg) 44/var(--d)/0 round;background:#fdfaf2;background-clip:padding-box;box-shadow:none;outline:0;border-radius:0;max-width:790px;padding:clamp(40px,6vw,60px) clamp(16px,5vw,52px)}
 .lettre::before{content:"";position:absolute;inset:4px;border:1px solid #c9b57c;pointer-events:none}
 
 @media(max-width:899px){.lieu{grid-template-columns:minmax(0,1fr)}.lieu>div:nth-of-type(n){justify-self:center}.chateau img{height:clamp(400px,96vw,680px);object-position:36% 40%}}
@@ -355,3 +355,10 @@ html:not(.ferme) .gypso2{animation:pose 1.300s cubic-bezier(.2,.7,.2,1) 2.900s b
 html:not(.ferme) .brin{opacity:0;transition:opacity .6s}
 @keyframes pose{from{opacity:0;transform:translate(6%,10%) rotate(9deg) scale(.86)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){html:not(.ferme) .gypso2{animation:none}}
+
+/* Ombre fixe du carton (un filtre faisait trembloter la dentelle) */
+.lettre{filter:none}.lettre::after{box-shadow:0 12px 26px 2px rgba(14,20,8,.42)}
+/* Cachet un peu plus haut une fois l'enveloppe ouverte */
+html:not(.ferme) .sceau{top:52.500%}
+.reste{line-height:1.45}
+@media(max-width:760px){.reste{font-size:min(5.400vw,23px)}}
