@@ -65,7 +65,7 @@ a{color:inherit;text-underline-offset:4px}
 /* Compte à rebours */
 .caps{font-size:clamp(15px,1.5vw,19px);letter-spacing:.16em;text-transform:uppercase}
 .caps+h2{margin-top:.08em}
-.compte{text-align:center;padding-block:clamp(72px,8vw,110px)}
+.compte{text-align:center;background:#f8f2e3 url(img/canson-ivoire.webp) 0 0/300px;padding-block:clamp(72px,8vw,110px)}
 .chiffres{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:820px;margin:30px auto 18px}
 .chiffres div+div{border-left:1px solid #b9b08c}
 .chiffres b{display:block;font-weight:400;color:var(--foret);font-size:clamp(34px,10.300vw,104px);line-height:1;font-variant-numeric:lining-nums tabular-nums}
@@ -227,3 +227,4 @@ footer .script{font-size:clamp(56px,10vw,92px);color:#26301c}
   .e-bu{left:-14%;bottom:-6vw;width:78%;z-index:0}
   .e-gy{right:-4%;width:72%}
 }
+.planche .bande,.lieu .bande.h{background-image:url(img/dentelle-ivoire.svg)}
