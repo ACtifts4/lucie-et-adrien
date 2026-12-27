@@ -10,8 +10,8 @@ window.MARIAGE = {
   histoire: "Au bout de cinq ans ensemble, nous avons décidé de nous marier. Et ce grand jour, c’est avec vous que nous voulons le vivre.",
 
   // Lieu. Tant que "adresse" est vide, le site annonce qu'elle arrive.
-  lieu: "",       // ex. "Château de …"
-  adresse: "",    // ex. "12 route du Lac, 00000 Ville"
+  lieu: "Château des Landes",
+  adresse: "49560 Cléré-sur-Layon",
 
   // Horaires, ex. "15 h". Vide = rien ne s'affiche.
   heures: { ceremonie: "", cocktail: "", diner: "", fete: "" },

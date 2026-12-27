@@ -230,7 +230,7 @@ footer .script{font-size:clamp(56px,10vw,92px);color:#26301c}
 @keyframes brise{from{rotate:-1deg}to{rotate:1.400deg}}
 
 /* Le chateau, en pleine largeur */
-.lieu{padding-top:0;grid-template-columns:minmax(0,1fr) minmax(0,1fr);max-width:none;row-gap:clamp(40px,5vw,64px)}
+.lieu{padding-top:0;align-items:start;grid-template-columns:minmax(0,1fr) minmax(0,1fr);max-width:none;row-gap:clamp(40px,5vw,64px)}
 .chateau{position:relative;grid-column:1/-1;margin:0 calc(max(20px,5vw)*-1);overflow:hidden}
 .chateau img{display:block;width:100%;height:clamp(420px,56vw,860px);object-fit:cover;object-position:50% 30%}
 .chateau .bande{z-index:1}.chateau .bande.b{background-image:url(img/dentelle-sauge.svg)}
