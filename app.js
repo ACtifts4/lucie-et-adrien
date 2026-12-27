@@ -12,7 +12,7 @@ if (vue || location.hash.length > 1) { ouvrir(); if (location.hash.length > 1) d
 const [A, M, J] = C.date.split("-").map(Number), jour = new Date(A, M - 1, J);
 const f = o => jour.toLocaleDateString("fr-FR", o), num = J === 1 ? "1er" : J;
 const mois = f({ month: "long" }), sem = f({ weekday: "long" });
-const D = { jour: sem, num: `${num} ${mois}`, an: String(A), long: `${sem} ${num} ${mois} ${A}` };
+const D = { jour: sem, num: `${num} ${mois}`, an: String(A), court: `${String(J).padStart(2, "0")}.${String(M).padStart(2, "0")}.${A}`, long: `${sem} ${num} ${mois} ${A}` };
 document.querySelectorAll("[data-date]").forEach(e => e.textContent = D[e.dataset.date]);
 
 const p2 = n => String(n).padStart(2, "0");
@@ -135,6 +135,11 @@ function merci(P) {
   $("form").hidden = true; $("merci").hidden = false; $("merci").focus({ preventScroll: true }); $("rsvp").scrollIntoView();
 }
 $("modif").addEventListener("click", () => { $("merci").hidden = true; $("form").hidden = false; $("rsvp").scrollIntoView() });
+
+/* ── Mouvement : chaque élément se pose quand il arrive à l'écran ── */
+const poses = document.querySelectorAll(".save,.e-ph,.e-va,.e-to,.e-ch,.e-ab,.e-bu,.jour li,.cadres .cadre,.lieu>div,.cle,.nappe");
+const pose = new IntersectionObserver(L => L.forEach(x => { if (x.isIntersecting) { x.target.classList.add("la"); pose.unobserve(x.target) } }), { threshold: .15 });
+poses.forEach(e => { e.classList.add("pose"); pose.observe(e) });
 
 /* ── Bouton flottant : masqué sur l'enveloppe et sur le formulaire ── */
 const etat = {};

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mariage de Lucie et Adrien</title>
-<meta name="claude:search" content="Faire-part de mariage en ligne, vintage et champêtre, vert olive, sauge, ivoire et or. Une enveloppe fermée par un sceau de cire, posée sur un napperon devant un château peint à l’aquarelle, puis le compte à rebours, la date et le lieu, le programme, un mur de cadres dorés, la nuit sur place et le formulaire RSVP. Invitation digitale, save the date.">
+<meta name="claude:search" content="Faire-part de mariage en ligne, champêtre et vintage, vert sauge, blanc et or. Une enveloppe sauge fermée par un sceau de cire blanc sur papier froissé, puis une planche Save the date animée avec cadre en arabesques, cadre doré, vase, tournesol, gypsophile, Cavalier King Charles et abeille, le compte à rebours, le lieu, le programme et le formulaire RSVP.">
 <meta name="description" content="Vous êtes invités ! La date, le lieu et votre réponse, tout est ici.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Mariage de Lucie et Adrien">
@@ -13,18 +13,21 @@
 <meta property="og:image" content="https://actifts4.github.io/lucie-et-adrien/img/partage.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#6c7150">
+<meta name="theme-color" content="#f6f5f0">
 <link rel="icon" type="image/webp" href="img/sceau.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Pinyon+Script&display=swap">
-<link rel="preload" as="image" href="img/decor.webp">
+<link rel="preload" as="image" href="img/env-rabat.webp">
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.classList.add("ferme")</script>
 </head>
 <body>
 
 <header class="hero" id="accueil">
+  <img class="branche b1 vent" src="img/rameau.webp" alt="" width="450" height="675">
+  <img class="branche b2 vent" src="img/eucalyptus.webp" alt="" width="450" height="675">
+  <img class="branche b3 vent" src="img/gypso.webp" alt="" width="935" height="825">
   <div class="intro"><p class="caps">Nous nous marions !</p><p class="script">Lucie <i>et</i> Adrien</p></div>
 
   <div class="env">
@@ -52,13 +55,30 @@
     <button class="sceau" id="ouvrir" type="button" aria-label="Ouvrir l'invitation"><img src="img/sceau.webp" alt="" width="420" height="420"></button>
   </div>
   <p class="aide caps">Touchez le sceau pour ouvrir</p>
-  <a class="suite" href="#compte">Découvrir la suite<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a>
+  <a class="suite" href="#planche">Découvrir la suite<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a>
 </header>
 
 <main id="contenu">
+<section class="planche" id="planche" aria-labelledby="tSave">
+  <div class="scene">
+    <img class="e-eu vent" src="img/eucalyptus.webp" alt="" width="450" height="675">
+    <img class="e-ra vent" src="img/rameau.webp" alt="" width="450" height="675">
+    <img class="e-bu" src="img/buisson.webp" alt="" width="850" height="450">
+    <div class="save"><img src="img/cadre-blanc.webp" alt="" width="1000" height="1340">
+      <div><h2 id="tSave" class="script">Save the date</h2><p class="script">Lucie <i>et</i> Adrien</p><p class="num" data-date="court">08.07.2028</p></div></div>
+    <div class="cadre ovale e-ph" data-photo="0"></div>
+    <img class="e-va" src="img/vase.webp" alt="" width="675" height="900">
+    <img class="e-to" src="img/tournesol.webp" alt="" width="405" height="405">
+    <img class="e-ch" src="img/chien.webp" alt="Un Cavalier King Charles" width="410" height="540">
+    <span class="e-ab"><img src="img/abeille.webp" alt="" width="210" height="180"></span>
+  </div>
+  <img class="e-gy vent" src="img/gypso.webp" alt="" width="935" height="825">
+  <i class="bande b"></i>
+</section>
+
 <section class="compte" id="compte" aria-labelledby="tCompte">
-  <p class="caps">Réservez votre journée</p>
-  <h2 id="tCompte" class="script"><span data-date="num">8 juillet</span> <span data-date="an">2028</span></h2>
+  <p class="caps">Le grand jour approche</p>
+  <h2 id="tCompte" class="script">Compte à rebours</h2>
   <div class="chiffres" id="chiffres" role="timer">
     <div><b id="cJ">–</b><span>jours</span></div>
     <div><b id="cH">–</b><span>heures</span></div>
@@ -95,9 +115,9 @@
   <p class="caps">Les amoureux</p>
   <h2 id="tNous" class="script">Lucie <i>et</i> Adrien</h2>
   <div class="cadres">
-    <div class="cadre rect" data-photo="0"></div>
-    <div class="cadre ovale" data-photo="1"></div>
-    <div class="cadre rect" data-photo="2"></div>
+    <div class="cadre rect" data-photo="1"></div>
+    <div class="cadre ovale" data-photo="2"></div>
+    <div class="cadre rect" data-photo="3"></div>
   </div>
   <img class="vase g" src="img/vase.webp" alt="" width="675" height="900" loading="lazy">
   <img class="vase d" src="img/vase.webp" alt="" width="675" height="900" loading="lazy">
@@ -152,8 +172,6 @@
   <i class="bande h"></i>
   <p class="script">Lucie <i>et</i> Adrien</p>
   <p data-date="long">samedi 8 juillet 2028</p>
-  <img class="chien" src="img/chien.webp" alt="Un Cavalier King Charles assis dans la gypsophile" width="410" height="540" loading="lazy">
-  <img class="abeille" src="img/abeille.webp" alt="" width="210" height="180" loading="lazy">
   <img class="prairie" src="img/prairie.webp" alt="" width="2000" height="400" loading="lazy">
 </footer>
 <a class="flot" id="flot" href="#rsvp">Répondre</a>
