@@ -456,21 +456,21 @@ html:not(.ferme) .sceau{top:52.500%}
 
 /* ═════ Arrivee : papier plie sans chateau, enveloppe deja ouverte, fond ivoire uni ═════ */
 .hero{background:#f7f2e7 url(img/canson.webp) 0 0/300px;background-blend-mode:soft-light}
-.papier{position:absolute;inset:0;background:#eae3d2 url(img/papier-plie-large.webp) 50% 50%/cover}
-@media(max-aspect-ratio:1/1){.papier{background-image:url(img/papier-plie-haut.webp)}}
+.papier{position:absolute;inset:0;background:#96a382 url(img/enveloppe-large.webp) 50% 50%/cover}
+@media(max-aspect-ratio:1/1){.papier{background-image:url(img/enveloppe-haut.webp)}}
 html:not(.ferme):not(.efface) .pli{display:none}
 .efface .pli{opacity:0;transition:opacity .6s ease;pointer-events:none}
 .rabat,.env,.sceau{transition:none}
 /* L'invitation monte lentement, un reflet la traverse, puis le reste suit */
-.carte{transition:transform 3.200s cubic-bezier(.3,.05,.16,1) .4s}
+.carte{transition:transform 3.200s cubic-bezier(.3,.05,.16,1) 1s}
 .carte::after{content:"";position:absolute;inset:0;background:linear-gradient(112deg,#0000 42%,rgba(255,244,212,.75) 50%,#0000 58%) 130% 0/300% 100% no-repeat;opacity:0;pointer-events:none}
-html:not(.ferme) .carte::after{animation:reflet 2s ease-in-out 2.300s}
+html:not(.ferme) .carte::after{animation:reflet 2s ease-in-out 2.900s}
 @keyframes reflet{0%{opacity:0;background-position:115% 0}25%,75%{opacity:1}100%{opacity:0;background-position:-15% 0}}
-html:not(.ferme) .cabine{animation:photos 2.600s cubic-bezier(.35,0,.2,1) 2.200s both}
-html:not(.ferme) .petit{animation:sortie 2.600s cubic-bezier(.35,0,.2,1) 2.700s both}
-html:not(.ferme) .gypso2{animation:pose 1.400s cubic-bezier(.2,.7,.2,1) 4.300s both}
-html:not(.ferme) .noue{animation:noue 1.600s cubic-bezier(.2,.7,.2,1) 4.500s both}
-.suite{transition:opacity .6s 5.400s}
+html:not(.ferme) .cabine{animation:photos 2.600s cubic-bezier(.35,0,.2,1) 2.800s both}
+html:not(.ferme) .petit{animation:sortie 2.600s cubic-bezier(.35,0,.2,1) 3.300s both}
+html:not(.ferme) .gypso2{animation:pose 1.400s cubic-bezier(.2,.7,.2,1) 4.900s both}
+html:not(.ferme) .noue{animation:noue 1.600s cubic-bezier(.2,.7,.2,1) 5.100s both}
+.suite{transition:opacity .6s 6s}
 /* Petite carte festonnee vert sauge, double filet blanc */
 .petit{background:none;outline:0;box-shadow:none;aspect-ratio:681/824;--b:66%;width:calc(var(--w)*.56)}
 .petit img{width:100%}
@@ -479,4 +479,13 @@ html:not(.ferme) .noue{animation:noue 1.600s cubic-bezier(.2,.7,.2,1) 4.500s bot
 @media(max-width:760px){.petit{--g:61%;--b:31%;width:calc(var(--w)*.44)}.petit p{font-size:calc(var(--w)*.032)}.petit span{font-size:calc(var(--w)*.07)}}
 @media(min-width:761px) and (max-aspect-ratio:1/1){.petit{--g:84%;--b:60%;width:calc(var(--w)*.38)}.petit p{font-size:calc(var(--w)*.027)}.petit span{font-size:calc(var(--w)*.06)}}
 @media(max-width:760px){.mots .aide{font-size:14px;letter-spacing:.08em}}
-@media(max-width:760px) and (max-aspect-ratio:1/1){.papier{background-size:auto 124%}}
+/* Sceau d'arrivee ivoire et or */
+.cachet{filter:drop-shadow(0 1px 1px rgba(70,55,20,.35)) drop-shadow(0 8px 9px rgba(60,50,24,.42))}
+/* L'invitation : carton Canson epais, bords dechires a la main (le bas reste dans l'enveloppe) */
+.carte{background:none;box-shadow:none}
+.carte::before{content:"";position:absolute;inset:calc(var(--w)*-.0374) calc(var(--w)*-.0374) 0;background:url(img/carton-dechire.webp) 50% 0/100% auto no-repeat}
+.carte::after{inset:calc(var(--w)*.012) calc(var(--w)*.012) 0}
+/* Les deux enveloppes, fermee puis ouverte, dans le meme vert sauge */
+.dos{background:#7f8c6d}
+.mots,.mots .script,.mots .aide{color:#28331d}
+.mots .aide{color:#303b24}
