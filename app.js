@@ -7,18 +7,24 @@ let vue = false; try { vue = sessionStorage.getItem("ouverte") === "1" } catch (
 const ouvrir = () => { racine.classList.remove("ferme"); document.getElementById("ouvrir").disabled = true; try { sessionStorage.setItem("ouverte", "1") } catch (e) {} };
 // Le papier plie s'ecarte, puis l'enveloppe apparait et s'ouvre a son tour
 const deplier = () => {
-  if (racine.classList.contains("deplie")) return;
-  racine.classList.add("deplie"); setTimeout(ouvrir, matchMedia("(prefers-reduced-motion:reduce)").matches ? 0 : 1500);
-  setTimeout(() => racine.classList.remove("deplie"), 2600);
+  if (racine.classList.contains("brise")) return;
+  const calme = matchMedia("(prefers-reduced-motion:reduce)").matches, t = calme ? 0 : 420;
+  racine.classList.add("brise"); // la cire casse en deux, puis le papier emporte chaque moitie
+  setTimeout(() => racine.classList.add("deplie"), t); setTimeout(ouvrir, calme ? 0 : t + 1500);
+  setTimeout(() => racine.classList.remove("deplie"), t + 2600);
 };
 document.getElementById("pli").addEventListener("click", deplier);
 if (vue || location.hash.length > 1) { ouvrir(); if (location.hash.length > 1) document.querySelector(location.hash.replace(/[^#\w-]/g, ""))?.scrollIntoView() }
+
+/* ── Prénom de l'invité : ajoutez ?pour=Camille+et+Paul à la fin du lien ── */
+const invite = (new URLSearchParams(location.search).get("pour") || "").normalize("NFC").replace(/[^\p{L}\p{M}\s'’&,.-]/gu, "").replace(/\s+/g, " ").trim().slice(0, 40);
+if (invite) { $("pour").textContent = `Pour ${invite}`; $("pour").hidden = false; $("ouvrir").setAttribute("aria-label", `Ouvrir l'invitation pour ${invite}`) }
 
 /* ── Date ── */
 const [A, M, J] = C.date.split("-").map(Number), jour = new Date(A, M - 1, J);
 const f = o => jour.toLocaleDateString("fr-FR", o), num = J === 1 ? "1er" : J;
 const mois = f({ month: "long" }), sem = f({ weekday: "long" });
-const D = { jour: sem, num: `${num} ${mois}`, an: String(A), court: `${String(J).padStart(2, "0")}.${String(M).padStart(2, "0")}.${A}`, long: `${sem} ${num} ${mois} ${A}` };
+const D = { jour: sem, num: `${num} ${mois}`, complet: `${num} ${mois} ${A}`, an: String(A), court: `${String(J).padStart(2, "0")}.${String(M).padStart(2, "0")}.${A}`, long: `${sem} ${num} ${mois} ${A}` };
 document.querySelectorAll("[data-date]").forEach(e => e.textContent = D[e.dataset.date]);
 
 const p2 = n => String(n).padStart(2, "0");
@@ -26,7 +32,7 @@ let tic;
 function compte() {
   const r = jour - Date.now();
   if (r <= 0) {
-    clearInterval(tic); $("chiffres").hidden = document.querySelector(".compte .caps").hidden = true;
+    clearInterval(tic); $("chiffres").hidden = true;
     const auj = Date.now() < new Date(A, M - 1, J + 1);
     $("tCompte").textContent = auj ? "C’est aujourd’hui !" : "Nous sommes mariés !";
     $("phrase").textContent = auj ? "À tout à l’heure." : "Merci d’avoir partagé ce jour avec nous.";
@@ -82,7 +88,12 @@ $("cabine").append(...bande());
 $("pellicule").append(...bande());
 
 
+/* ── Le fil de notre histoire ── */
+$("etapes").append(...(C.etapes || []).map(([t, x]) => el("li", {}, el("h3", { textContent: t }), el("p", { textContent: x.replace("{date}", D.complet) }))));
+$("fil").hidden = (C.etapes || []).length !== 3;
+
 /* ── Lieu, horaires, prix ── */
+document.querySelectorAll("[data-lieu]").forEach(e => { e.textContent = C.lieu ? "Au " + C.lieu : ""; e.hidden = !C.lieu });
 if (C.histoire) $("recit").textContent = C.histoire;
 if (ou) {
   $("txtLieu").replaceChildren(...(C.lieu ? [el("strong", { textContent: C.lieu })] : []), C.adresse || "L’adresse exacte arrive bientôt, sur cette page.");
@@ -202,7 +213,7 @@ function coeurs(bouton) {
 }
 
 /* ── Mouvement : chaque élément se pose quand il arrive à l'écran ── */
-const poses = document.querySelectorAll(".save,.e-ph,.e-va,.e-ch,.e-ab,.e-bu,.recit,.jour li,.cadres .cadre,.lieu>div,.cle");
+const poses = document.querySelectorAll(".fil,.save,.e-ph,.e-va,.e-ab,.e-bu,.recit,.jour li,.cadres .cadre,.lieu>div,.cle");
 const pose = new IntersectionObserver(L => L.forEach(x => { if (x.isIntersecting) { x.target.classList.add("la"); pose.unobserve(x.target) } }), { threshold: .15 });
 poses.forEach(e => { e.classList.add("pose"); pose.observe(e) });
 

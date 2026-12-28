@@ -9,6 +9,14 @@ window.MARIAGE = {
   // Votre histoire, sous vos prénoms. Écrivez-la avec vos mots.
   histoire: "Au bout de cinq ans ensemble, nous avons décidé de nous marier. Et ce grand jour, c’est avec vous que nous voulons le vivre.",
 
+  // Les trois étapes du fil doré, sous votre histoire : ["titre", "petite phrase"].
+  // {date} est remplacé tout seul par la date du mariage.
+  etapes: [
+    ["Nous deux", "cinq ans déjà, main dans la main"],
+    ["Le grand saut", "on décide de se marier"],
+    ["Le grand oui", "le {date}, avec vous"]
+  ],
+
   // Lieu. Tant que "adresse" est vide, le site annonce qu'elle arrive.
   lieu: "Château des Landes",
   adresse: "49560 Cléré-sur-Layon",
