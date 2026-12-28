@@ -95,6 +95,7 @@ if (ou) {
 }
 document.querySelectorAll("[data-h]").forEach(e => { e.textContent = C.heures[e.dataset.h] || ""; e.hidden = !e.textContent });
 $("prix").textContent = C.prixNuit + " €";
+document.querySelector(".cle svg").setAttribute("aria-label", `Une clé ancienne avec son étiquette : ${C.prixNuit} € la nuit par personne`);
 document.querySelectorAll("[data-prix]").forEach(e => e.textContent = C.prixNuit);
 if (C.repondreAvant) $("avant").textContent = ` Merci de nous répondre avant le ${C.repondreAvant}.`;
 
@@ -215,9 +216,12 @@ let niche; $("toutou").addEventListener("click", e => {
   if (t.classList.toggle("sorti")) niche = setTimeout(() => t.classList.remove("sorti"), 4500);
 });
 
-const poses = document.querySelectorAll(".fil,.recit,.jour li,.cadres .cadre,.lieu>div,.cle,.adieu");
+const poses = document.querySelectorAll(".fil,.recit,.jour li,.cadres .cadre,.lieu>div,.adieu");
 const pose = new IntersectionObserver(L => L.forEach(x => { if (x.isIntersecting) { x.target.classList.add("la"); pose.unobserve(x.target) } }), { threshold: .15 });
 poses.forEach(e => { e.classList.add("pose"); pose.observe(e) });
+// La cle surgit quand on la voit vraiment, et recommence a chaque passage
+const cle = document.querySelector(".cle"); cle.classList.add("pose");
+new IntersectionObserver(([x]) => { if (x.intersectionRatio >= .55) cle.classList.add("la"); else if (!x.isIntersecting) cle.classList.remove("la") }, { threshold: [0, .55] }).observe(cle);
 
 
 /* ── Dentelle du formulaire : la hauteur tombe toujours sur un nombre entier de motifs, le dessin ne change donc jamais ── */
