@@ -443,12 +443,12 @@ html:not(.ferme) .sceau{top:52.500%}
 .carte{transition:transform 3.200s cubic-bezier(.3,.05,.16,1) 1s}
 .suite{transition:opacity .6s 6s}
 /* Petite carte festonnee vert sauge, double filet blanc */
-.petit{background:none;outline:0;box-shadow:none;aspect-ratio:681/824;--b:66%;width:calc(var(--w)*.56)}
+.petit{background:none;outline:0;box-shadow:none;aspect-ratio:681/824;--b:63%;width:calc(var(--w)*.62)}
 .petit img{width:100%}
-.petit p{color:#fbfaf2;font-size:calc(var(--w)*.036);padding-bottom:4%}
-.petit span{font-size:calc(var(--w)*.09)}
-@media(max-width:760px){.petit{--g:72%;--b:42%;width:calc(var(--w)*.35)}.petit p{font-size:calc(var(--w)*.0265)}.petit span{font-size:calc(var(--w)*.057)}}
-@media(min-width:761px) and (max-aspect-ratio:1/1){.petit{--g:84%;--b:60%;width:calc(var(--w)*.38)}.petit p{font-size:calc(var(--w)*.027)}.petit span{font-size:calc(var(--w)*.06)}}
+.petit p{color:#fbfaf2;font-size:calc(var(--w)*.040);padding-bottom:4%}
+.petit span{font-size:calc(var(--w)*.0995)}
+@media(max-width:760px){.petit{--g:70.500%;--b:37%;width:calc(var(--w)*.392)}.petit p{font-size:calc(var(--w)*.0297)}.petit span{font-size:calc(var(--w)*.064)}}
+@media(min-width:761px) and (max-aspect-ratio:1/1){.petit{--g:81%;--b:58%;width:calc(var(--w)*.42)}.petit p{font-size:calc(var(--w)*.030)}.petit span{font-size:calc(var(--w)*.0665)}}
 @media(max-width:760px){.mots .aide{font-size:14px;letter-spacing:.08em}}
 /* L'invitation : carton Canson epais, bords dechires a la main (le bas reste dans l'enveloppe) */
 .carte{background:none;box-shadow:none}
