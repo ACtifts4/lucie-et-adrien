@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="style.css">
 <script>
 // Enveloppe fermee : la meme que l'ouverte, vue de tout pres (--S : grossissement qui remplit l'ecran)
-(r=>{const z=()=>r.style.setProperty("--S",(Math.max(innerWidth*1.02,innerHeight*2)/Math.min(innerWidth*.84,innerHeight*.5,500)).toFixed(4));r.classList.add("ferme");z();addEventListener("resize",()=>r.classList.contains("ferme")&&z())})(document.documentElement)
+(r=>{const z=()=>r.style.setProperty("--S",(Math.max(innerWidth*1.02,innerHeight*2.1)/Math.min(innerWidth*.84,innerHeight*.5,500)).toFixed(4));r.classList.add("ferme");z();addEventListener("resize",()=>r.classList.contains("ferme")&&z())})(document.documentElement)
 </script>
 </head>
 <body>
@@ -49,7 +49,7 @@
     <img class="poche" src="img/env-poche.webp" alt="" width="2200" height="1452">
     <div class="ombre"></div>
     <div class="rabat">
-      <div class="ext"><img src="img/env-rabat.webp" alt="" width="2200" height="990"><svg class="filet" viewBox="0 0 600 270" aria-hidden="true"><defs><linearGradient id="gOr" x1="0" x2="1"><stop offset="0" stop-color="#b8862f"/><stop offset=".25" stop-color="#f0d58d"/><stop offset=".5" stop-color="#b98a35"/><stop offset=".75" stop-color="#f3dc9a"/><stop offset="1" stop-color="#b07e2a"/></linearGradient></defs><path d="M30 9L282 233Q300 248 318 233L570 9"/></svg><img class="cire" src="img/sceau.webp" alt="" width="560" height="560"></div>
+      <div class="ext"><img src="img/env-rabat.webp" alt="" width="2200" height="990"><svg class="filet" viewBox="0 0 600 270" aria-hidden="true"><defs><linearGradient id="gOr" x1="0" x2="1"><stop offset="0" stop-color="#b8862f"/><stop offset=".25" stop-color="#f0d58d"/><stop offset=".5" stop-color="#b98a35"/><stop offset=".75" stop-color="#f3dc9a"/><stop offset="1" stop-color="#b07e2a"/></linearGradient></defs><path d="M30 9L282 233Q300 248 318 233L570 9"/></svg></div>
       <img class="int" src="img/env-doublure.webp" alt="" width="1100" height="495">
     </div>
     <img class="gypso2" src="img/gypsophile.webp" alt="" width="660" height="639">
