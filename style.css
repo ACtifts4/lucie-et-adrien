@@ -647,6 +647,7 @@ footer::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:-1px;h
 .rsvp::before{content:"";position:absolute;z-index:0;left:0;right:0;top:-1px;height:clamp(52px,5vw,70px);background:url(img/dentelle-a.svg) 50% 0/auto 100% repeat-x;filter:drop-shadow(0 2px 2px rgba(40,55,30,.28));clip-path:inset(0 0 4% 0);pointer-events:none}
 /* Guirlande drapee du feuillage du chateau, entre le RSVP et le dernier mot */
 .guirlande{position:absolute;z-index:-1;left:0;right:0;top:clamp(40px,4.200vw,66px);height:clamp(112px,12.500vw,190px);background:url(img/guirlande.webp) 50% 0/auto 100% repeat-x;pointer-events:none}
-/* La photo de la demande : l'ovale du milieu est plus grand */
-@media(min-width:761px){.mur .cadres{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);gap:clamp(14px,2vw,28px)}}
-@media(max-width:760px){.mur .cadres .ovale{width:90%}}
+/* La photo de la demande dans l'ovale, les deux autres en dessous */
+.mur .cadres{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.600vw,24px) clamp(14px,2vw,28px);max-width:540px}
+.mur .cadres .ovale{order:-1;grid-column:1/3;width:min(90%,290px);margin:auto}
+@media(max-width:760px){.mur .cadres{max-width:350px}}
