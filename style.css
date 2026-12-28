@@ -653,5 +653,5 @@ footer::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:-1px;h
 @media(max-width:760px){.mur .cadres{max-width:350px}}
 /* Dormir sur place : deux phrases, centrees */
 .dormir>div:last-child{text-align:center}.dormir .caps{margin-top:0}
-.dormir .nuit{font-size:clamp(23px,2vw,27px);line-height:1.4;margin:20px 0 10px}
-.dormir .veille{font-size:19px;margin:0 0 26px;color:#4d5a3c}
+.dormir .nuit{font-size:clamp(20px,1.700vw,23px);line-height:1.45;margin:16px auto 0;max-width:25em}
+.dormir .veille{font-size:18px;line-height:1.45;margin:18px auto 26px;max-width:25em;color:#4d5a3c}
