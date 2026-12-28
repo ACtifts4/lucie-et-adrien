@@ -17,14 +17,12 @@ window.MARIAGE = {
     ["Le grand oui", "le {date}, avec vous"]
   ],
 
-  // Lieu. Tant que "adresse" est vide, le site annonce qu'elle arrive.
+  // Lieu. Adresse vide = rien ne s'affiche.
   lieu: "Château des Landes",
   adresse: "49560 Cléré-sur-Layon",
 
   // Horaires, ex. "15 h". Vide = rien ne s'affiche.
   heures: { arrivee: "14 h", ceremonie: "15 h", cocktail: "16 h", diner: "19 h", fete: "22 h" },
-  // true = le site précise que les horaires peuvent encore changer. Mettez false quand ils sont sûrs.
-  horairesProvisoires: true,
 
   // Nuit sur place, en euros par personne
   prixNuit: 25,
