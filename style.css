@@ -347,7 +347,6 @@ html:not(.ferme) .sceau{top:52.500%}
 .dos{background:#4b5034}
 .noue{position:absolute;z-index:5;max-width:none;width:54%;height:auto;left:74%;bottom:-24%;transform-origin:45% 60%;filter:drop-shadow(0 5px 6px rgba(38,40,18,.3));pointer-events:none}
 .ferme .noue{visibility:hidden}
-@keyframes noue{from{opacity:0;transform:translate(8%,-6%) rotate(10deg) scale(.88)}60%{opacity:1}to{opacity:1;transform:none}}
 .petit{--g:93%;--b:72%}
 @media(max-width:760px){.petit{--g:66%;--b:32%;width:calc(var(--w)*.37)}.noue{width:39%;left:78%;bottom:-31%}}
 @media(min-width:761px) and (max-aspect-ratio:1/1){.petit{--g:87%;--b:64%;width:calc(var(--w)*.31)}.petit p{font-size:calc(var(--w)*.025)}.petit span{font-size:calc(var(--w)*.053)}.noue{width:41%;left:80%;bottom:-27%}}
@@ -445,8 +444,6 @@ html:not(.ferme) .sceau{top:52.500%}
 .carte::after{content:"";position:absolute;inset:0;background:linear-gradient(112deg,#0000 42%,rgba(255,244,212,.75) 50%,#0000 58%) 130% 0/300% 100% no-repeat;opacity:0;pointer-events:none}
 html:not(.ferme) .carte::after{animation:reflet 2s ease-in-out 2.900s}
 @keyframes reflet{0%{opacity:0;background-position:115% 0}25%,75%{opacity:1}100%{opacity:0;background-position:-15% 0}}
-html:not(.ferme) .gypso2{animation:pose 1.400s cubic-bezier(.2,.7,.2,1) 4.900s both}
-html:not(.ferme) .noue{animation:noue 1.600s cubic-bezier(.2,.7,.2,1) 5.100s both}
 .suite{transition:opacity .6s 6s}
 /* Petite carte festonnee vert sauge, double filet blanc */
 .petit{background:none;outline:0;box-shadow:none;aspect-ratio:681/824;--b:66%;width:calc(var(--w)*.56)}
@@ -491,9 +488,7 @@ html:not(.ferme):not(.vu) .ombre{animation:ombre 1.400s ease-out .080s both}
 /* La suite, une fois l'enveloppe ouverte */
 .carte{transition:transform 2.250s cubic-bezier(.3,.05,.16,1) 1.650s}
 html:not(.ferme) .carte::after{animation-delay:2.800s}
-html:not(.ferme) .gypso2{animation-delay:4.200s}
-html:not(.ferme) .noue{animation-delay:4.300s}
-.suite{transition-delay:5s}
+.suite{transition-delay:5.200s}
 .ferme .noue,.ferme .gypso2,.ferme .cabine,.ferme .petit{visibility:hidden}
 /* Photomaton et petite carte : tires de l'interieur de la poche, puis poses devant.
    --x : ecart dans la poche ; --y0 : cache au fond ; --y1 : sorti au-dessus du bord (en largeurs d'enveloppe) */
@@ -501,7 +496,7 @@ html:not(.ferme) .noue{animation-delay:4.300s}
 .s1{--x:.225;--y0:.809;--y1:-.470;--t:2.250s}
 .s2{--x:-.500;--y0:1.010;--y1:.020;--t:2.650s}
 html:not(.ferme) .sortie{animation:devant 1.800s linear var(--t) both}
-@keyframes devant{0%,56%{z-index:2}57%,100%{z-index:4}}
+@keyframes devant{0%,56%{z-index:2;clip-path:inset(-300vh -100vw calc(var(--w)*.012))}56.100%,100%{z-index:4;clip-path:inset(-300vh -100vw -300vh)}}
 html:not(.ferme) .sortie>*{animation:tire 1.800s var(--t) both}
 @keyframes tire{
 0%{transform:translate(calc(var(--w)*var(--x)),calc(var(--w)*var(--y0)));animation-timing-function:cubic-bezier(.4,0,.3,1)}
@@ -515,7 +510,6 @@ html:not(.ferme) .sortie>*{animation:tire 1.800s var(--t) both}
 .rabat .ext .filet{stroke-width:1.500;filter:none}
 /* Retour sur la page dans la meme visite : pas d'attente */
 .vu .s1{--t:.200s}.vu .s2{--t:.600s}
-html.vu:not(.ferme) .gypso2,html.vu:not(.ferme) .noue{animation-delay:1.800s}
 .vu .suite{transition-delay:2.500s}
 /* Toile de Jouy legere derriere l'enveloppe ouverte */
 .hero::before{content:"";position:absolute;z-index:0;inset:0;background:url(img/toile-jouy.webp) 50% 0/clamp(640px,68vw,1000px) auto;opacity:.25;-webkit-mask-image:radial-gradient(ellipse 40% 55% at 50% 55%,rgba(0,0,0,.45) 40%,#000);mask-image:radial-gradient(ellipse 40% 55% at 50% 55%,rgba(0,0,0,.45) 40%,#000);pointer-events:none}
@@ -549,3 +543,16 @@ footer .hate{font-size:clamp(50px,8.600vw,124px);line-height:1.050;margin:0}
 footer .reste{font-size:clamp(20px,2vw,27px);line-height:1.500;margin:clamp(20px,2.400vw,34px) 0 0}
 footer .signe{margin:14px 0 0;font-size:clamp(17px,1.500vw,20px);color:#7d5a1c}
 footer::after{content:"";position:absolute;inset:0 0 auto;height:26px;border-top:2px solid #fbf6ea;background:linear-gradient(rgba(38,48,26,.42),rgba(38,48,26,.12) 40%,rgba(38,48,26,0));pointer-events:none}
+/* Les fleurs sortent elles aussi de la poche, puis se deposent */
+.sortie .gypso2,.sortie .noue{--a:0deg}
+.s3{--x:.240;--y0:.200;--y1:-.380;--t:3s}
+.s4{--x:-.500;--y0:.420;--y1:-.500;--t:3.350s}
+@media(max-width:760px){.s4{--x:-.460;--y0:.200;--y1:-.545}}
+@media(min-width:761px) and (max-aspect-ratio:1/1){.s4{--x:-.490;--y0:.230;--y1:-.520}}
+.vu .s3{--t:.900s}.vu .s4{--t:1.200s}
+/* Enveloppe en volume : fond de poche sombre, ombre au sol plus presente */
+.dos{background:linear-gradient(#56624a,#6f7c5e 9%,#7f8c6d 30%);box-shadow:0 1px 1px rgba(50,42,24,.45),0 4px 6px rgba(50,42,24,.32),0 12px 18px -4px rgba(50,42,24,.36),0 30px 44px -14px rgba(50,42,24,.5)}
+/* Invitation : le strict necessaire, bien centre dans le cadre */
+.texte{padding-top:calc(var(--w)*.292)}
+.texte .caps{font-size:calc(var(--w)*.044);line-height:1.3}
+.texte h1{font-size:calc(var(--w)*.170);margin:.2em 0 0}
