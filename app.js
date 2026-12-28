@@ -10,7 +10,7 @@ const deplier = () => {
   if (racine.classList.contains("brise")) return;
   const calme = matchMedia("(prefers-reduced-motion:reduce)").matches, t = calme ? 0 : 420;
   racine.classList.add("brise"); // la cire casse en deux, puis le papier emporte chaque moitie
-  setTimeout(() => racine.classList.add("deplie"), t); setTimeout(ouvrir, calme ? 0 : t + 1500);
+  setTimeout(() => racine.classList.add("deplie"), t); setTimeout(ouvrir, calme ? 0 : t + 450);
   setTimeout(() => racine.classList.remove("deplie"), t + 2600);
 };
 document.getElementById("pli").addEventListener("click", deplier);
@@ -213,7 +213,7 @@ function coeurs(bouton) {
 }
 
 /* ── Mouvement : chaque élément se pose quand il arrive à l'écran ── */
-const poses = document.querySelectorAll(".fil,.save,.e-ph,.e-va,.e-ab,.e-bu,.recit,.jour li,.cadres .cadre,.lieu>div,.cle");
+const poses = document.querySelectorAll(".fil,.save,.e-ph,.e-va,.e-ch,.e-ab,.e-bu,.recit,.jour li,.cadres .cadre,.lieu>div,.cle");
 const pose = new IntersectionObserver(L => L.forEach(x => { if (x.isIntersecting) { x.target.classList.add("la"); pose.unobserve(x.target) } }), { threshold: .15 });
 poses.forEach(e => { e.classList.add("pose"); pose.observe(e) });
 

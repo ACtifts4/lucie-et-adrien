@@ -40,7 +40,7 @@
       </div>
     </div></div>
     <div class="cabine" id="cabine"></div>
-    <div class="petit" aria-hidden="true"><i class="cv" aria-hidden="true"></i><p><span>Save<br>the date</span><b data-date="court">08.07.2028</b></p></div>
+    <div class="petit" aria-hidden="true"><img src="img/cadre-or.webp" alt="" width="500" height="670"><p><span>Save<br>the date</span><b data-date="court">08.07.2028</b></p></div>
     <img class="noue" src="img/bouquet-ruban.webp" alt="" width="728" height="1086">
     <img class="poche" src="img/env-poche.webp" alt="" width="1100" height="726">
     <div class="rabat">
@@ -52,7 +52,7 @@
     <span class="sceau"><img src="img/sceau.webp" alt="" width="560" height="560"></span>
     
   </div>
-  <a class="suite" href="#nous">Découvrir la suite<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a>
+  <a class="suite" href="#nous" aria-label="Descendre"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a>
   <div class="pli" id="pli">
     <div class="volet v1"></div><div class="volet v2"></div>
     <div class="mots"><p class="caps">Nous nous marions !</p><p class="script">Lucie <i>&amp;</i> Adrien</p><p class="pour" id="pour" hidden></p><p class="aide caps">Touchez le sceau pour ouvrir</p></div>
@@ -86,10 +86,13 @@
     <img class="e-bu d" src="img/buisson.webp" alt="" width="850" height="450">
     <div class="cadre ovale e-ph" data-photo="0"></div>
     <div class="save">
-      <i class="cv" aria-hidden="true"></i>
-      <div class="mots"><p class="inv">Ont le plaisir de vous<br>inviter à leur mariage</p><i class="orne"></i><h2 id="tSave" class="script">Lucie <i>&amp;</i> Adrien</h2><i class="orne"></i><p class="num" data-date="complet">8 juillet 2028</p><p class="script chez" data-lieu></p><img src="img/chien.webp" alt="Un Cavalier King Charles" width="410" height="540"></div>
+      <img class="tour" src="img/cadre-blanc.webp" alt="" width="1000" height="1340">
+      <div class="mots"><h2 id="tSave" class="script">Save the date</h2><p class="script">Lucie <i>&amp;</i> Adrien</p><p class="num" data-date="court">08.07.2028</p></div>
+      <div class="fl bas"><img class="g1 vent" src="img/gypso.webp" alt="" width="935" height="825"><img class="g2 vent" src="img/gypso.webp" alt="" width="935" height="825"><img class="u1 vent" src="img/eucalyptus.webp" alt="" width="450" height="675"><img class="r1 vent" src="img/rameau.webp" alt="" width="450" height="675"><img class="u2 vent" src="img/eucalyptus.webp" alt="" width="450" height="675"><img class="t2" src="img/tournesol.webp" alt="" width="520" height="520"><img class="t3" src="img/tournesol.webp" alt="" width="520" height="520"><img class="t1" src="img/tournesol.webp" alt="" width="520" height="520"></div>
+      <div class="fl haut"><img class="g1 vent" src="img/gypso.webp" alt="" width="935" height="825"><img class="u1 vent" src="img/eucalyptus.webp" alt="" width="450" height="675"><img class="r1 vent" src="img/rameau.webp" alt="" width="450" height="675"><img class="t2" src="img/tournesol.webp" alt="" width="520" height="520"></div>
     </div>
     <img class="e-va" src="img/vase.webp" alt="" width="675" height="900">
+    <img class="e-ch" src="img/chien.webp" alt="Un Cavalier King Charles" width="410" height="540">
     <span class="e-ab"><img src="img/abeille.webp" alt="" width="210" height="180"></span>
   </div>
   <img class="prairie" src="img/prairie.webp" alt="" width="2000" height="350">
@@ -119,17 +122,15 @@
 </section>
 
 <section class="jour" id="programme" aria-labelledby="tJour">
-  <div class="menu"><i class="cv" aria-hidden="true"></i>
   <p class="caps">Le programme</p>
   <h2 id="tJour" class="script">de la journée</h2>
   <ol>
-    <li><img class="objet haut-bouquet" src="img/bouquet-ruban.webp" alt="" width="728" height="1086"><i class="coeur"></i><div><b data-h="arrivee"></b><h3>L’arrivée des invités</h3><p>On s’embrasse, on s’installe, et on sort les mouchoirs !</p></div></li>
-    <li><img class="objet" src="img/alliances.webp" alt="" width="440" height="440"><i class="coeur"></i><div><b data-h="ceremonie"></b><h3>La cérémonie</h3><p>On se dit oui, et vous êtes aux premières loges.</p></div></li>
-    <li><img class="objet" src="img/coupes.webp" alt="" width="440" height="440"><i class="coeur"></i><div><b data-h="cocktail"></b><h3>Le vin d’honneur</h3><p>On trinque, on s’embrasse, on rit trop fort : la fête commence ici !</p></div></li>
-    <li><img class="objet" src="img/assiette.webp" alt="" width="440" height="440"><i class="coeur"></i><div><b data-h="diner"></b><h3>Le dîner</h3><p>On se régale, on refait le monde, et gare aux discours !</p></div></li>
-    <li><img class="objet" src="img/boule.webp" alt="" width="440" height="440"><i class="coeur"></i><div><b data-h="fete"></b><h3>La fiesta</h3><p>On met le feu à la piste, et le premier couché a perdu !</p></div></li>
+    <li><img class="objet" src="img/bouquet-ruban.webp" alt="" width="440" height="440"><h3>L’arrivée</h3><b data-h="arrivee"></b><p>On s’embrasse, on s’installe, et on sort les mouchoirs !</p></li>
+    <li><img class="objet" src="img/alliances.webp" alt="" width="440" height="440"><h3>La cérémonie</h3><b data-h="ceremonie"></b><p>On se dit oui, et vous êtes aux premières loges.</p></li>
+    <li><img class="objet" src="img/coupes.webp" alt="" width="440" height="440"><h3>Le vin d’honneur</h3><b data-h="cocktail"></b><p>On trinque, on s’embrasse, on rit trop fort : la fête commence ici !</p></li>
+    <li><img class="objet" src="img/assiette.webp" alt="" width="440" height="440"><h3>Le dîner</h3><b data-h="diner"></b><p>On se régale, on refait le monde, et gare aux discours !</p></li>
+    <li><img class="objet" src="img/boule.webp" alt="" width="440" height="440"><h3>La fiesta</h3><b data-h="fete"></b><p>On met le feu à la piste, et le premier couché a perdu !</p></li>
   </ol>
-  </div>
   <p class="note" id="noteH">Les horaires seront ajoutés ici dès qu’ils seront fixés.</p>
 </section>
 
