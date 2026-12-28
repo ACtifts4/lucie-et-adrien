@@ -567,3 +567,13 @@ footer .signe{margin:calc(var(--c)*.04) 0 0;font-size:calc(var(--c)*.038);color:
 /* Gypsophile : plus gros et plus bas */
 .gypso2{width:55%;left:-6%;bottom:-15%}
 .s3{--x:.285;--y0:.260;--y1:-.440}
+/* Enveloppe fermee : rien que le sceau, un halo dore qui invite a toucher */
+.halo{--D:calc(max(102vw,210svh)*.094);position:absolute;left:50%;top:50%;width:var(--D);aspect-ratio:1;margin:calc(var(--D)/-2) 0 0 calc(var(--D)/-2);pointer-events:none;transition:opacity .25s}
+.halo::before,.halo::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #f0d999;box-shadow:0 0 12px rgba(255,238,190,.75),inset 0 0 10px rgba(255,238,190,.5);opacity:0;animation:halo 3s cubic-bezier(.2,.6,.4,1) .8s infinite}
+.halo::after{animation-delay:1.5s}
+@keyframes halo{0%{transform:scale(.98);opacity:0}14%{opacity:.95}70%,100%{transform:scale(1.5);opacity:0}}
+html:not(.ferme) .halo{opacity:0}html:not(.ferme) .halo::before,html:not(.ferme) .halo::after{animation:none}
+.hero .mots .aide{margin:0;font-size:clamp(16px,2.300svh,20px);letter-spacing:.14em;animation:invite 3s ease-in-out .8s infinite}
+.hero .mots{top:calc(50% + max(102vw,210svh)*.081);justify-content:flex-start}
+@keyframes invite{0%,100%{opacity:.72}35%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.halo::before{opacity:.8;transform:scale(1.12)}}
