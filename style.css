@@ -572,3 +572,11 @@ footer .signe{margin:14px 0 0;font-size:clamp(17px,1.500vw,20px);color:#74521a}
 .pre.pose{opacity:1;transform:none}
 .pre.la .auto{animation:route 4.200s cubic-bezier(.2,.6,.25,1) .300s both}
 @keyframes route{from{transform:translateX(calc(-50vw - 80%))}40%{transform:translateX(-52%) rotate(-.6deg)}60%{transform:translateX(-22%) rotate(.7deg)}85%{transform:translateX(1%) rotate(.5deg)}to{transform:none}}
+/* Carton : toile de Jouy, cadre sauge festonne et medaillon (dessines dans carton-dore.webp) */
+.carte .cv{display:none}
+.texte{padding-top:calc(var(--w)*.412)}
+.texte .caps{font-size:calc(var(--w)*.043);letter-spacing:.05em;line-height:1.35}
+.texte h1{font-size:calc(var(--w)*.165);margin:.19em 0 0}
+/* Gypsophile : plus gros et plus bas */
+.gypso2{width:55%;left:-6%;bottom:-15%}
+.s3{--x:.285;--y0:.260;--y1:-.440}
