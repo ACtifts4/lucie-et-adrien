@@ -479,12 +479,12 @@ html:not(.ferme) .noue{animation:noue 1.500s cubic-bezier(.2,.7,.2,1) 2.500s bot
 
 /* Le programme : la carte « Details » */
 .jour{background:#eef1e6 url(img/canson-ivoire.webp) 0 0/300px;background-blend-mode:multiply;padding-inline:20px}
-.menu{position:relative;max-width:880px;margin:auto;aspect-ratio:1000/1460;padding:17.500% 15.500% 0;background:#fffefb;box-shadow:0 1px 0 #d9d3c0,0 3px 5px rgba(38,46,26,.2),8px 22px 38px -10px rgba(38,46,26,.4)}
+.menu{position:relative;max-width:960px;margin:auto;aspect-ratio:1000/1460;padding:262px 208px 0;background:#fffefb;box-shadow:0 1px 0 #d9d3c0,0 3px 5px rgba(38,46,26,.2),8px 22px 38px -10px rgba(38,46,26,.4)}
 .menu>.cv{inset:2% 2.500%;-webkit-mask-size:100% 100%;mask-size:100% 100%}
 .menu .caps{font:400 21px/1.1 var(--titre);letter-spacing:.02em;text-transform:none}.menu h2.script{font-size:clamp(42px,5vw,58px);color:#1f2718}
 .jour ol{position:relative;display:block;margin:16px 0 0}
 .jour ol::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:#1f2718}
-.jour li,.jour li:nth-child(n){position:relative;border:0;padding:0;display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:163px}
+.jour li,.jour li:nth-child(n){position:relative;border:0;padding:0;display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:143px}
 .jour li>div{padding:0 34px 0 0;grid-row:1}.jour li .objet{grid-row:1;grid-column:2;width:142px;margin:auto}
 .jour li:nth-child(even)>div{grid-column:2;padding:0 0 0 34px}.jour li:nth-child(even) .objet{grid-column:1}
 .jour li b{font:400 27px/1.1 var(--titre);color:#1f2718}.jour li h3{font:400 30px/1.1 var(--titre);letter-spacing:0;text-transform:none;color:#1f2718;margin:0 0 6px}
@@ -500,7 +500,7 @@ html:not(.ferme) .noue{animation:noue 1.500s cubic-bezier(.2,.7,.2,1) 2.500s bot
   .scene{--u:.94vw;height:246vw}.save{top:9vw}.e-ph{top:154vw}
   .jour{padding:44px 10px}
 }
-@media(max-width:899px){
+@media(max-width:1040px){
   .menu{--m0:min(100vw - 20px,560px);max-width:560px;aspect-ratio:auto;padding:calc(var(--m0)*.33) 16px calc(var(--m0)*.49)}
   .menu>.cv{inset:8px 6px;--m:url(img/cadre-vert.webp) 50% 0/100% auto no-repeat;height:calc(var(--m0)*.51);bottom:auto;-webkit-mask:linear-gradient(#000 82%,#0000),var(--m);mask:linear-gradient(#000 82%,#0000),var(--m);-webkit-mask-composite:source-in;mask-composite:intersect}
   .menu::after{content:"";position:absolute;left:6px;right:6px;bottom:8px;height:calc(var(--m0)*.51);background:var(--vert);--m:url(img/cadre-vert.webp) 50% 100%/100% auto no-repeat;-webkit-mask:linear-gradient(#0000,#000 18%),var(--m);mask:linear-gradient(#0000,#000 18%),var(--m);-webkit-mask-composite:source-in;mask-composite:intersect;pointer-events:none}
@@ -512,3 +512,6 @@ html:not(.ferme) .noue{animation:noue 1.500s cubic-bezier(.2,.7,.2,1) 2.500s bot
 /* RSVP : le vert sauge des cartes */
 .rsvp{background:#7b9170 url(img/canson.webp) 0 0/300px;background-blend-mode:soft-light}
 .titre-rsvp{color:#fff;text-shadow:0 1px 2px rgba(30,42,22,.55),0 3px 12px rgba(30,42,22,.4)}
+
+.jour li .haut-bouquet{width:auto;height:138px}
+@media(min-width:1041px){.menu{width:960px}.jour li:nth-child(odd)>div{padding-right:22px}.jour li:nth-child(even)>div{padding-left:22px}.jour li h3{white-space:nowrap}.jour li .objet{width:132px}.jour li .haut-bouquet{width:auto}}

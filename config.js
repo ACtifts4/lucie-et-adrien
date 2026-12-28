@@ -22,7 +22,7 @@ window.MARIAGE = {
   adresse: "49560 Cléré-sur-Layon",
 
   // Horaires, ex. "15 h". Vide = rien ne s'affiche.
-  heures: { ceremonie: "15 h", cocktail: "16 h 30", diner: "19 h", fete: "22 h 30" },
+  heures: { arrivee: "14 h", ceremonie: "15 h", cocktail: "16 h", diner: "19 h", fete: "22 h" },
   // true = le site précise que les horaires peuvent encore changer. Mettez false quand ils sont sûrs.
   horairesProvisoires: true,
 
@@ -40,7 +40,7 @@ window.MARIAGE = {
   photomaton: ["", "", "", ""],
 
   // Date limite de réponse, ex. "1er mai 2028". Vide = rien ne s'affiche.
-  repondreAvant: "",
+  repondreAvant: "30 mai 2028",
 
   // Adresse de votre Google Sheet (voir LISEZ-MOI.md, étape 1)
   reponses: ""
