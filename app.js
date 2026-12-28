@@ -100,7 +100,7 @@ document.querySelectorAll("[data-prix]").forEach(e => e.textContent = C.prixNuit
 if (C.repondreAvant) $("avant").textContent = ` Merci de nous répondre avant le ${C.repondreAvant}.`;
 
 /* ── Réponse ── */
-const REG = ["Végétarien", "Végan", "Sans gluten", "Sans lactose", "Sans porc", "Halal"];
+const REG = ["Vegan", "Végétarien", "Sans porc"];
 const gens = $("gens"); let n = 0;
 const neuf = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
 let id = neuf();
