@@ -210,6 +210,12 @@ function coeurs(bouton) {
 }
 
 /* ── Mouvement : chaque élément se pose quand il arrive à l'écran ── */
+/* ── Le King Charles caché sous le saule ── */
+let niche; $("toutou").addEventListener("click", e => {
+  const t = e.currentTarget; clearTimeout(niche);
+  if (t.classList.toggle("sorti")) niche = setTimeout(() => t.classList.remove("sorti"), 4500);
+});
+
 const poses = document.querySelectorAll(".fil,.recit,.jour li,.cadres .cadre,.lieu>div,.cle,.adieu");
 const pose = new IntersectionObserver(L => L.forEach(x => { if (x.isIntersecting) { x.target.classList.add("la"); pose.unobserve(x.target) } }), { threshold: .15 });
 poses.forEach(e => { e.classList.add("pose"); pose.observe(e) });
