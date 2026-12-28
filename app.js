@@ -206,7 +206,7 @@ function coeurs(bouton) {
 }
 
 /* ── Mouvement : chaque élément se pose quand il arrive à l'écran ── */
-const poses = document.querySelectorAll(".fil,.save,.e-ph,.e-va,.e-ch,.e-ab,.e-bu,.recit,.jour li,.cadres .cadre,.lieu>div,.cle,.pre");
+const poses = document.querySelectorAll(".fil,.save,.e-ph,.e-va,.e-ch,.e-ab,.e-bu,.recit,.jour li,.cadres .cadre,.lieu>div,.cle,.adieu");
 const pose = new IntersectionObserver(L => L.forEach(x => { if (x.isIntersecting) { x.target.classList.add("la"); pose.unobserve(x.target) } }), { threshold: .15 });
 poses.forEach(e => { e.classList.add("pose"); pose.observe(e) });
 
