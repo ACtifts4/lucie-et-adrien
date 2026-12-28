@@ -655,3 +655,6 @@ footer::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:-1px;h
 .dormir>div:last-child{text-align:center}.dormir .caps{margin-top:0}
 .dormir .nuit{font-size:clamp(20px,1.700vw,23px);line-height:1.45;margin:16px auto 0;max-width:25em}
 .dormir .veille{font-size:18px;line-height:1.45;margin:18px auto 26px;max-width:25em;color:#4d5a3c}
+/* Ordre d'apparition : le programme de gauche a droite, puis l'ovale avant les deux photos du dessous */
+.jour li:nth-child(2){transition-delay:.25s}.jour li:nth-child(3){transition-delay:.5s}.jour li:nth-child(4){transition-delay:.75s}.jour li:nth-child(5){transition-delay:1s}
+.cadres .cadre:nth-child(2){transition-delay:0s}.cadres .cadre:nth-child(1){transition-delay:.2s}
