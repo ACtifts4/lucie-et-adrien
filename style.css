@@ -1,5 +1,5 @@
 :root{color-scheme:light;--sauge:#a7b592;--sauge2:#dfe5d2;--ivoire:#faf9f4;--papier:#fdfaf2;--foret:#3c4830;--encre:#333c2a;--or:#b8923f;--orf:#7d5f1f;--rouge:#983c33;
---serif:"Old Standard TT",Georgia,serif;--script:"Pinyon Script","Snell Roundhand",cursive;--w:min(84vw,50svh,500px);--h:calc(var(--w)*1.45);--bas:calc((100svh - var(--h))*.49)}
+--serif:"Old Standard TT",Georgia,serif;--script:"Pinyon Script","Snell Roundhand",cursive;--w:min(46vw,57svh,620px);--h:calc(var(--w)*1.45);--bas:calc((100svh - var(--h))*.58)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;overflow-x:clip}
 body{margin:0;background:#fbfaf6 url(img/papier-blanc.webp) 50% 0/900px;color:var(--encre);font:400 18px/1.5 var(--serif);overflow-x:clip}
@@ -447,7 +447,7 @@ html:not(.ferme) .sceau{top:52.500%}
 .petit img{width:100%}
 .petit p{color:#fbfaf2;font-size:calc(var(--w)*.043);padding-bottom:4%}
 .petit span{font-size:calc(var(--w)*.1075)}
-@media(max-width:760px){.petit{--g:69%;--b:33.500%;width:calc(var(--w)*.422)}.petit p{font-size:calc(var(--w)*.032)}.petit span{font-size:calc(var(--w)*.069)}}
+@media(max-width:760px){.petit{--g:67.500%;--b:32%;width:calc(var(--w)*.41)}.petit p{font-size:calc(var(--w)*.032)}.petit span{font-size:calc(var(--w)*.069)}}
 @media(min-width:761px) and (max-aspect-ratio:1/1){.petit{--g:79%;--b:56%;width:calc(var(--w)*.45)}.petit p{font-size:calc(var(--w)*.0322)}.petit span{font-size:calc(var(--w)*.0713)}}
 @media(max-width:760px){.mots .aide{font-size:14px;letter-spacing:.08em}}
 /* L'invitation : carton Canson epais, bords dechires a la main (le bas reste dans l'enveloppe) */
@@ -517,7 +517,7 @@ html:not(.ferme):not(.vu) .sceau{transition:transform 1.850s cubic-bezier(.45,.0
 /* Photomaton : plus avance sur l'enveloppe, incline vers la gauche */
 .cabine{--a:-14deg;--l:.285;left:calc(var(--w)*(.075 - var(--l)/2))}
 .s1{--x:.155}
-@media(max-width:760px){.cabine{--a:-9deg;--l:.205;left:calc(var(--w)*(.085 - var(--l)/2))}.s1{--x:.125}}
+@media(max-width:760px){.cabine{--a:-9deg;--l:.205;left:calc(var(--w)*(.105 - var(--l)/2))}.s1{--x:.125}}
 @media(min-width:761px) and (max-aspect-ratio:1/1){.cabine{--l:.252;left:calc(var(--w)*(.075 - var(--l)/2))}}
 /* Enveloppe en Canson epais : coins adoucis, ombre portee plus proche */
 .dos{inset:0 calc(var(--w)*.004) calc(var(--w)*.006);border-radius:calc(var(--w)*.008) calc(var(--w)*.008) calc(var(--w)*.021) calc(var(--w)*.021);box-shadow:0 1px 1px rgba(50,42,24,.4),0 3px 5px rgba(50,42,24,.28),0 14px 24px -8px rgba(50,42,24,.45)}
@@ -577,3 +577,6 @@ html:not(.ferme) .halo{opacity:0}html:not(.ferme) .halo::before,html:not(.ferme)
 .hero .mots{top:calc(50% + max(102vw,210svh)*.081);justify-content:flex-start}
 @keyframes invite{0%,100%{opacity:.72}35%{opacity:1}}
 @media(prefers-reduced-motion:reduce){.halo::before{opacity:.8;transform:scale(1.12)}}
+/* Taille de l'enveloppe ouverte : elle remplit l'ecran (memes valeurs dans le script de tete) */
+@media(max-width:760px){:root{--w:min(90vw,57svh,620px)}}
+@media(min-width:761px) and (max-aspect-ratio:1/1){:root{--w:min(66vw,50svh,560px)}}
