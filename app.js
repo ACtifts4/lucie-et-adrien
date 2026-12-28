@@ -5,13 +5,10 @@ const el = (n, p = {}, ...k) => { const e = Object.assign(document.createElement
 /* ── Enveloppe ── */
 let vue = false; try { vue = sessionStorage.getItem("ouverte") === "1" } catch (e) {}
 const ouvrir = () => { racine.classList.remove("ferme"); document.getElementById("ouvrir").disabled = true; try { sessionStorage.setItem("ouverte", "1") } catch (e) {} };
-// Le papier plie s'ecarte, puis l'enveloppe apparait et s'ouvre a son tour
+// L'enveloppe est deja la, ouverte : le papier s'efface, puis l'invitation monte doucement
 const deplier = () => {
-  if (racine.classList.contains("brise")) return;
-  const calme = matchMedia("(prefers-reduced-motion:reduce)").matches, t = calme ? 0 : 420;
-  racine.classList.add("brise"); // la cire casse en deux, puis le papier emporte chaque moitie
-  setTimeout(() => racine.classList.add("deplie"), t); setTimeout(ouvrir, calme ? 0 : t + 450);
-  setTimeout(() => racine.classList.remove("deplie"), t + 2600);
+  if (!racine.classList.contains("ferme")) return;
+  racine.classList.add("efface"); ouvrir(); setTimeout(() => racine.classList.remove("efface"), 700);
 };
 document.getElementById("pli").addEventListener("click", deplier);
 if (vue || location.hash.length > 1) { ouvrir(); if (location.hash.length > 1) document.querySelector(location.hash.replace(/[^#\w-]/g, ""))?.scrollIntoView() }
