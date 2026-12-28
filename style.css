@@ -257,12 +257,10 @@ html:not(.ferme) .etoile:nth-of-type(-n+2){display:none}
 /* Ce qui sort de l'enveloppe avec le carton */
 .carte{transition:transform 1.9s cubic-bezier(.3,0,.12,1) .7s}
 .cabine{--a:-10deg;--l:.26;position:absolute;z-index:4;pointer-events:none;left:calc(var(--w)*(.005 - var(--l)/2));bottom:calc(var(--w)*.13);width:calc(var(--w)*var(--l));height:calc(var(--w)*var(--l)*4.150);padding:calc(var(--w)*.016);display:grid;grid-auto-rows:minmax(0,1fr);gap:calc(var(--w)*.013);background:#fffdf6;box-shadow:0 2px 3px rgba(50,42,24,.3),0 8px 16px -5px rgba(50,42,24,.4);transform-origin:50% 100%;transform:rotate(var(--a))}
-@keyframes photos{0%{z-index:1;transform:translate(45%,34%) scale(.8)}52%{z-index:1;transform:translate(6%,-46%) rotate(-5deg)}53%{z-index:4}100%{z-index:4;transform:rotate(var(--a))}}
 .cabine>*{width:100%;height:100%;min-height:0;object-fit:cover;background:linear-gradient(150deg,#ebe6d4,#d9d3bb);box-shadow:inset 0 0 0 1px rgba(120,104,60,.18)}
 .cabine>:nth-child(even){background:linear-gradient(150deg,#d6dec6,#bccaa7)}
 .cabine .mono span{font-size:26cqw;color:#7d6124}
 .petit{--g:82%;--b:3%;position:absolute;z-index:4;left:var(--g);bottom:var(--b);width:calc(var(--w)*.5);aspect-ratio:1/1.380;display:grid;place-items:center;background:#fffdf6 url(img/papier.webp) 0 0/260px;outline:1px solid #c9a24e;outline-offset:calc(var(--w)*-.016);box-shadow:0 2px 3px rgba(50,42,24,.35),0 10px 20px -5px rgba(50,42,24,.5);transform:rotate(8deg);pointer-events:none}
-@keyframes sortie{0%{z-index:1;transform:translate(-62%,8%) scale(.8)}55%{z-index:1;transform:translate(-14%,-92%) rotate(5deg)}56%{z-index:4}100%{z-index:4;transform:rotate(8deg)}}
 .petit>*{grid-area:1/1}.petit img{width:88%;height:auto}
 .petit p{text-align:center;color:var(--foret);font-size:calc(var(--w)*.036)}
 .petit span{display:block;font:400 calc(var(--w)*.084)/.95 var(--script);margin-bottom:.22em}
@@ -366,8 +364,6 @@ html:not(.ferme) .sceau{top:52.500%}
 .petit{--g:93%;--b:72%}
 @media(max-width:760px){.petit{--g:66%;--b:32%;width:calc(var(--w)*.37)}.noue{width:39%;left:78%;bottom:-31%}}
 @media(min-width:761px) and (max-aspect-ratio:1/1){.petit{--g:87%;--b:64%;width:calc(var(--w)*.31)}.petit p{font-size:calc(var(--w)*.025)}.petit span{font-size:calc(var(--w)*.053)}.noue{width:41%;left:80%;bottom:-27%}}
-@keyframes photos{0%,14%{z-index:1;opacity:0;transform:translate(70%,-14%) scale(.7)}24%{opacity:1}55%{z-index:1;opacity:1;transform:translate(6%,-46%) rotate(-5deg)}56%{z-index:4}100%{z-index:4;opacity:1;transform:rotate(var(--a))}}
-@keyframes sortie{0%,14%{z-index:1;opacity:0;transform:translate(-95%,62%) scale(.7)}24%{opacity:1}58%{z-index:1;opacity:1;transform:translate(-14%,-34%) rotate(5deg)}59%{z-index:4}100%{z-index:4;opacity:1;transform:rotate(8deg)}}
 
 /* ═════ Nouveautes de l'apercu ═════ */
 /* Le fil dore de notre histoire */
@@ -456,18 +452,12 @@ html:not(.ferme) .sceau{top:52.500%}
 
 /* ═════ Arrivee : papier plie sans chateau, enveloppe deja ouverte, fond ivoire uni ═════ */
 .hero{background:#f7f2e7 url(img/canson.webp) 0 0/300px;background-blend-mode:soft-light}
-.papier{position:absolute;inset:0;background:#96a382 url(img/enveloppe-large.webp) 50% 50%/cover}
-@media(max-aspect-ratio:1/1){.papier{background-image:url(img/enveloppe-haut.webp)}}
-html:not(.ferme):not(.efface) .pli{display:none}
-.efface .pli{opacity:0;transition:opacity .6s ease;pointer-events:none}
 .rabat,.env,.sceau{transition:none}
 /* L'invitation monte lentement, un reflet la traverse, puis le reste suit */
 .carte{transition:transform 3.200s cubic-bezier(.3,.05,.16,1) 1s}
 .carte::after{content:"";position:absolute;inset:0;background:linear-gradient(112deg,#0000 42%,rgba(255,244,212,.75) 50%,#0000 58%) 130% 0/300% 100% no-repeat;opacity:0;pointer-events:none}
 html:not(.ferme) .carte::after{animation:reflet 2s ease-in-out 2.900s}
 @keyframes reflet{0%{opacity:0;background-position:115% 0}25%,75%{opacity:1}100%{opacity:0;background-position:-15% 0}}
-html:not(.ferme) .cabine{animation:photos 2.600s cubic-bezier(.35,0,.2,1) 2.800s both}
-html:not(.ferme) .petit{animation:sortie 2.600s cubic-bezier(.35,0,.2,1) 3.300s both}
 html:not(.ferme) .gypso2{animation:pose 1.400s cubic-bezier(.2,.7,.2,1) 4.900s both}
 html:not(.ferme) .noue{animation:noue 1.600s cubic-bezier(.2,.7,.2,1) 5.100s both}
 .suite{transition:opacity .6s 6s}
@@ -479,13 +469,67 @@ html:not(.ferme) .noue{animation:noue 1.600s cubic-bezier(.2,.7,.2,1) 5.100s bot
 @media(max-width:760px){.petit{--g:61%;--b:31%;width:calc(var(--w)*.44)}.petit p{font-size:calc(var(--w)*.032)}.petit span{font-size:calc(var(--w)*.07)}}
 @media(min-width:761px) and (max-aspect-ratio:1/1){.petit{--g:84%;--b:60%;width:calc(var(--w)*.38)}.petit p{font-size:calc(var(--w)*.027)}.petit span{font-size:calc(var(--w)*.06)}}
 @media(max-width:760px){.mots .aide{font-size:14px;letter-spacing:.08em}}
-/* Sceau d'arrivee ivoire et or */
-.cachet{filter:drop-shadow(0 1px 1px rgba(70,55,20,.35)) drop-shadow(0 8px 9px rgba(60,50,24,.42))}
 /* L'invitation : carton Canson epais, bords dechires a la main (le bas reste dans l'enveloppe) */
 .carte{background:none;box-shadow:none}
-.carte::before{content:"";position:absolute;inset:calc(var(--w)*-.0374) calc(var(--w)*-.0374) 0;background:url(img/carton-dechire.webp) 50% 0/100% auto no-repeat}
+.carte::before{content:"";position:absolute;inset:calc(var(--w)*-.0374) calc(var(--w)*-.0374) 0;background:url(img/carton-dore.webp) 50% 0/100% auto no-repeat}
 .carte::after{inset:calc(var(--w)*.012) calc(var(--w)*.012) 0}
 /* Les deux enveloppes, fermee puis ouverte, dans le meme vert sauge */
 .dos{background:#7f8c6d}
 .mots,.mots .script,.mots .aide{color:#28331d}
 .mots .aide{color:#303b24}
+
+/* ═════ Une vraie ouverture : la meme enveloppe, vue de pres, dont le rabat pivote ═════ */
+.env{transform-origin:50% 61.36%}
+.ferme .env{transform:translateY(calc(var(--w)*.255 - 40svh)) scale(var(--S,5))}
+html:not(.ferme):not(.vu) .env{transition:transform 2.100s cubic-bezier(.45,.02,.2,1) .300s}
+.pli{perspective:none}
+html:not(.ferme) .pli{pointer-events:none}
+.mots{transition:opacity .35s}html:not(.ferme) .mots{opacity:0}
+html:not(.ferme) .save .mots{opacity:1}
+.cachet,.cachet:hover{filter:none;transform:none}html:not(.ferme) .cachet{display:none}
+.rabat>.ext{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform-origin:50% 0;filter:none}
+.rabat .ext img{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.rabat .ext>img:first-child{filter:drop-shadow(0 1px 1px rgba(40,50,28,.4))}
+.rabat .ext .cire{inset:auto;left:44.750%;top:81.700%;width:10.500%;height:auto;aspect-ratio:1;filter:drop-shadow(0 .7px .9px rgba(44,48,24,.55));transition:transform .2s}
+.ferme .rabat{transform:none;z-index:5}
+.ombre{position:absolute;z-index:3;left:0;top:0;width:100%;aspect-ratio:600/270;background:linear-gradient(rgba(38,46,26,.1),rgba(38,46,26,.5));clip-path:polygon(0 0,100% 0,54% 97%,50% 100%,46% 97%);opacity:0;pointer-events:none}
+html:not(.ferme):not(.vu) .rabat{animation:rabat 2.200s cubic-bezier(.42,.02,.3,1) .100s both}
+@keyframes rabat{0%{transform:rotateX(0);z-index:5}9%{transform:rotateX(5deg)}15%{transform:rotateX(7deg)}62%{z-index:5}63%{z-index:1}86%{transform:rotateX(184deg)}100%{transform:rotateX(180deg);z-index:1}}
+html:not(.ferme):not(.vu) .ext{animation:lumext 2.200s cubic-bezier(.42,.02,.3,1) .100s both}
+@keyframes lumext{0%{filter:none}12%{filter:brightness(1.04)}50%,100%{filter:brightness(.66)}}
+html:not(.ferme):not(.vu) .rabat .int{animation:lumint 2.200s cubic-bezier(.42,.02,.3,1) .100s both}
+@keyframes lumint{0%,45%{filter:brightness(.76)}90%,100%{filter:none}}
+html:not(.ferme):not(.vu) .ombre{animation:ombre 1.600s ease-out .100s both}
+@keyframes ombre{0%{opacity:0;transform:none}18%{opacity:.75}100%{opacity:0;transform:scaleY(.25);}}
+.ombre{transform-origin:50% 0}
+/* La suite, une fois l'enveloppe ouverte */
+.carte{transition:transform 2.900s cubic-bezier(.3,.05,.16,1) 2.100s}
+html:not(.ferme) .carte::after{animation-delay:3.700s}
+html:not(.ferme) .sceau{animation:pressee .8s cubic-bezier(.3,0,.2,1) 6s both}
+@keyframes pressee{from{opacity:0;transform:scale(1.350)}60%{opacity:1;transform:scale(.965)}to{opacity:1;transform:none}}
+html:not(.ferme) .gypso2{animation-delay:6.200s}
+html:not(.ferme) .noue{animation-delay:6.300s}
+.suite{transition-delay:7.200s}
+.ferme .sceau,.ferme .noue,.ferme .gypso2,.ferme .cabine,.ferme .petit{visibility:hidden}
+/* Photomaton et petite carte : tires de l'interieur de la poche, puis poses devant.
+   --x : ecart dans la poche ; --y0 : cache au fond ; --y1 : sorti au-dessus du bord (en largeurs d'enveloppe) */
+.sortie{position:absolute;inset:0;z-index:4;pointer-events:none;clip-path:inset(-300vh -100vw calc(var(--w)*.012))}
+.s1{--x:.225;--y0:.809;--y1:-.470;--t:3.500s}
+.s2{--x:-.500;--y0:1.010;--y1:.020;--t:4.100s}
+html:not(.ferme) .sortie{animation:devant 2.400s linear var(--t) both}
+@keyframes devant{0%,56%{z-index:2}57%,100%{z-index:4}}
+html:not(.ferme) .sortie>*{animation:tire 2.400s var(--t) both}
+@keyframes tire{
+0%{transform:translate(calc(var(--w)*var(--x)),calc(var(--w)*var(--y0)));animation-timing-function:cubic-bezier(.4,0,.3,1)}
+56%{transform:translate(calc(var(--w)*var(--x)),calc(var(--w)*var(--y1)));animation-timing-function:cubic-bezier(.45,0,.2,1)}
+100%{transform:rotate(var(--a))}}
+.petit{--a:8deg}
+@media(max-width:760px){.s1{--x:.198;--y0:.477;--y1:-.500}.s2{--x:-.110;--y0:.520;--y1:-.330}}
+@media(min-width:761px) and (max-aspect-ratio:1/1){.s2{--x:-.290;--y0:.720;--y1:-.020}}
+/* Du compte a rebours au chateau : le papier se fond dans le ciel, sans dentelle */
+.chateau .bande.h{top:0;height:clamp(60px,8vw,120px);background:#f8f2e3 url(img/canson-ivoire.webp) 50% 0/300px;-webkit-mask-image:linear-gradient(#000,rgba(0,0,0,.55) 45%,#0000);mask-image:linear-gradient(#000,rgba(0,0,0,.55) 45%,#0000)}
+.rabat .ext .filet{stroke-width:1.500;filter:none}
+/* Retour sur la page dans la meme visite : pas d'attente */
+.vu .s1{--t:.200s}.vu .s2{--t:.600s}
+html.vu:not(.ferme) .sceau,html.vu:not(.ferme) .gypso2,html.vu:not(.ferme) .noue{animation-delay:1.800s}
+.vu .suite{transition-delay:2.500s}
