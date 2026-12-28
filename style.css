@@ -486,3 +486,7 @@ html:not(.ferme) .noue{animation:noue 1.500s cubic-bezier(.2,.7,.2,1) 2.500s bot
 .ferme .sceau{opacity:0;visibility:hidden}
 html:not(.ferme) .sceau{animation:cachete .7s ease 1.700s both}
 @keyframes cachete{from{opacity:0}to{opacity:1}}
+
+/* Notre histoire : fleurs gravees vertes, fondues dans le papier et plus legeres derriere le texte */
+.mur::before{content:"";position:absolute;z-index:-1;inset:0;background:url(img/fleurs-gravees.webp) 50% 0/auto 100% repeat-x;opacity:.62;-webkit-mask-image:radial-gradient(ellipse 640px 450px at 50% 350px,rgba(0,0,0,.14) 62%,#000);mask-image:radial-gradient(ellipse 640px 450px at 50% 350px,rgba(0,0,0,.14) 62%,#000);pointer-events:none}
+@media(max-width:760px){.mur::before{background-position:calc(50% + 430px) 0;opacity:.5;-webkit-mask-image:linear-gradient(#000 0,rgba(0,0,0,.3) 90px 520px,#000 640px);mask-image:linear-gradient(#000 0,rgba(0,0,0,.3) 90px 520px,#000 640px)}}
