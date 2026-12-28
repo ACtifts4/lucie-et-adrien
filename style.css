@@ -1,5 +1,5 @@
 :root{color-scheme:light;--sauge:#a7b592;--sauge2:#dfe5d2;--ivoire:#faf9f4;--papier:#fdfaf2;--foret:#3c4830;--encre:#333c2a;--or:#b8923f;--orf:#7d5f1f;--rouge:#983c33;
---serif:"Old Standard TT",Georgia,serif;--script:"Pinyon Script","Snell Roundhand",cursive;--w:min(84vw,50svh,500px);--h:min(calc(var(--w)*1.8),76svh)}
+--serif:"Old Standard TT",Georgia,serif;--script:"Pinyon Script","Snell Roundhand",cursive;--w:min(84vw,50svh,500px);--h:calc(var(--w)*1.45);--bas:calc((100svh - var(--h))*.36)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;overflow-x:clip}
 body{margin:0;background:#fbfaf6 url(img/papier-blanc.webp) 50% 0/900px;color:var(--encre);font:400 18px/1.5 var(--serif);overflow-x:clip}
@@ -18,7 +18,7 @@ a{color:inherit;text-underline-offset:4px}
 
 /* L'enveloppe */
 .hero{position:relative;isolation:isolate;height:100svh;min-height:540px;overflow:hidden;background:url(img/papier-blanc.webp) 50% 0/900px}
-.env{position:absolute;z-index:2;left:50%;bottom:10svh;width:var(--w);height:calc(var(--w)*.66);margin-left:calc(var(--w)/-2);perspective:1400px;transition:transform 1.3s cubic-bezier(.5,0,.2,1)}
+.env{position:absolute;z-index:2;left:50%;bottom:var(--bas);width:var(--w);height:calc(var(--w)*.66);margin-left:calc(var(--w)/-2);perspective:1400px;transition:transform 1.3s cubic-bezier(.5,0,.2,1)}
 .dos{position:absolute;inset:0 1px 1px;background:#6f8159;border-radius:5px;box-shadow:0 2px 3px rgba(50,42,24,.4),0 12px 22px -6px rgba(50,42,24,.5)}
 .slot{position:absolute;z-index:2;left:7%;right:7%;bottom:2%;height:var(--h);clip-path:inset(-200px -200px 0 -200px);pointer-events:none}
 .carte{position:absolute;inset:0;transition:transform 1.5s cubic-bezier(.3,0,.15,1) .75s}
@@ -348,7 +348,7 @@ html:not(.ferme) .sceau{top:52.500%}
 .noue{position:absolute;z-index:5;max-width:none;width:54%;height:auto;left:74%;bottom:-24%;transform-origin:45% 60%;filter:drop-shadow(0 5px 6px rgba(38,40,18,.3));pointer-events:none}
 .ferme .noue{visibility:hidden}
 .petit{--g:93%;--b:72%}
-@media(max-width:760px){.petit{--g:66%;--b:32%;width:calc(var(--w)*.37)}.noue{width:39%;left:78%;bottom:-31%}}
+@media(max-width:760px){.petit{--g:73%;--b:49%;width:calc(var(--w)*.32)}.noue{width:39%;left:78%;bottom:-31%}}
 @media(min-width:761px) and (max-aspect-ratio:1/1){.petit{--g:87%;--b:64%;width:calc(var(--w)*.31)}.petit p{font-size:calc(var(--w)*.025)}.petit span{font-size:calc(var(--w)*.053)}.noue{width:41%;left:80%;bottom:-27%}}
 
 /* ═════ Nouveautes de l'apercu ═════ */
@@ -447,7 +447,7 @@ html:not(.ferme) .sceau{top:52.500%}
 .petit img{width:100%}
 .petit p{color:#fbfaf2;font-size:calc(var(--w)*.036);padding-bottom:4%}
 .petit span{font-size:calc(var(--w)*.09)}
-@media(max-width:760px){.petit{--g:61%;--b:31%;width:calc(var(--w)*.44)}.petit p{font-size:calc(var(--w)*.032)}.petit span{font-size:calc(var(--w)*.07)}}
+@media(max-width:760px){.petit{--g:72%;--b:42%;width:calc(var(--w)*.35)}.petit p{font-size:calc(var(--w)*.0265)}.petit span{font-size:calc(var(--w)*.057)}}
 @media(min-width:761px) and (max-aspect-ratio:1/1){.petit{--g:84%;--b:60%;width:calc(var(--w)*.38)}.petit p{font-size:calc(var(--w)*.027)}.petit span{font-size:calc(var(--w)*.06)}}
 @media(max-width:760px){.mots .aide{font-size:14px;letter-spacing:.08em}}
 /* L'invitation : carton Canson epais, bords dechires a la main (le bas reste dans l'enveloppe) */
@@ -460,7 +460,7 @@ html:not(.ferme) .sceau{top:52.500%}
 
 /* ═════ Une vraie ouverture : la meme enveloppe, vue de pres, dont le rabat pivote ═════ */
 .env{transform-origin:50% 58%}
-.ferme .env{transform:translateY(calc(var(--w)*.277 - 40svh)) scale(var(--S,5))}
+.ferme .env{transform:translateY(calc(var(--w)*.277 - 50svh + var(--bas))) scale(var(--S,5))}
 html:not(.ferme):not(.vu) .env{transition:transform 1.850s cubic-bezier(.45,.02,.2,1) .250s}
 .pli{perspective:none}
 html:not(.ferme) .pli{pointer-events:none}
@@ -482,14 +482,14 @@ html:not(.ferme):not(.vu) .ombre{animation:ombre 1.400s ease-out .080s both}
 @keyframes ombre{0%{opacity:0;transform:none}18%{opacity:.75}100%{opacity:0;transform:scaleY(.25);}}
 .ombre{transform-origin:50% 0}
 /* La suite, une fois l'enveloppe ouverte */
-.carte{transition:transform 2.250s cubic-bezier(.3,.05,.16,1) 1.650s}
-.suite{transition-delay:5.200s}
+.carte{transition:transform 1.650s cubic-bezier(.3,.05,.16,1) 1.450s}
+.suite{transition-delay:4.600s}
 .ferme .noue,.ferme .gypso2,.ferme .cabine,.ferme .petit{visibility:hidden}
 /* Photomaton et petite carte : tires de l'interieur de la poche, puis poses devant.
    --x : ecart dans la poche ; --y0 : cache au fond ; --y1 : sorti au-dessus du bord (en largeurs d'enveloppe) */
 .sortie{position:absolute;inset:0;z-index:4;pointer-events:none;clip-path:inset(-300vh -100vw calc(var(--w)*.012))}
-.s1{--x:.225;--y0:.809;--y1:-.470;--t:2.250s}
-.s2{--x:-.500;--y0:1.010;--y1:.020;--t:2.650s}
+.s1{--x:.225;--y0:.809;--y1:-.470;--t:1.850s}
+.s2{--x:-.500;--y0:1.010;--y1:.020;--t:2.200s}
 html:not(.ferme) .sortie{animation:devant 1.800s linear var(--t) both}
 @keyframes devant{0%,56%{z-index:2;clip-path:inset(-300vh -100vw calc(var(--w)*.012))}56.100%,100%{z-index:4;clip-path:inset(-300vh -100vw -300vh)}}
 html:not(.ferme) .sortie>*{animation:tire 1.800s var(--t) both}
@@ -506,8 +506,9 @@ html:not(.ferme) .sortie>*{animation:tire 1.800s var(--t) both}
 /* Retour sur la page dans la meme visite : pas d'attente */
 .vu .s1{--t:.200s}.vu .s2{--t:.600s}
 .vu .suite{transition-delay:2.500s}
-/* Derriere l'enveloppe ouverte : papier uni, sauge tres pale, sans motif */
-.hero::before{content:"";position:absolute;z-index:0;inset:0;pointer-events:none;background:radial-gradient(ellipse 70% 62% at 50% 48%,rgba(250,248,238,.75),rgba(250,248,238,0) 78%),linear-gradient(rgba(224,229,209,.78),rgba(224,229,209,.78)),url(img/canson-ivoire.webp) 50% 0/300px}
+/* Derriere l'enveloppe ouverte : boiserie de chateau ivoire, filet dore */
+.hero::before{content:"";position:absolute;z-index:0;inset:0;pointer-events:none;background:#f1ead9 url(img/boiserie.webp) 50% 50%/cover}
+@media(max-aspect-ratio:1/1){.hero::before{background-image:url(img/boiserie-tel.webp)}}
 /* Dessine en grand puis reduit : il reste net quand l'enveloppe est agrandie. Le sceau est pose sur l'enveloppe et n'en bouge jamais : le rabat se degage de dessous */
 .sceau,html:not(.ferme) .sceau{opacity:1;visibility:visible;animation:none;width:72%;margin-left:-36%;top:3.455%;transform:scale(.25);will-change:transform;filter:drop-shadow(0 16px 18px rgba(47,58,36,.5));pointer-events:none}
 html:not(.ferme):not(.vu) .sceau{transition:transform 1.850s cubic-bezier(.45,.02,.2,1) .250s}
@@ -528,8 +529,8 @@ html:not(.ferme):not(.vu) .sceau{transition:transform 1.850s cubic-bezier(.45,.0
 @media(prefers-reduced-motion:reduce){.brille i{animation:none;opacity:.8}}
 /* Les fleurs sortent elles aussi de la poche, puis se deposent */
 .sortie .gypso2,.sortie .noue{--a:0deg}
-.s3{--x:.240;--y0:.200;--y1:-.380;--t:3s}
-.s4{--x:-.500;--y0:.420;--y1:-.500;--t:3.350s}
+.s3{--x:.240;--y0:.200;--y1:-.380;--t:2.500s}
+.s4{--x:-.500;--y0:.420;--y1:-.500;--t:2.800s}
 @media(max-width:760px){.s4{--x:-.460;--y0:.200;--y1:-.545}}
 @media(min-width:761px) and (max-aspect-ratio:1/1){.s4{--x:-.490;--y0:.230;--y1:-.520}}
 .vu .s3{--t:.900s}.vu .s4{--t:1.200s}
@@ -560,7 +561,7 @@ footer .reste{font-size:calc(var(--c)*.0475);line-height:1.42;margin:calc(var(--
 footer .signe{margin:calc(var(--c)*.04) 0 0;font-size:calc(var(--c)*.038);color:#74521a}
 /* Carton : toile de Jouy, cadre sauge festonne et medaillon (dessines dans carton-dore.webp) */
 .carte .cv{display:none}
-.texte{padding-top:calc(var(--w)*.470)}
+.texte{padding-top:calc(var(--w)*.425)}
 .texte .caps{font-size:calc(var(--w)*.043);letter-spacing:.05em;line-height:1.35}
 .texte h1{font-size:calc(var(--w)*.165);margin:.19em 0 0}
 /* Gypsophile : plus gros et plus bas */

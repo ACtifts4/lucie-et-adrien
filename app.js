@@ -89,14 +89,15 @@ $("fil").hidden = (C.etapes || []).length !== 3;
 document.querySelectorAll("[data-lieu]").forEach(e => { e.textContent = C.lieu ? "Au " + C.lieu : ""; e.hidden = !C.lieu });
 if (C.histoire) $("recit").textContent = C.histoire;
 if (ou) {
-  $("txtLieu").replaceChildren(...(C.lieu ? [el("strong", { textContent: C.lieu })] : []), C.adresse || "L’adresse exacte arrive bientôt, sur cette page.");
+  if (C.lieu) $("nomLieu").textContent = C.lieu;
+  $("txtLieu").replaceChildren(C.adresse || "L’adresse exacte arrive bientôt, sur cette page.");
   if (C.adresse) { $("carte").hidden = false; $("carte").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(ou) }
 }
 document.querySelectorAll("[data-h]").forEach(e => { e.textContent = C.heures[e.dataset.h] || ""; e.hidden = !e.textContent });
 if (Object.values(C.heures).some(Boolean)) { $("noteH").textContent = "Horaires provisoires : ils peuvent encore changer un peu."; $("noteH").hidden = !C.horairesProvisoires }
 $("prix").textContent = C.prixNuit + " €";
 document.querySelectorAll("[data-prix]").forEach(e => e.textContent = C.prixNuit);
-if (C.repondreAvant) $("avant").textContent = ` Merci de répondre avant le ${C.repondreAvant}.`;
+if (C.repondreAvant) $("avant").textContent = ` Merci de nous répondre avant le ${C.repondreAvant}.`;
 
 /* ── Réponse ── */
 const REG = ["Végétarien", "Végan", "Sans gluten", "Sans lactose", "Sans porc", "Halal"];
