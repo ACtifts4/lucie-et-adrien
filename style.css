@@ -520,10 +520,10 @@ html.vu:not(.ferme) .gypso2,html.vu:not(.ferme) .noue{animation-delay:1.800s}
 /* Toile de Jouy legere derriere l'enveloppe ouverte */
 .hero::before{content:"";position:absolute;z-index:0;inset:0;background:url(img/toile-jouy.webp) 50% 0/clamp(640px,68vw,1000px) auto;opacity:.25;-webkit-mask-image:radial-gradient(ellipse 40% 55% at 50% 55%,rgba(0,0,0,.45) 40%,#000);mask-image:radial-gradient(ellipse 40% 55% at 50% 55%,rgba(0,0,0,.45) 40%,#000);pointer-events:none}
 @media(max-width:760px){.hero::before{-webkit-mask-image:none;mask-image:none;opacity:.25}}
-/* Le sceau est pose sur l'enveloppe et n'en bouge jamais : le rabat se degage de dessous */
-.sceau,html:not(.ferme) .sceau{opacity:1;visibility:visible;animation:none;width:12%;margin-left:-6%;top:48.910%;transform:scale(1.500)}
+/* Dessine en grand puis reduit : il reste net quand l'enveloppe est agrandie. Le sceau est pose sur l'enveloppe et n'en bouge jamais : le rabat se degage de dessous */
+.sceau,html:not(.ferme) .sceau{opacity:1;visibility:visible;animation:none;width:72%;margin-left:-36%;top:3.455%;transform:scale(.25);will-change:transform;filter:drop-shadow(0 16px 18px rgba(47,58,36,.5));pointer-events:none}
 html:not(.ferme):not(.vu) .sceau{transition:transform 1.850s cubic-bezier(.45,.02,.2,1) .250s}
-.ferme .sceau{transform:none;filter:drop-shadow(0 .7px .9px rgba(44,48,24,.55))}
+.ferme .sceau{transform:scale(.16667);filter:drop-shadow(0 4px 5px rgba(44,48,24,.55))}
 .hero .mots{top:calc(50% + max(12.600svh + 16px,min(25vw,15.500svh)))}
 /* Photomaton : plus avance sur l'enveloppe, incline vers la gauche */
 .cabine{--a:-14deg;left:calc(var(--w)*(.075 - var(--l)/2))}
