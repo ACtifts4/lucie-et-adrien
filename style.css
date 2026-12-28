@@ -292,10 +292,7 @@ html:not(.ferme) .etoile:nth-of-type(-n+2){display:none}
 .lettre{box-sizing:border-box}.lettre::before{inset:4px}
 .lettre>form,.lettre>.merci{margin-bottom:var(--plus,0px)}
 
-/* Etiquette de la cle : elle se balance puis s'arrete */
 .etq{transform-origin:240px 139px}
-.cle.la .etq{animation:etiquette 3.600s ease-in-out .35s both}
-@keyframes etiquette{0%{transform:rotate(-15deg)}16%{transform:rotate(11deg)}32%{transform:rotate(-7.500deg)}48%{transform:rotate(4.800deg)}64%{transform:rotate(-2.600deg)}80%{transform:rotate(1.200deg)}100%{transform:none}}
 
 
 /* Gypsophile legere derriere le carton, elle monte avec lui */
@@ -311,12 +308,7 @@ html:not(.ferme) .etoile:nth-of-type(-n+2){display:none}
 .ferme .cabine,.ferme .petit{visibility:hidden}
 .ferme .bouquet{transform:translate(-30%,120%);visibility:hidden}
 
-/* La cle surgit, puis son etiquette se balance */
 .cle.pose{translate:none;transition:opacity .3s}
-.cle.la svg{animation:surgit .85s cubic-bezier(.3,.9,.4,1) both}
-@keyframes surgit{0%{transform:scale(.35) rotate(-10deg)}55%{transform:scale(1.09) rotate(3deg)}78%{transform:scale(.97) rotate(-1deg)}100%{transform:none}}
-.cle.la .etq{animation-delay:.8s;animation-fill-mode:none}
-@keyframes etiquette{0%{transform:none}10%{transform:rotate(-14deg)}25%{transform:rotate(11deg)}40%{transform:rotate(-8deg)}55%{transform:rotate(5deg)}70%{transform:rotate(-2.800deg)}85%{transform:rotate(1.200deg)}100%{transform:none}}
 
 /* Le mot de la fin : grande ecriture et bande photo, rien d'autre */
 @media(max-width:899px){.ferme .aide{margin-bottom:22px}}
@@ -578,9 +570,9 @@ html:not(.ferme) .halo{opacity:0}html:not(.ferme) .halo::before,html:not(.ferme)
 @keyframes invite{0%,100%{opacity:.72}35%{opacity:1}}
 @media(prefers-reduced-motion:reduce){.halo::before{opacity:.8;transform:scale(1.12)}}
 /* Le parc du chateau a l'aquarelle, sur le meme papier ivoire que le compte a rebours */
-.hero::before{background:url(img/parc.webp) 50% 100%/cover no-repeat,#f8f2e3 url(img/canson-ivoire.webp) 0 0/300px}
-@media(max-aspect-ratio:1/1){.hero::before{background:url(img/parc-tel.webp) 50% 100%/cover no-repeat,#f8f2e3 url(img/canson-ivoire.webp) 0 0/300px}}
-@media(max-aspect-ratio:1/1) and (min-aspect-ratio:3/5){.hero::before{background:url(img/parc-tab.webp) 50% 100%/cover no-repeat,#f8f2e3 url(img/canson-ivoire.webp) 0 0/300px}}
+.hero::before{background:url(img/parc.webp) 50% 100%/cover no-repeat,#f8f2e3 url(img/canson-ivoire.webp) 0 100%/300px}
+@media(max-aspect-ratio:1/1){.hero::before{background:url(img/parc-tel.webp) 50% 100%/cover no-repeat,#f8f2e3 url(img/canson-ivoire.webp) 0 100%/300px}}
+@media(max-aspect-ratio:1/1) and (min-aspect-ratio:3/5){.hero::before{background:url(img/parc-tab.webp) 50% 100%/cover no-repeat,#f8f2e3 url(img/canson-ivoire.webp) 0 100%/300px}}
 .mur{background:#f8f2e3 url(img/canson-ivoire.webp) 0 0/300px;padding:clamp(64px,7vw,104px) 22px clamp(20px,3vw,40px)}
 .mur::before,.mur::after{display:none}
 .recit{background:none;outline:0;box-shadow:none;padding:0 8px;margin-top:18px;color:#2c3622}
@@ -622,3 +614,11 @@ html:not(.ferme):not(.vu) :is(.rabat,.ext,.rabat .int){animation-duration:1.600s
 @media(min-width:761px) and (max-aspect-ratio:1/1){:root{--w:min(66vw,50svh,560px);--bas:calc((100svh - var(--h))*.44)}}
 /* Le bouquet ne doit pas toucher la date du Save the date */
 @media(max-width:760px){.noue{width:35%;left:72%;bottom:-41%}}
+/* Enveloppe un cran plus foncee ; le papier de la premiere page se raccorde a celui de Notre histoire */
+.dos{background:linear-gradient(#4e5a43,#657256 9%,#738063 30%)}
+/* La sphere qui tourne, posee sur la boule peinte */
+.brille .sphere{position:absolute;left:17.200%;top:24.500%;width:65.600%;height:auto;aspect-ratio:1}
+/* Le King Charles sort un peu plus loin, son Ouaf bien degage du saule */
+.toutou.sorti{transform:translateX(74%)}.toutou i{left:48%}
+@media(min-width:1000px){.parc{z-index:3}.toutou.sorti{transform:translateX(58%)}.toutou i{left:34%;bottom:116%}}
+@media(max-width:760px){.toutou.sorti{transform:translateX(47%)}.toutou i{left:auto;right:4%}}
