@@ -31,7 +31,7 @@ window.MARIAGE = {
   // puis écrivez leur nom, ex. "img/nous-1.jpg". Vide = votre monogramme.
   // Ordre : 1, 2, 3 = les trois cadres de « Notre histoire »
   // (gauche, ovale du milieu, droite).
-  photos: ["", "", ""],
+  photos: ["", "img/demande.webp", ""],
 
   // La bande photomaton qui sort de l'enveloppe : 4 petites photos, de haut en bas.
   // Presque carrées, ex. "img/cabine-1.jpg". Vide = votre monogramme.
