@@ -511,9 +511,8 @@ html:not(.ferme) .sortie>*{animation:tire 1.800s var(--t) both}
 /* Retour sur la page dans la meme visite : pas d'attente */
 .vu .s1{--t:.200s}.vu .s2{--t:.600s}
 .vu .suite{transition-delay:2.500s}
-/* Toile de Jouy legere derriere l'enveloppe ouverte */
-.hero::before{content:"";position:absolute;z-index:0;inset:0;background:url(img/toile-jouy.webp) 50% 0/clamp(640px,68vw,1000px) auto;opacity:.25;-webkit-mask-image:radial-gradient(ellipse 40% 55% at 50% 55%,rgba(0,0,0,.45) 40%,#000);mask-image:radial-gradient(ellipse 40% 55% at 50% 55%,rgba(0,0,0,.45) 40%,#000);pointer-events:none}
-@media(max-width:760px){.hero::before{-webkit-mask-image:none;mask-image:none;opacity:.25}}
+/* Derriere l'enveloppe ouverte : larges rayures ton sur ton, comme un papier peint ancien */
+.hero::before{--r:clamp(66px,8.400vw,132px);content:"";position:absolute;z-index:0;inset:0;pointer-events:none;background:radial-gradient(ellipse 62% 60% at 50% 52%,rgba(255,252,243,.6),rgba(255,252,243,0) 75%),linear-gradient(90deg,#0000 25%,rgba(150,163,130,.27) 25% calc(25% + 1px),#0000 calc(25% + 1px) calc(25% + 5px),rgba(163,176,143,.15) calc(25% + 5px) calc(75% - 5px),#0000 calc(75% - 5px) calc(75% - 1px),rgba(150,163,130,.27) calc(75% - 1px) 75%,#0000 75%) 50% 0/var(--r) 100%,linear-gradient(rgba(249,246,235,.6),rgba(249,246,235,.6)),url(img/canson-ivoire.webp) 50% 0/300px}
 /* Dessine en grand puis reduit : il reste net quand l'enveloppe est agrandie. Le sceau est pose sur l'enveloppe et n'en bouge jamais : le rabat se degage de dessous */
 .sceau,html:not(.ferme) .sceau{opacity:1;visibility:visible;animation:none;width:72%;margin-left:-36%;top:3.455%;transform:scale(.25);will-change:transform;filter:drop-shadow(0 16px 18px rgba(47,58,36,.5));pointer-events:none}
 html:not(.ferme):not(.vu) .sceau{transition:transform 1.850s cubic-bezier(.45,.02,.2,1) .250s}
