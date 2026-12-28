@@ -18,24 +18,19 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Pinyon+Script&family=Petit+Formal+Script&display=swap">
-<link rel="preload" as="image" href="img/env-rabat.webp">
+<link rel="preload" as="image" href="img/toile-haut.webp" media="(max-aspect-ratio:1/1)">
+<link rel="preload" as="image" href="img/toile-large.webp" media="(min-aspect-ratio:1/1)">
+<link rel="preload" as="image" href="img/sceau-olive.webp">
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.classList.add("ferme")</script>
 </head>
 <body>
 
 <header class="hero" id="accueil">
-  <img class="branche loin f1" src="img/gypso.webp" alt="" width="935" height="825">
-  <img class="branche loin f2" src="img/eucalyptus.webp" alt="" width="450" height="675">
-  <img class="branche b1" src="img/eucalyptus.webp" alt="" width="450" height="675">
-  <img class="branche b3" src="img/gypso.webp" alt="" width="935" height="825">
-  <img class="branche c1" src="img/fleurs-coin.webp" alt="" width="900" height="853">
-  <img class="branche c2" src="img/fleurs-coin.webp" alt="" width="900" height="853">
-  <div class="intro"><p class="caps">Nous nous marions !</p><p class="script">Lucie <i>&amp;</i> Adrien</p></div>
 
   <div class="env">
     <div class="dos"></div>
-    <div class="slot"><img class="bouquet" src="img/bouquet.webp" alt="" width="760" height="625"><div class="carte">
+    <div class="slot"><div class="carte">
       <svg viewBox="0 0 480 860" preserveAspectRatio="none" aria-hidden="true">
         <defs><pattern id="pap" width="200" height="200" patternUnits="userSpaceOnUse"><image href="img/papier.webp" width="200" height="200"/></pattern></defs>
         <path d="M14 112C58 112 92 92 96 50C142 56 178 46 202 22Q240-8 278 22C302 46 338 56 384 50C388 92 422 112 466 112V870H14Z" fill="url(#pap)"/>
@@ -49,19 +44,23 @@
     </div></div>
     <div class="cabine" id="cabine"></div>
     <div class="petit" aria-hidden="true"><img src="img/cadre-or.webp" alt="" width="500" height="670"><p><span>Save<br>the date</span><b data-date="court">08.07.2028</b></p></div>
+    <img class="noue" src="img/bouquet-ruban.webp" alt="" width="728" height="1086">
     <img class="poche" src="img/env-poche.webp" alt="" width="1100" height="726">
     <div class="rabat">
       <img class="ext" src="img/env-rabat.webp" alt="" width="1100" height="495">
       <img class="int" src="img/env-doublure.webp" alt="" width="1100" height="495">
       <svg class="filet" viewBox="0 0 600 270" aria-hidden="true"><defs><linearGradient id="gOr" x1="0" x2="1"><stop offset="0" stop-color="#b8862f"/><stop offset=".25" stop-color="#f0d58d"/><stop offset=".5" stop-color="#b98a35"/><stop offset=".75" stop-color="#f3dc9a"/><stop offset="1" stop-color="#b07e2a"/></linearGradient></defs><path d="M30 9L282 233Q300 248 318 233L570 9"/></svg>
     </div>
-    <img class="brin" src="img/brin.webp" alt="" width="850" height="450">
     <img class="gypso2" src="img/gypsophile.webp" alt="" width="660" height="639">
-    <button class="sceau" id="ouvrir" type="button" aria-label="Ouvrir l'invitation"><img src="img/sceau.webp" alt="" width="420" height="420"></button>
-    <i class="etoile" style="left:41%;top:35%;--t:17px;--r:0s"></i><i class="etoile" style="left:61.5%;top:63%;--t:13px;--r:1.3s"></i><i class="etoile" style="left:5%;top:8%;--t:14px;--r:2.1s"></i><i class="etoile" style="left:94%;top:12%;--t:18px;--r:0.7s"></i><i class="etoile" style="left:97%;top:88%;--t:13px;--r:2.9s"></i><i class="etoile" style="left:3%;top:82%;--t:16px;--r:1.7s"></i><i class="etoile" style="left:24%;top:-16%;--t:12px;--r:3.3s"></i><i class="etoile" style="left:78%;top:113%;--t:15px;--r:0.4s"></i><i class="etoile" style="left:70%;top:-20%;--t:14px;--r:2.5s"></i>
+    <span class="sceau"><img src="img/sceau.webp" alt="" width="420" height="420"></span>
+    
   </div>
-  <p class="aide caps">Touchez le sceau pour ouvrir</p>
   <a class="suite" href="#nous">Découvrir la suite<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a>
+  <div class="pli" id="pli">
+    <div class="volet v1"></div><div class="volet v2"></div>
+    <div class="mots"><p class="caps">Nous nous marions !</p><p class="script">Lucie <i>&amp;</i> Adrien</p><p class="aide caps">Touchez le sceau pour ouvrir</p></div>
+    <button class="cachet" id="ouvrir" type="button" aria-label="Ouvrir l'invitation"><img src="img/sceau-olive.webp" alt="" width="640" height="640"></button>
+  </div>
 </header>
 
 <main id="contenu">

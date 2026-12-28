@@ -362,3 +362,33 @@ html:not(.ferme) .brin{opacity:0;transition:opacity .6s}
 html:not(.ferme) .sceau{top:52.500%}
 .reste{line-height:1.45}
 @media(max-width:760px){.reste{font-size:min(5.400vw,23px)}}
+
+/* ── Page fermee : vieux papier plie, chateau grave, cachet olive ── */
+.pli{position:absolute;inset:0;z-index:30;perspective:1600px;overflow:hidden;cursor:pointer}
+html:not(.ferme):not(.deplie) .pli{display:none}
+.volet{position:absolute;left:0;right:0;height:50%;overflow:hidden;transition:transform 1.500s cubic-bezier(.6,0,.2,1) .35s}
+.volet::before{content:"";position:absolute;left:0;right:0;height:200%;background:#eae3d2 url(img/toile-large.webp) 50% 50%/cover}
+.volet.v1{top:0;transform-origin:50% 0;box-shadow:0 3px 10px rgba(50,48,28,.4);z-index:2}.volet.v1::before{top:0}
+.volet.v2{bottom:0;transform-origin:50% 100%}.volet.v2::before{bottom:0}
+@media(max-aspect-ratio:1/1){.volet::before{background-image:url(img/toile-haut.webp)}}
+.deplie .volet.v1{transform:translateY(-104%) rotateX(24deg)}.deplie .volet.v2{transform:translateY(104%) rotateX(-24deg)}
+.cachet{--c:clamp(150px,min(42vw,25svh),250px);position:absolute;z-index:4;left:50%;top:50%;width:var(--c);height:var(--c);margin:calc(var(--c)/-2);padding:0;border:0;background:none;border-radius:50%;filter:drop-shadow(0 7px 8px rgba(40,40,18,.5));transition:transform .5s cubic-bezier(.3,0,.3,1),opacity .45s ease .2s}
+.cachet img{width:100%}.cachet:hover{transform:scale(1.03)}.cachet:disabled{color:inherit}
+.deplie .cachet{transform:scale(1.22) rotate(-7deg);opacity:0}
+.mots{position:absolute;z-index:3;left:0;right:0;top:calc(50% + clamp(92px,min(25vw,15.500svh),158px));text-align:center;color:#4a5030;transition:opacity .35s;pointer-events:none}
+.mots .script{font-size:clamp(50px,min(14vw,10svh),92px);line-height:1.15;color:#4f5630}
+.mots .aide{position:static;opacity:1;margin-top:clamp(18px,3.500svh,34px);color:#525733;transform:none}
+.deplie .mots{opacity:0}
+
+/* ── Enveloppe ouverte : olive mate, cartes et bouquet noue ── */
+.dos{background:#4b5034}
+.ferme .env{cursor:default}
+.noue{position:absolute;z-index:5;max-width:none;width:54%;height:auto;left:74%;bottom:-24%;transform-origin:45% 60%;filter:drop-shadow(0 5px 6px rgba(38,40,18,.3));pointer-events:none}
+html:not(.ferme) .noue{animation:noue 1.500s cubic-bezier(.2,.7,.2,1) 2.500s both}
+.ferme .noue{visibility:hidden}
+@keyframes noue{from{opacity:0;transform:translate(8%,-6%) rotate(10deg) scale(.88)}60%{opacity:1}to{opacity:1;transform:none}}
+.petit{--g:93%;--b:72%}
+@media(max-width:760px){.petit{--g:66%;--b:32%;width:calc(var(--w)*.37)}.noue{width:39%;left:78%;bottom:-31%}}
+@media(min-width:761px) and (max-aspect-ratio:1/1){.petit{--g:87%;--b:64%;width:calc(var(--w)*.31)}.petit p{font-size:calc(var(--w)*.025)}.petit span{font-size:calc(var(--w)*.053)}.noue{width:41%;left:80%;bottom:-27%}}
+@keyframes photos{0%,14%{z-index:1;opacity:0;transform:translate(70%,-14%) scale(.7)}24%{opacity:1}55%{z-index:1;opacity:1;transform:translate(6%,-46%) rotate(-5deg)}56%{z-index:4}100%{z-index:4;opacity:1;transform:rotate(var(--a))}}
+@keyframes sortie{0%,14%{z-index:1;opacity:0;transform:translate(-95%,62%) scale(.7)}24%{opacity:1}58%{z-index:1;opacity:1;transform:translate(-14%,-34%) rotate(5deg)}59%{z-index:4}100%{z-index:4;opacity:1;transform:rotate(8deg)}}

@@ -5,7 +5,13 @@ const el = (n, p = {}, ...k) => { const e = Object.assign(document.createElement
 /* ── Enveloppe ── */
 let vue = false; try { vue = sessionStorage.getItem("ouverte") === "1" } catch (e) {}
 const ouvrir = () => { racine.classList.remove("ferme"); document.getElementById("ouvrir").disabled = true; try { sessionStorage.setItem("ouverte", "1") } catch (e) {} };
-document.querySelector(".env").addEventListener("click", ouvrir); // toute l’enveloppe, sceau compris
+// Le papier plie s'ecarte, puis l'enveloppe apparait et s'ouvre a son tour
+const deplier = () => {
+  if (racine.classList.contains("deplie")) return;
+  racine.classList.add("deplie"); setTimeout(ouvrir, matchMedia("(prefers-reduced-motion:reduce)").matches ? 0 : 1500);
+  setTimeout(() => racine.classList.remove("deplie"), 2600);
+};
+document.getElementById("pli").addEventListener("click", deplier);
 if (vue || location.hash.length > 1) { ouvrir(); if (location.hash.length > 1) document.querySelector(location.hash.replace(/[^#\w-]/g, ""))?.scrollIntoView() }
 
 /* ── Date ── */
