@@ -616,9 +616,34 @@ html:not(.ferme):not(.vu) :is(.rabat,.ext,.rabat .int){animation-duration:1.600s
 @media(max-width:760px){.noue{width:35%;left:72%;bottom:-41%}}
 /* Enveloppe un cran plus foncee ; le papier de la premiere page se raccorde a celui de Notre histoire */
 .dos{background:linear-gradient(#4e5a43,#657256 9%,#738063 30%)}
-/* La sphere qui tourne, posee sur la boule peinte */
-.brille .sphere{position:absolute;left:17.200%;top:24.500%;width:65.600%;height:auto;aspect-ratio:1}
 /* Le King Charles sort un peu plus loin, son Ouaf bien degage du saule */
 .toutou.sorti{transform:translateX(74%)}.toutou i{left:48%}
 @media(min-width:1000px){.parc{z-index:3}.toutou.sorti{transform:translateX(58%)}.toutou i{left:34%;bottom:116%}}
 @media(max-width:760px){.toutou.sorti{transform:translateX(47%)}.toutou i{left:auto;right:4%}}
+/* La cle surgit, puis l'etiquette 25 € se balance de droite a gauche et s'arrete */
+.cle.pose svg{opacity:0}
+.cle.la svg{opacity:1;animation:surgit .85s cubic-bezier(.3,.9,.4,1) both}
+.cle.la .etq{animation:etiquette 4.200s ease-in-out .85s}
+@keyframes surgit{0%{opacity:0;transform:scale(.35) rotate(-10deg)}30%{opacity:1}55%{transform:scale(1.09) rotate(3deg)}78%{transform:scale(.97) rotate(-1deg)}100%{transform:none}}
+@keyframes etiquette{0%{transform:none}10%{transform:rotate(-15deg)}24%{transform:rotate(13deg)}39%{transform:rotate(-10deg)}54%{transform:rotate(7deg)}69%{transform:rotate(-4deg)}84%{transform:rotate(1.800deg)}100%{transform:none}}
+@media(prefers-reduced-motion:reduce){.cle.la svg,.cle.la .etq{animation:none}}
+/* Pancarte suspendue au feuillage */
+.pancarte{position:absolute;z-index:3;pointer-events:none;width:15.500svh;left:50%;top:7.200svh;margin-left:-7.750svh;transform-origin:50% -60svh;animation:pend 1.900s cubic-bezier(.2,.9,.3,1) 2.300s both}
+.pancarte svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 1px 1px rgba(50,42,24,.35)) drop-shadow(0 6px 8px rgba(50,42,24,.28))}
+.pancarte .fond{fill:#fffdf5}.pancarte .gr{font:400 74px var(--script);fill:#3f4d30}.pancarte .pe{font:400 24px var(--serif);letter-spacing:6px;fill:#8a6420}
+.ferme .pancarte{visibility:hidden;animation:none}.vu .pancarte{animation-delay:.6s}
+@keyframes pend{0%{transform:translateY(-32svh)}62%{transform:translateY(0) rotate(.8deg)}82%{transform:rotate(-.4deg)}100%{transform:none}}
+@media(min-aspect-ratio:3/5){.pancarte{width:min(19vw,17svh);margin-left:0;left:79.500%;top:11svh}}
+@media(min-aspect-ratio:1/1){.pancarte{width:21svh;left:calc(50% + var(--w)*.49);top:7svh}}
+@media(prefers-reduced-motion:reduce){.pancarte{animation:none}}
+/* Textes : lignes equilibrees, jamais un mot ou un signe seul */
+p,li,label,legend,small,h3{text-wrap:pretty}
+.jour p,.fil p,.dormir p,.lieu p,.rsvp>p,.recit,.adieu p,h2,h3,legend{text-wrap:balance}
+/* Bas du RSVP -> dernier mot : le vert se dissout dans l'ivoire, comme un lavis (nulle part ailleurs) */
+.rsvp{background-position:0 100%}
+footer{z-index:1;overflow:visible;background:#f8f2e3 url(img/canson-ivoire.webp) 0 0/300px;padding-top:clamp(176px,19vw,290px)}
+footer::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:-1px;height:clamp(100px,11vw,170px);pointer-events:none;background:#7b9170 url(img/canson.webp) 0 0/300px;background-blend-mode:soft-light;-webkit-mask:url(img/lavis.webp) 50% 0/auto 100% repeat-x;mask:url(img/lavis.webp) 50% 0/auto 100% repeat-x}
+/* Dentelle de Calais entre « Dormir sur place » et le RSVP */
+.rsvp::before{content:"";position:absolute;z-index:0;left:0;right:0;top:-1px;height:clamp(52px,5vw,70px);background:url(img/dentelle-a.svg) 50% 0/auto 100% repeat-x;filter:drop-shadow(0 2px 2px rgba(40,55,30,.28));clip-path:inset(0 0 4% 0);pointer-events:none}
+/* Guirlande drapee du feuillage du chateau, entre le RSVP et le dernier mot */
+.guirlande{position:absolute;z-index:-1;left:0;right:0;top:clamp(40px,4.200vw,66px);height:clamp(112px,12.500vw,190px);background:url(img/guirlande.webp) 50% 0/auto 100% repeat-x;pointer-events:none}

@@ -215,7 +215,7 @@ let niche; $("toutou").addEventListener("click", e => {
   if (t.classList.toggle("sorti")) niche = setTimeout(() => t.classList.remove("sorti"), 4500);
 });
 
-const poses = document.querySelectorAll(".fil,.recit,.jour li,.cadres .cadre,.lieu>div,.adieu");
+const poses = document.querySelectorAll(".fil,.recit,.jour li,.cadres .cadre,.lieu>div,.cle,.adieu");
 const pose = new IntersectionObserver(L => L.forEach(x => { if (x.isIntersecting) { x.target.classList.add("la"); pose.unobserve(x.target) } }), { threshold: .15 });
 poses.forEach(e => { e.classList.add("pose"); pose.observe(e) });
 
@@ -235,48 +235,15 @@ const surLettre = new ResizeObserver(caler);
 const etat = {};
 const guet = new IntersectionObserver(L => { L.forEach(x => etat[x.target.id || "pied"] = x.isIntersecting); $("flot").classList.toggle("vu", !Object.values(etat).some(Boolean)) });
 [$("accueil"), $("dormir"), $("rsvp"), document.querySelector("footer")].forEach(x => guet.observe(x));
-}
 
-/* Boule disco : une vraie sphere de petits miroirs qui tourne doucement, peinte par-dessus l'aquarelle */
-(() => {
-  const img = document.querySelector(".brille .objet");
-  if (!img || matchMedia("(prefers-reduced-motion:reduce)").matches) return;
-  const N = 300, R = N / 2, c = document.createElement("canvas"), x = c.getContext("2d");
-  if (!x) return;
-  c.width = c.height = N; c.className = "sphere"; c.setAttribute("aria-hidden", "true");
-  let g = 11; const h = () => (g = (g * 16807) % 2147483647) / 2147483647;
-  const L = 15, nb = [], mir = [], TAU = 2 * Math.PI, ci = Math.cos(.3), si = Math.sin(.3);
-  const tons = [[255, 253, 246], [198, 196, 186], [170, 168, 157], [122, 119, 108], [236, 184, 88], [186, 203, 166], [150, 115, 62]], part = [.24, .52, .72, .82, .91, .97, 1];
-  for (let r = 0; r < L; r++) {
-    const la = ((r + .5) / L - .5) * Math.PI, n = Math.max(5, Math.round(2 * L * Math.cos(la)));
-    nb.push(n);
-    mir.push(Array.from({ length: n }, () => { const t = h(); return { t: tons[part.findIndex(p => t <= p)], a: h() * .16 - .08, b: h() * TAU, sl: Math.sin(la), cl: Math.cos(la), l: 0 } }));
-  }
-  // pour chaque point du disque : sa rangee, sa longitude, son ombre
-  const P = [], im = x.createImageData(N, N), D = im.data;
-  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
-    const u = (i + .5 - R) / R, v = (j + .5 - R) / R, q = u * u + v * v;
-    if (q >= 1) continue;
-    const z = Math.sqrt(1 - q), y2 = v * ci - z * si, z2 = v * si + z * ci, f = (Math.asin(Math.max(-1, Math.min(1, y2))) / Math.PI + .5) * L, r = Math.min(L - 1, f | 0);
-    P.push(4 * (j * N + i), r, Math.atan2(u, z2) / TAU + 1, Math.abs(f - r - .5), (.66 + .34 * Math.min(1, z * 1.9)) * (1.03 - .16 * (u * .6 + v * .7)) * (.985 + .03 * h()), Math.min(1, (1 - Math.sqrt(q)) * R / 1.5) * 255);
-  }
-  const peins = t => {
-    const a = t / 46000;                                  // un tour en 46 secondes
-    for (let r = 0; r < L; r++) for (let k = 0; k < nb[r]; k++) {
-      const m = mir[r][k], o = ((k + .5) / nb[r] - a) * TAU, nx = Math.sin(o) * m.cl, nz0 = Math.cos(o) * m.cl, ny = m.sl * ci + nz0 * si, nz = nz0 * ci - m.sl * si;
-      const e = Math.max(0, -.45 * nx - .55 * ny + .7 * nz + m.a);
-      m.l = .74 + .24 * e + .55 * Math.max(0, Math.sin(o * 3 + m.b)) ** 14 * e;   // le miroir accroche un projecteur
-    }
-    for (let p = 0; p < P.length; p += 6) {
-      const r = P[p + 1], n = nb[r], w = (P[p + 2] + a) % 1 * n, k = Math.min(n - 1, w | 0), m = mir[r][k];
-      const d = Math.max(P[p + 3], Math.abs(w - k - .5)), s = Math.min(1, Math.max(0, (d - .43) / .05)), l = m.l * P[p + 4] * (1.05 - .1 * (w - k)), i = P[p];
-      for (let q = 0; q < 3; q++) D[i + q] = m.t[q] * l * (1 - s) + (146 - 9 * q) * P[p + 4] * s;
-      D[i + 3] = P[p + 5];
-    }
-    x.putImageData(im, 0, 0);
-  };
-  let vue = false, der = 0;
-  const tour = t => { if (!vue) return; if (t - der > 38) { der = t; peins(t) } requestAnimationFrame(tour) };
-  peins(performance.now()); img.after(c);
-  new IntersectionObserver(e => { const v = e[e.length - 1].isIntersecting; if (v && !vue) { vue = true; requestAnimationFrame(tour) } vue = v }).observe(img);
-})();
+/* Typographie : un signe ou une unité ne part jamais seul à la ligne */
+const NB = "\u00a0", propre = n => {
+  if (n.nodeType === 3) {
+    if (n.parentElement?.closest("script,style,textarea")) return;
+    const t = n.data.replace(/ (?=[:;!?»€])/g, NB).replace(/([.!?…]\s)(\S{1,3}) /g, "$1$2" + NB).replace(/-(nous|vous|moi)\b/g, "-\u2060$1").replace(/« /g, "«" + NB).replace(/(\d) (?=h\b|ans\b|janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre)/g, "$1" + NB).replace(/(juillet|mai) (?=20\d\d)/g, "$1" + NB);
+    if (t !== n.data) n.data = t;
+  } else n.childNodes.forEach(propre);
+};
+propre(document.body);
+new MutationObserver(L => L.forEach(m => m.addedNodes.forEach(propre))).observe(document.body, { childList: true, subtree: true });
+}

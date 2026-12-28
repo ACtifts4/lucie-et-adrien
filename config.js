@@ -7,13 +7,13 @@ window.MARIAGE = {
   date: "2028-07-08",
 
   // Votre histoire, sous vos prénoms. Écrivez-la avec vos mots.
-  histoire: "Au bout de cinq ans ensemble, nous avons décidé de nous marier. Et ce grand jour, c’est avec vous que nous voulons le vivre.",
+  histoire: "Cinq ans d’amour, une demande en mariage au bout du monde, et l’art de se chamailler tous les jours pour s’aimer encore plus fort. La suite, c’est avec vous que nous voulons l’écrire.",
 
   // Les trois étapes du fil doré, sous votre histoire : ["titre", "petite phrase"].
   // {date} est remplacé tout seul par la date du mariage.
   etapes: [
-    ["Nous deux", "cinq ans déjà, main dans la main"],
-    ["Le grand saut", "on décide de se marier"],
+    ["Nous deux", "cinq ans d’amour, fêtés en 2025"],
+    ["La demande", "la même année, en Thaïlande"],
     ["Le grand oui", "le {date}, avec vous"]
   ],
 
