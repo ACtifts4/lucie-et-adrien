@@ -594,3 +594,5 @@ html:not(.ferme) .halo{opacity:0}html:not(.ferme) .halo::before,html:not(.ferme)
 /* Taille de l'enveloppe ouverte : elle remplit l'ecran (memes valeurs dans le script de tete) */
 @media(max-width:760px){:root{--w:min(90vw,57svh,620px);--bas:calc((100svh - var(--h))*.4)}}
 @media(min-width:761px) and (max-aspect-ratio:1/1){:root{--w:min(66vw,50svh,560px);--bas:calc((100svh - var(--h))*.44)}}
+/* Le bouquet ne doit pas toucher la date du Save the date */
+@media(max-width:760px){.noue{width:35%;left:72%;bottom:-41%}}
