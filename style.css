@@ -580,6 +580,7 @@ html:not(.ferme) .halo{opacity:0}html:not(.ferme) .halo::before,html:not(.ferme)
 /* Le parc du chateau a l'aquarelle, sur le meme papier ivoire que le compte a rebours */
 .hero::before{background:url(img/parc.webp) 50% 100%/cover no-repeat,#f8f2e3 url(img/canson-ivoire.webp) 0 0/300px}
 @media(max-aspect-ratio:1/1){.hero::before{background:url(img/parc-tel.webp) 50% 100%/cover no-repeat,#f8f2e3 url(img/canson-ivoire.webp) 0 0/300px}}
+@media(max-aspect-ratio:1/1) and (min-aspect-ratio:3/5){.hero::before{background:url(img/parc-tab.webp) 50% 100%/cover no-repeat,#f8f2e3 url(img/canson-ivoire.webp) 0 0/300px}}
 .mur{background:#f8f2e3 url(img/canson-ivoire.webp) 0 0/300px;padding:clamp(64px,7vw,104px) 22px clamp(20px,3vw,40px)}
 .mur::before,.mur::after{display:none}
 .recit{background:none;outline:0;box-shadow:none;padding:0 8px;margin-top:18px;color:#2c3622}
@@ -608,6 +609,8 @@ html:not(.ferme) .halo{opacity:0}html:not(.ferme) .halo::before,html:not(.ferme)
 html:not(.ferme):not(.vu) :is(.rabat,.ext,.rabat .int){animation-duration:1.600s}
 .carte{transition:transform 1.150s cubic-bezier(.3,.05,.16,1) 1.020s}
 .s1{--t:1.400s}.s2{--t:1.700s}.suite{transition-delay:3.800s}
+/* Fond de l'enveloppe : la suite du motif grave du rabat */
+.dos::before{content:"";position:absolute;left:1%;right:1%;top:0;height:56%;background:url(img/env-fond.webp) 50% 0/102.500% auto no-repeat}
 /* Save the date : taille et place d'origine, un peu plus vers la lettre */
 .petit{--g:90%;--b:60%;width:calc(var(--w)*.66)}
 @media(max-width:760px){.petit{--g:65.5%;--b:31%;width:calc(var(--w)*.41)}}
