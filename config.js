@@ -31,9 +31,9 @@ window.MARIAGE = {
 
   // Vos photos dans les cadres dorés. Mettez-les dans le dossier img/,
   // puis écrivez leur nom, ex. "img/nous-1.jpg". Vide = votre monogramme.
-  // Ordre : 1 = cadre doré du « Save the date » ; 2, 3, 4 = mur de cadres
+  // Ordre : 1, 2, 3 = les trois cadres de « Notre histoire »
   // (gauche, ovale du milieu, droite).
-  photos: ["", "", "", ""],
+  photos: ["", "", ""],
 
   // La bande photomaton qui sort de l'enveloppe : 4 petites photos, de haut en bas.
   // Presque carrées, ex. "img/cabine-1.jpg". Vide = votre monogramme.
