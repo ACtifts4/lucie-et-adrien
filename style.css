@@ -689,3 +689,16 @@ footer::after{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;he
 .papillon{--s:clamp(21px,2.200vw,30px);position:fixed;z-index:40;left:0;top:0;width:0;height:0;pointer-events:none;will-change:transform;filter:drop-shadow(2px 5px 3px rgba(50,48,26,.22))}
 .papillon>*{position:absolute;left:0;top:calc(var(--s)*-.5);width:calc(var(--s)*.8);height:var(--s);background:url(img/papillon.webp) 0 0/300% 100%;transform-origin:2% 50%}
 .papillon.sauge>i{background-position:50% 0}.papillon>b{left:calc(var(--s)*-.4);background-position:100% 0}
+/* ═════ Une seule lumiere, en haut a gauche : les ombres partent toutes vers le bas a droite ═════ */
+.jour{--om:72,64,36}
+.jour li:nth-child(2) .objet,.jour li:nth-child(4) .objet{filter:drop-shadow(1px 1.5px 1px rgba(var(--om),.38)) drop-shadow(5px 8px 6px rgba(var(--om),.30))}
+.jour .brille .objet{filter:drop-shadow(2px 3px 2px rgba(var(--om),.22)) drop-shadow(11px 14px 10px rgba(var(--om),.30))}
+.arrive::before{content:"";position:absolute;left:1%;bottom:4.500%;width:106%;height:15%;background:radial-gradient(closest-side,rgba(var(--om),.62),rgba(var(--om),.34) 45%,rgba(var(--om),0));opacity:.8}
+.jour li.la .arrive::before{animation:arrive-o 2.200s cubic-bezier(.16,.75,.25,1) .200s both}
+@keyframes arrive-o{from{transform:translateX(-90%);opacity:0}25%{opacity:.8}78%{transform:translateX(2.500%)}90%{transform:translateX(-.6%)}to{transform:none;opacity:.8}}
+.tchin::before{content:"";position:absolute;left:0;right:0;bottom:1%;height:17%;background:radial-gradient(closest-side,rgba(var(--om),.58),rgba(var(--om),.22) 55%,rgba(var(--om),0)) 13% 50%/52% 78% no-repeat,radial-gradient(closest-side,rgba(var(--om),.58),rgba(var(--om),.22) 55%,rgba(var(--om),0)) 102% 50%/52% 78% no-repeat}
+.petit img{filter:drop-shadow(1px 2px 1.500px rgba(38,40,22,.34)) drop-shadow(6px 11px 9px rgba(38,40,22,.36))}
+.carte{box-shadow:calc(var(--w)*.018) calc(var(--w)*.026) calc(var(--w)*.05) calc(var(--w)*.026) rgba(56,52,28,.40)}
+.cabine{background:linear-gradient(100deg,rgba(255,255,255,.95),rgba(255,255,255,0) 26% 66%,rgba(112,104,76,.22)),linear-gradient(rgba(255,255,255,0) 82%,rgba(112,104,76,.16)),#fdfdfb;
+box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 1px rgba(120,112,84,.34),.7px .7px 0 #f1eee4,1.4px 1.4px 0 #dcd7c7,2.1px 2.1px 0 #bdb59e,4px 5px 4px rgba(34,36,20,.45),9px 14px 13px -1px rgba(34,36,20,.40),16px 28px 28px -6px rgba(34,36,20,.40)}
+.petit p{position:relative;z-index:1}

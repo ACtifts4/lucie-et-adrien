@@ -289,7 +289,7 @@ if (!matchMedia("(prefers-reduced-motion:reduce)").matches) {
   planche.onload = () => { if (la) pluie() };
 }
 
-/* ── Papillons : deux a l'ouverture de l'enveloppe, un sur le programme. Ils traversent l'ecran et disparaissent ── */
+/* ── Papillons : une envolee au clic sur l'enveloppe, un sur le programme. Ils traversent l'ecran et disparaissent ── */
 if (!matchMedia("(prefers-reduced-motion:reduce)").matches) {
   const h = (a, b) => a + Math.random() * (b - a);
   // P = quatre points du trajet, en fraction de l'ecran
@@ -309,10 +309,13 @@ if (!matchMedia("(prefers-reduced-motion:reduce)").matches) {
       requestAnimationFrame(image);
     });
   }, attente * 1000);
-  const envol = () => { vole([[.18, .82], [-.05, .35], [.5, .3], [1.12, .06]], { duree: 5, attente: 1.9 }); vole([[.8, .86], [1.05, .5], [.62, .16], [-.14, .12]], { sorte: 1, duree: 5.6, attente: 2.7 }) };
-  const racine = document.documentElement;
-  if (racine.classList.contains("ferme")) new MutationObserver((_, o) => { if (!racine.classList.contains("ferme")) { o.disconnect(); envol() } }).observe(racine, { attributes: true, attributeFilter: ["class"] });
-  else envol();
+  // Au clic sur le sceau : une petite envolee depuis le sceau, terminee en moins de 2 secondes
+  const envol = () => {
+    const r = document.querySelector(".sceau")?.getBoundingClientRect(), x = r?.width ? (r.left + r.width / 2) / innerWidth : .5, y = r?.width ? (r.top + r.height / 2) / innerHeight : .5;
+    [[-.12, .12], [.2, -.1], [.62, -.12], [1.12, .2], [1.1, .66], [-.1, .6]].forEach(([a, b], i) =>
+      vole([[x, y], [x + (a - x) * .2 + h(-.12, .12), y - .12], [x + (a - x) * .6 + h(-.1, .1), y + (b - y) * .55 + .1], [a, b]], { sorte: i % 2, duree: h(1.5, 1.75), attente: i * .03 }));
+  };
+  if (document.documentElement.classList.contains("ferme")) new MutationObserver((_, o) => { if (!document.documentElement.classList.contains("ferme")) { o.disconnect(); envol() } }).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
   let dernier = -1e6;
   new IntersectionObserver(([x]) => { if (x.isIntersecting && performance.now() - dernier > 12000) { dernier = performance.now(); vole([[-.12, .62], [.35, .2], [.6, .75], [1.12, .22]], { sorte: Math.random() < .5 ? 1 : 0, duree: 5.2, attente: .3 }) } }, { rootMargin: "-35% 0px -35% 0px" }).observe(document.getElementById("programme"));
 }
