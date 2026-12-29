@@ -444,7 +444,7 @@ html:not(.ferme) .sceau{top:52.500%}
 @media(max-width:760px){.mots .aide{font-size:14px;letter-spacing:.08em}}
 /* L'invitation : carton Canson epais, bords dechires a la main (le bas reste dans l'enveloppe) */
 .carte{background:none;box-shadow:none}
-.carte::before{content:"";position:absolute;inset:calc(var(--w)*-.0374) calc(var(--w)*-.0374) 0;background:url(img/carton-dore.webp?4) 50% 0/100% auto no-repeat}
+.carte::before{content:"";position:absolute;inset:calc(var(--w)*-.0374) calc(var(--w)*-.0374) 0;background:url(img/carton-dore.webp?5) 50% 0/100% auto no-repeat}
 /* Les deux enveloppes, fermee puis ouverte, dans le meme vert sauge */
 .dos{background:#7f8c6d}
 .mots,.mots .script,.mots .aide{color:#28331d}
