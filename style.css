@@ -571,9 +571,9 @@ html:not(.ferme) .halo{opacity:0}html:not(.ferme) .halo::before,html:not(.ferme)
 @keyframes invite{0%,100%{opacity:.72}35%{opacity:1}}
 @media(prefers-reduced-motion:reduce){.halo::before{opacity:.8;transform:scale(1.12)}}
 /* Le parc du chateau a l'aquarelle, sur le meme papier ivoire que le compte a rebours */
-.hero::before{background:url(img/parc.webp) 50% 100%/cover no-repeat,#f8f2e3 url(img/canson-ivoire.webp) 0 100%/300px}
-@media(max-aspect-ratio:1/1){.hero::before{background:url(img/parc-tel.webp) 50% 100%/cover no-repeat,#f8f2e3 url(img/canson-ivoire.webp) 0 100%/300px}}
-@media(max-aspect-ratio:1/1) and (min-aspect-ratio:3/5){.hero::before{background:url(img/parc-tab.webp) 50% 100%/cover no-repeat,#f8f2e3 url(img/canson-ivoire.webp) 0 100%/300px}}
+.hero::before{background:url(img/parc.webp?2) 50% 100%/cover no-repeat,#f8f2e3 url(img/canson-ivoire.webp) 0 100%/300px}
+@media(max-aspect-ratio:1/1){.hero::before{background:url(img/parc-tel.webp?2) 50% 100%/cover no-repeat,#f8f2e3 url(img/canson-ivoire.webp) 0 100%/300px}}
+@media(max-aspect-ratio:1/1) and (min-aspect-ratio:3/5){.hero::before{background:url(img/parc-tab.webp?2) 50% 100%/cover no-repeat,#f8f2e3 url(img/canson-ivoire.webp) 0 100%/300px}}
 .mur{background:#f8f2e3 url(img/canson-ivoire.webp) 0 0/300px;padding:clamp(64px,7vw,104px) 22px clamp(20px,3vw,40px)}
 .mur::before,.mur::after{display:none}
 .recit{background:none;outline:0;box-shadow:none;padding:0 8px;margin-top:18px;color:#2c3622}
@@ -661,3 +661,7 @@ footer::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:-1px;h
 .cabine::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,#fff0 22%,rgba(255,255,255,.34) 31%,rgba(255,255,255,.1) 41%,#fff0 47%,#fff0 66%,rgba(255,255,255,.2) 73%,#fff0 80%),linear-gradient(rgba(255,255,255,.12),#fff0 45%,rgba(50,46,24,.13))}
 /* Tant que l'enveloppe est fermee : si ses images tardent, on ne voit que du vert sauge, jamais le carton ni le parc */
 .ferme .hero{background:#75855f}.ferme .hero::before,.ferme .slot{opacity:0}
+/* Photomaton accorde a la lettre : ivoire du carton et sauge de l'enveloppe, initiales du meme brun dore */
+.cabine>.mono{background:linear-gradient(150deg,#fbf8ec,#ece6d0)}
+.cabine>.mono:nth-child(even){background:linear-gradient(150deg,#b3c19d,#93a47c)}
+.cabine .mono span{color:#7a5a1e}.cabine .mono:nth-child(even) span{color:#fcf9ee}
