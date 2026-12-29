@@ -22,7 +22,7 @@
 <link rel="preload" as="image" href="img/env-rabat.webp?2">
 <link rel="preload" as="image" href="img/sceau.webp?2">
 <link rel="preload" as="image" href="img/carton-dore.webp?10">
-<link rel="stylesheet" href="style.css?20">
+<link rel="stylesheet" href="style.css?24">
 <script>
 // Enveloppe fermee : la meme que l'ouverte, vue de tout pres (--S : grossissement qui remplit l'ecran ; --E : enveloppe plus haute sur ecran vertical, pour la voir de plus loin)
 (r=>{const z=()=>{const E=innerHeight>innerWidth?innerWidth<761?1.45:1.2:1;r.style.setProperty("--E",E);r.style.setProperty("--S",(Math.max(innerWidth*1.02,innerHeight*1.9/E)/(innerWidth<761?Math.min(innerWidth*.9,innerHeight*.57,620):innerWidth>innerHeight?Math.min(innerWidth*.46,innerHeight*.57,620):Math.min(innerWidth*.66,innerHeight*.5,560))).toFixed(4))};r.classList.add("ferme");z();addEventListener("resize",()=>r.classList.contains("ferme")&&z())})(document.documentElement)
@@ -128,7 +128,6 @@
     <p class="nuit">Profitez de la fête jusqu’au bout : des couchages vous attendent sur place, et on se retrouve tous au réveil.</p>
     <p class="nuit">Comme dans un gîte, chacun participe à sa nuit : <strong><span data-prix>25</span> € par personne</strong>.</p>
     <p class="veille">Envie d’arriver dès le vendredi ? C’est possible aussi, il suffit de le préciser dans votre réponse.</p>
-    <a class="bouton" href="#rsvp">Répondre à l’invitation</a>
   </div>
 </section>
 
@@ -167,9 +166,8 @@
     </div>
   </div>
 </footer>
-<a class="flot" id="flot" href="#rsvp">Répondre</a>
 
 <script src="config.js?7"></script>
-<script src="app.js?13"></script>
+<script src="app.js?14"></script>
 </body>
 </html>

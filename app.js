@@ -234,11 +234,6 @@ const caler = () => {
 const surLettre = new ResizeObserver(caler);
 [...lettre.children].forEach(e => surLettre.observe(e));
 
-/* ── Bouton flottant : masqué sur l'enveloppe et sur le formulaire ── */
-const etat = {};
-const guet = new IntersectionObserver(L => { L.forEach(x => etat[x.target.id || "pied"] = x.isIntersecting); $("flot").classList.toggle("vu", !Object.values(etat).some(Boolean)) });
-[$("accueil"), $("dormir"), $("rsvp"), document.querySelector("footer")].forEach(x => guet.observe(x));
-
 /* Typographie : un signe ou une unité ne part jamais seul à la ligne */
 const NB = "\u00a0", propre = n => {
   if (n.nodeType === 3) {
