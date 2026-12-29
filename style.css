@@ -444,7 +444,7 @@ html:not(.ferme) .sceau{top:52.500%}
 @media(max-width:760px){.mots .aide{font-size:14px;letter-spacing:.08em}}
 /* L'invitation : carton Canson epais, bords dechires a la main (le bas reste dans l'enveloppe) */
 .carte{background:none;box-shadow:none}
-.carte::before{content:"";position:absolute;inset:calc(var(--w)*-.0374) calc(var(--w)*-.0374) 0;background:url(img/carton-dore.webp?5) 50% 0/100% auto no-repeat}
+.carte::before{content:"";position:absolute;inset:calc(var(--w)*-.0374) calc(var(--w)*-.0374) 0;background:url(img/carton-dore.webp?6) 50% 0/100% auto no-repeat}
 /* Les deux enveloppes, fermee puis ouverte, dans le meme vert sauge */
 .dos{background:#7f8c6d}
 .mots,.mots .script,.mots .aide{color:#28331d}
@@ -554,7 +554,7 @@ footer .reste{font-size:calc(var(--c)*.0475);line-height:1.42;margin:calc(var(--
 footer .signe{margin:calc(var(--c)*.04) 0 0;font-size:calc(var(--c)*.038);color:#74521a}
 /* Carton : toile de Jouy, cadre sauge festonne et medaillon (dessines dans carton-dore.webp) */
 .carte .cv{display:none}
-.texte{padding-top:calc(var(--w)*.425)}
+.texte{padding-top:calc(var(--w)*.368)}
 .texte .caps{font-size:calc(var(--w)*.043);letter-spacing:.05em;line-height:1.35}
 .texte h1{font-size:calc(var(--w)*.165);margin:.19em 0 0}
 /* Gypsophile : plus gros et plus bas */
