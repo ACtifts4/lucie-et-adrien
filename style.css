@@ -434,7 +434,7 @@ html:not(.ferme) .sceau{top:52.500%}
 /* L'invitation monte lentement, un reflet la traverse, puis le reste suit */
 .carte{transition:transform 3.200s cubic-bezier(.3,.05,.16,1) 1s}
 .suite{transition:opacity .6s 6s}
-/* Petite carte festonnee ivoire, filet dore et filet sauge */
+/* Petite carte festonnee ivoire, bord vert sauge et filet dore */
 .petit{background:none;outline:0;box-shadow:none;aspect-ratio:681/824;--b:60%;width:calc(var(--w)*.67)}
 .petit img{width:100%}
 .petit p{color:#3c4830;font-size:calc(var(--w)*.043);padding-bottom:4%}
