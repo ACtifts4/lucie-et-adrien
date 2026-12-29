@@ -452,7 +452,7 @@ html:not(.ferme) .sceau{top:52.500%}
 
 /* ═════ Une vraie ouverture : la meme enveloppe, vue de pres, dont le rabat pivote ═════ */
 .env{transform-origin:50% 58%}
-.ferme .env{transform:translateY(calc(var(--w)*.277 - 50svh + var(--bas))) scale(var(--S,5))}
+.ferme .env{transform:translateY(calc(var(--w)*.277 - 50svh + var(--bas))) scale(var(--S,5),calc(var(--S,5)*var(--E,1)))}
 html:not(.ferme):not(.vu) .env{transition:transform 1.850s cubic-bezier(.45,.02,.2,1) .250s}
 .pli{perspective:none}
 html:not(.ferme) .pli{pointer-events:none}
@@ -504,7 +504,7 @@ html:not(.ferme) .sortie>*{animation:tire 1.800s var(--t) both}
 /* Dessine en grand puis reduit : il reste net quand l'enveloppe est agrandie. Le sceau est pose sur l'enveloppe et n'en bouge jamais : le rabat se degage de dessous */
 .sceau,html:not(.ferme) .sceau{opacity:1;visibility:visible;animation:none;width:72%;margin-left:-36%;top:3.455%;transform:scale(.25);will-change:transform;filter:drop-shadow(0 16px 18px rgba(47,58,36,.5));pointer-events:none}
 html:not(.ferme):not(.vu) .sceau{transition:transform 1.850s cubic-bezier(.45,.02,.2,1) .250s}
-.ferme .sceau{transform:scale(.16667);filter:drop-shadow(0 4px 5px rgba(44,48,24,.55))}
+.ferme .sceau{transform:scale(calc(.16667*(.55 + .45*var(--E,1))),calc(.16667*(.55 + .45*var(--E,1))/var(--E,1)));filter:drop-shadow(0 4px 5px rgba(44,48,24,.55))}
 .hero .mots{top:calc(50% + max(12.600svh + 16px,min(25vw,15.500svh)))}
 /* Photomaton : plus avance sur l'enveloppe, incline vers la gauche */
 .cabine{--a:-14deg;--l:.285;left:calc(var(--w)*(.075 - var(--l)/2))}
@@ -560,13 +560,13 @@ footer .signe{margin:calc(var(--c)*.04) 0 0;font-size:calc(var(--c)*.038);color:
 .gypso2{width:55%;left:-6%;bottom:-15%}
 .s3{--x:.285;--y0:.260;--y1:-.440}
 /* Enveloppe fermee : rien que le sceau, un halo dore qui invite a toucher */
-.halo{--D:calc(max(102vw,210svh)*.094);position:absolute;left:50%;top:50%;width:var(--D);aspect-ratio:1;margin:calc(var(--D)/-2) 0 0 calc(var(--D)/-2);pointer-events:none;transition:opacity .25s}
+.halo{--D:calc(max(102vw,190svh/var(--E,1))*(.55 + .45*var(--E,1))*.094);position:absolute;left:50%;top:50%;width:var(--D);aspect-ratio:1;margin:calc(var(--D)/-2) 0 0 calc(var(--D)/-2);pointer-events:none;transition:opacity .25s}
 .halo::before,.halo::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #f0d999;box-shadow:0 0 12px rgba(255,238,190,.75),inset 0 0 10px rgba(255,238,190,.5);opacity:0;animation:halo 3s cubic-bezier(.2,.6,.4,1) .8s infinite}
 .halo::after{animation-delay:1.5s}
 @keyframes halo{0%{transform:scale(.98);opacity:0}14%{opacity:.95}70%,100%{transform:scale(1.5);opacity:0}}
 html:not(.ferme) .halo{opacity:0}html:not(.ferme) .halo::before,html:not(.ferme) .halo::after{animation:none}
 .hero .mots .aide{margin:0;font-size:clamp(16px,2.300svh,20px);letter-spacing:.14em;animation:invite 3s ease-in-out .8s infinite}
-.hero .mots{top:calc(50% + max(102vw,210svh)*.081);justify-content:flex-start}
+.hero .mots{top:calc(50% + max(102vw,190svh/var(--E,1))*(.55 + .45*var(--E,1))*.084);justify-content:flex-start}
 @keyframes invite{0%,100%{opacity:.72}35%{opacity:1}}
 @media(prefers-reduced-motion:reduce){.halo::before{opacity:.8;transform:scale(1.12)}}
 /* Le parc du chateau a l'aquarelle, sur le meme papier ivoire que le compte a rebours */
