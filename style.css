@@ -444,7 +444,7 @@ html:not(.ferme) .sceau{top:52.500%}
 @media(max-width:760px){.mots .aide{font-size:14px;letter-spacing:.08em}}
 /* L'invitation : carton Canson epais, bords dechires a la main (le bas reste dans l'enveloppe) */
 .carte{background:none;box-shadow:none}
-.carte::before{content:"";position:absolute;inset:calc(var(--w)*-.0374) calc(var(--w)*-.0374) 0;background:url(img/carton-dore.webp) 50% 0/100% auto no-repeat}
+.carte::before{content:"";position:absolute;inset:calc(var(--w)*-.0374) calc(var(--w)*-.0374) 0;background:url(img/carton-dore.webp?3) 50% 0/100% auto no-repeat}
 /* Les deux enveloppes, fermee puis ouverte, dans le meme vert sauge */
 .dos{background:#7f8c6d}
 .mots,.mots .script,.mots .aide{color:#28331d}
@@ -461,7 +461,8 @@ html:not(.ferme) .save .mots{opacity:1}
 .cachet,.cachet:hover{filter:none;transform:none}html:not(.ferme) .cachet{display:none}
 .rabat>.ext{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform-origin:50% 0;filter:none}
 .rabat .ext img{backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.rabat .ext>img:first-child{filter:drop-shadow(0 1px 1px rgba(40,50,28,.4))}
+/* ombre du rabat dessinee dans l'image ; chaque image garde sa pleine definition une fois agrandie */
+.rabat .ext>img:first-child,.poche{will-change:transform}
 .ferme .rabat{transform:none;z-index:5}
 .ombre{position:absolute;z-index:3;left:0;top:0;width:100%;aspect-ratio:600/270;background:linear-gradient(rgba(38,46,26,.1),rgba(38,46,26,.5));clip-path:polygon(0 0,100% 0,54% 97%,50% 100%,46% 97%);opacity:0;pointer-events:none}
 html:not(.ferme):not(.vu) .rabat{animation:rabat 1.900s cubic-bezier(.42,.02,.3,1) .080s both}
