@@ -705,7 +705,7 @@ box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 1px rgba(120,112,84,.34),.7px .7
 /* Notre histoire : la demande, seule et un peu plus grande */
 .mur .cadres .ovale{width:min(84%,340px)}
 @media(min-width:761px) and (max-aspect-ratio:1/1){.cabine{--a:-8deg;left:calc(var(--w)*(.1 - var(--l)/2))}}
-@media(max-width:760px){.cabine{--a:-14deg;left:calc(var(--w)*(.268 - var(--l)/2))}}
+@media(max-width:760px){.cabine{--a:-8deg;left:calc(var(--w)*(.192 - var(--l)/2))}}
 /* Save the date : un chouia plus grand, ombre plus presente dessous */
 .petit{--g:88%;--b:56.500%;width:calc(var(--w)*.7)}.petit p{font-size:calc(var(--w)*.0455)}.petit span{font-size:calc(var(--w)*.114)}
 @media(max-width:760px){.petit{--g:63.300%;--b:26%;width:calc(var(--w)*.442)}.petit p{font-size:calc(var(--w)*.0345)}.petit span{font-size:calc(var(--w)*.0745)}}
@@ -720,3 +720,5 @@ box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 1px rgba(120,112,84,.34),.7px .7
 .jour li.pose{transition-duration:.65s}
 .jour li:nth-child(2){transition-delay:.08s}.jour li:nth-child(3){transition-delay:.16s}.jour li:nth-child(4){transition-delay:.12s}.jour li:nth-child(5){transition-delay:.2s}
 @media(max-width:760px){.jour li:nth-child(2),.jour li:nth-child(4){transition-delay:0s}.jour li:nth-child(3),.jour li:nth-child(5){transition-delay:.08s}}
+/* Dormir sur place : sauge doux et chaud, de la famille de l'enveloppe */
+.dormir{background:#c8cfb2 url(img/canson-sauge.webp) 0 0/300px}.dormir .veille{color:#3c482c}
