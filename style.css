@@ -738,7 +738,7 @@ box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 1px rgba(120,112,84,.34),.7px .7
 .cabine::before{background-image:url(img/bande-blanche.webp)}
 .cabine>img,.cabine>.mono{box-shadow:none;filter:grayscale(1) sepia(.16) contrast(1.04)}
 /* Initiales du carton et du photomaton : la meme ecriture que le sceau (img/initiales.webp?3) */
-.la{margin:0;aspect-ratio:900/244;background:currentColor;-webkit-mask:url(img/initiales.webp?3) 50%/100% 100% no-repeat;mask:url(img/initiales.webp?3) 50%/100% 100% no-repeat}
-.carte>.la{position:absolute;z-index:1;left:50%;top:calc(var(--w)*.2455);width:calc(var(--w)*.097);transform:translate(-50%,-50%);color:#7a5a1e}
-.ferme .carte>.la{visibility:hidden}
-.cabine>.la{position:absolute;left:50%;bottom:calc(var(--u)*.17);width:calc(var(--u)*.5);height:auto;aspect-ratio:900/244;transform:translate(-50%,50%);color:#5f7550;background:currentColor;box-shadow:none;border-radius:0;filter:none}
+.monog{margin:0;aspect-ratio:900/244;background:currentColor;-webkit-mask:url(img/initiales.webp?3) 50%/100% 100% no-repeat;mask:url(img/initiales.webp?3) 50%/100% 100% no-repeat}
+.carte>.monog{position:absolute;z-index:1;left:50%;top:calc(var(--w)*.2455);width:calc(var(--w)*.097);transform:translate(-50%,-50%);color:#7a5a1e}
+.ferme .carte>.monog{visibility:hidden}
+.cabine>.monog{position:absolute;left:50%;bottom:calc(var(--u)*.17);width:calc(var(--u)*.5);height:auto;aspect-ratio:900/244;transform:translate(-50%,50%);color:#5f7550;background:currentColor;box-shadow:none;border-radius:0;filter:none}
