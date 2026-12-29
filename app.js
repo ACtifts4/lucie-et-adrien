@@ -58,7 +58,7 @@ document.querySelectorAll("[data-photo]").forEach(e => {
 /* ── Petit « ouin » de bébé quand on répond non ── */
 // Sons charges et decodes d'avance : ils partent a l'instant du clic
 const sons = {}, prets = {}; let ondes = null, joue = null;
-["ouin", "waf-gros"].forEach(n => sons[n] = fetch(`img/${n}.mp3`).then(r => r.ok ? r.arrayBuffer() : null).catch(() => null));
+["ouin", "waf-maison"].forEach(n => sons[n] = fetch(`img/${n}.mp3`).then(r => r.ok ? r.arrayBuffer() : null).catch(() => null));
 const preparer = () => {
   const Ctx = window.AudioContext || window.webkitAudioContext;
   if (!ondes && Ctx) {
@@ -212,7 +212,7 @@ let niche, voix; $("toutou").addEventListener("click", e => {
   // A chaque appui : il sort (ou refretille), aboie (vrai chien, domaine public) et « Waf ! » s'affiche au meme moment
   const t = e.currentTarget, dehors = t.classList.contains("sorti"); clearTimeout(niche);
   if (dehors) { t.classList.remove("sorti"); t.style.transition = "none"; t.offsetWidth; t.classList.add("sorti"); t.offsetWidth; t.style.transition = "" } else t.classList.add("sorti");
-  clearTimeout(voix); voix = setTimeout(() => son("waf-gros", .45), dehors ? 60 : 480);
+  clearTimeout(voix); voix = setTimeout(() => son("waf-maison", .8), dehors ? 60 : 480);
   niche = setTimeout(() => t.classList.remove("sorti"), 4500);
 });
 
