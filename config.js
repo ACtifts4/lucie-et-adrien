@@ -23,9 +23,9 @@ window.MARIAGE = {
   // puis écrivez son nom, ex. "img/nous-1.jpg". Vide = votre monogramme.
   photos: ["img/demande.webp"],
 
-  // La bande photomaton qui sort de l'enveloppe : 5 petites photos, de haut en bas.
+  // La bande photomaton qui sort de l'enveloppe : 4 petites photos, de haut en bas.
   // Presque carrées, ex. "img/cabine-1.jpg". Vide = votre monogramme.
-  photomaton: ["img/chateau-nous.webp", "img/cabine-palmiers.webp", "img/grimace.webp", "img/cabine-soleil.webp", "img/cabine-neige.webp"],
+  photomaton: ["img/cabine-palmiers.webp", "img/grimace.webp", "img/cabine-soleil.webp", "img/cabine-neige.webp"],
 
   // Date limite de réponse, ex. "1er mai 2028". Vide = rien ne s'affiche.
   repondreAvant: "30 mai 2028",

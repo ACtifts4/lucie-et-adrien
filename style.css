@@ -702,11 +702,14 @@ footer::after{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;he
 .cabine{background:linear-gradient(100deg,rgba(255,255,255,.95),rgba(255,255,255,0) 26% 66%,rgba(112,104,76,.22)),linear-gradient(rgba(255,255,255,0) 82%,rgba(112,104,76,.16)),#fdfdfb;
 box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 1px rgba(120,112,84,.34),.7px .7px 0 #f1eee4,1.4px 1.4px 0 #dcd7c7,2.1px 2.1px 0 #bdb59e,4px 5px 4px rgba(34,36,20,.45),9px 14px 13px -1px rgba(34,36,20,.40),16px 28px 28px -6px rgba(34,36,20,.40)}
 .petit p{position:relative;z-index:1}
-/* Photomaton a cinq photos : un peu plus fin, presque la meme hauteur */
-.cabine{--l:.245;height:calc(var(--w)*var(--l)*5.080)}
-@media(min-width:761px) and (max-aspect-ratio:1/1){.cabine{--l:.215}}
-@media(max-width:760px){.cabine{--l:.182}}
 /* Notre histoire : la demande, seule et un peu plus grande */
 .mur .cadres .ovale{width:min(84%,340px)}
 @media(min-width:761px) and (max-aspect-ratio:1/1){.cabine{--a:-8deg;left:calc(var(--w)*(.1 - var(--l)/2))}}
 @media(max-width:760px){.cabine{--a:-14deg;left:calc(var(--w)*(.268 - var(--l)/2))}}
+/* Save the date : un chouia plus grand, ombre plus presente dessous */
+.petit{--g:88%;--b:56.500%;width:calc(var(--w)*.7)}.petit p{font-size:calc(var(--w)*.0455)}.petit span{font-size:calc(var(--w)*.114)}
+@media(max-width:760px){.petit{--g:63.300%;--b:26%;width:calc(var(--w)*.442)}.petit p{font-size:calc(var(--w)*.0345)}.petit span{font-size:calc(var(--w)*.0745)}}
+@media(min-width:761px) and (max-aspect-ratio:1/1){.petit{--g:75.500%;--b:53%;width:calc(var(--w)*.485)}.petit p{font-size:calc(var(--w)*.0347)}.petit span{font-size:calc(var(--w)*.0768)}}
+.petit img{filter:drop-shadow(1px 2px 1.500px rgba(32,34,18,.42)) drop-shadow(4px 9px 6px rgba(32,34,18,.36)) drop-shadow(9px 20px 16px rgba(32,34,18,.40))}
+/* Photomaton : ombre plus sombre dessous, accordee au Save the date */
+.cabine{box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 1px rgba(120,112,84,.34),.7px .7px 0 #f1eee4,1.4px 1.4px 0 #dcd7c7,2.1px 2.1px 0 #bdb59e,3px 4px 3px rgba(26,28,14,.55),8px 12px 10px rgba(26,28,14,.46),14px 24px 22px -2px rgba(26,28,14,.50)}
