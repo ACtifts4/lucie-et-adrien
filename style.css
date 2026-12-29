@@ -729,7 +729,7 @@ box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 1px rgba(120,112,84,.34),.7px .7
 /* L'ombre du carton suit le papier dechire, et non un rectangle */
 .carte{box-shadow:none}.carte::before{filter:drop-shadow(calc(var(--w)*.004) calc(var(--w)*.006) calc(var(--w)*.006) rgba(56,52,28,.34)) drop-shadow(calc(var(--w)*.018) calc(var(--w)*.026) calc(var(--w)*.03) rgba(56,52,28,.36))}
 .aide-q{display:block;margin-top:10px;line-height:1.4}
-/* Photomaton : tirage ancien, bord dentele et filet dore */
+/* Photomaton : lisere sauge et filet dore, comme le Save the date */
 .cabine{background:none;box-shadow:none;border-radius:0;padding:calc(var(--l)*var(--w)*.088);gap:calc(var(--l)*var(--w)*.05);height:calc(var(--w)*var(--l)*4.150)}
-.cabine::before{content:"";position:absolute;z-index:-1;inset:0;background:url(img/tirage.webp) 0 0/100% 100% no-repeat;filter:drop-shadow(1px 1.500px 1px rgba(26,28,14,.5)) drop-shadow(5px 9px 7px rgba(26,28,14,.42)) drop-shadow(10px 18px 15px rgba(26,28,14,.4))}
-.cabine>*{border-radius:0;box-shadow:0 0 0 .7px rgba(96,72,28,.55),inset 0 0 0 1px rgba(60,44,16,.2)}
+.cabine::before{content:"";position:absolute;z-index:-1;inset:0;background:url(img/bande-sauge.webp) 0 0/100% 100% no-repeat;filter:drop-shadow(1px 1.500px 1px rgba(26,28,14,.5)) drop-shadow(5px 9px 7px rgba(26,28,14,.42)) drop-shadow(10px 18px 15px rgba(26,28,14,.4))}
+.cabine>*{border-radius:0;box-shadow:0 0 0 .5px rgba(70,80,50,.35),inset 0 0 0 1px rgba(60,44,16,.2)}
