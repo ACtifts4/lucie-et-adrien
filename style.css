@@ -653,3 +653,5 @@ footer::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:-1px;h
 /* Enveloppe fermee (vue de pres) : meme teinte que l'enveloppe ouverte. Un voile uni sous le sceau, pas de filtre (trop lourd sur telephone) */
 .env::after{content:"";position:absolute;z-index:5;inset:0;background:#3e542c;opacity:0;pointer-events:none;transition:opacity .9s ease .1s}
 .ferme .env::after{opacity:.14}
+/* RSVP : une phrase par ligne, coupee joliment sur telephone */
+.chapo span{display:block;text-wrap:balance}.chapo span+span{margin-top:.35em}.chapo span:empty{display:none}

@@ -97,7 +97,7 @@ document.querySelectorAll("[data-h]").forEach(e => { e.textContent = C.heures[e.
 $("prix").textContent = C.prixNuit + " €";
 document.querySelector(".cle svg").setAttribute("aria-label", `Une clé ancienne avec son étiquette : ${C.prixNuit} € la nuit par personne`);
 document.querySelectorAll("[data-prix]").forEach(e => e.textContent = C.prixNuit);
-if (C.repondreAvant) $("avant").textContent = ` Merci de nous répondre avant le ${C.repondreAvant}.`;
+if (C.repondreAvant) $("avant").textContent = `Merci de nous répondre avant le ${C.repondreAvant}.`;
 
 /* ── Réponse ── */
 const REG = ["Vegan", "Végétarien", "Sans porc"];
