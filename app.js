@@ -48,12 +48,11 @@ $("ics").addEventListener("click", () => {
 });
 
 
-/* ── Cadres dorés ── */
+/* ── Photos ── */
 document.querySelectorAll("[data-photo]").forEach(e => {
-  const p = (C.photos || [])[e.dataset.photo], o = e.classList.contains("ovale");
+  const p = (C.photos || [])[e.dataset.photo];
   e.append(p ? el("img", { className: "photo", src: p, alt: "Lucie & Adrien", loading: "lazy" })
-             : el("div", { className: "photo mono", ariaHidden: "true" }, el("span", {}, "L ", el("i", { textContent: "&" }), " A")),
-    el("img", { className: "bord", src: `img/cadre-${o ? "ovale" : "rect"}.webp`, alt: "", width: o ? 600 : 660, height: o ? 780 : 600 }));
+             : el("div", { className: "photo mono", ariaHidden: "true" }, el("span", {}, "L ", el("i", { textContent: "&" }), " A")));
 });
 
 /* ── Petit « ouin » de bébé quand on répond non ── */
@@ -81,9 +80,6 @@ const bande = () => (C.photomaton || ["", "", "", ""]).map(p => p ? el("img", { 
 $("cabine").append(...bande());
 
 
-/* ── Le fil de notre histoire ── */
-$("etapes").append(...(C.etapes || []).map(([t, x]) => el("li", {}, el("h3", { textContent: t }), el("p", { textContent: x.replace("{date}", D.complet) }))));
-$("fil").hidden = (C.etapes || []).length !== 3;
 
 /* ── Lieu, horaires, prix ── */
 document.querySelectorAll("[data-lieu]").forEach(e => { e.textContent = C.lieu ? "Au " + C.lieu : ""; e.hidden = !C.lieu });
@@ -216,7 +212,7 @@ let niche; $("toutou").addEventListener("click", e => {
   if (t.classList.toggle("sorti")) niche = setTimeout(() => t.classList.remove("sorti"), 4500);
 });
 
-const poses = document.querySelectorAll(".fil,.recit,.jour li,.cadres .cadre,.lieu>div,.adieu");
+const poses = document.querySelectorAll(".recit,.jour li,.cadres .cadre,.lieu>div,.adieu");
 const pose = new IntersectionObserver(L => L.forEach(x => { if (x.isIntersecting) { x.target.classList.add("la"); pose.unobserve(x.target) } }), { threshold: .15 });
 poses.forEach(e => { e.classList.add("pose"); pose.observe(e) });
 // La cle surgit quand on la voit vraiment, et recommence a chaque passage

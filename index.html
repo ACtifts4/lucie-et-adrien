@@ -22,7 +22,7 @@
 <link rel="preload" as="image" href="img/env-rabat.webp?2">
 <link rel="preload" as="image" href="img/sceau.webp?2">
 <link rel="preload" as="image" href="img/carton-dore.webp?10">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?2">
 <script>
 // Enveloppe fermee : la meme que l'ouverte, vue de tout pres (--S : grossissement qui remplit l'ecran ; --E : enveloppe plus haute sur ecran vertical, pour la voir de plus loin)
 (r=>{const z=()=>{const E=innerHeight>innerWidth?innerWidth<761?1.45:1.2:1;r.style.setProperty("--E",E);r.style.setProperty("--S",(Math.max(innerWidth*1.02,innerHeight*1.9/E)/(innerWidth<761?Math.min(innerWidth*.9,innerHeight*.57,620):innerWidth>innerHeight?Math.min(innerWidth*.46,innerHeight*.57,620):Math.min(innerWidth*.66,innerHeight*.5,560))).toFixed(4))};r.classList.add("ferme");z();addEventListener("resize",()=>r.classList.contains("ferme")&&z())})(document.documentElement)
@@ -67,13 +67,10 @@
   <p class="caps">Notre histoire</p>
   <h2 id="tNous" class="script">Lucie <i>&amp;</i> Adrien</h2>
   <p class="recit" id="recit">Cinq ans d’amour, une demande en mariage au bout du monde, et l’art de se chamailler tous les jours pour s’aimer encore plus fort. La suite, c’est avec vous que nous voulons l’écrire.</p>
-  <div class="fil" id="fil">
-    <svg viewBox="0 0 900 100" aria-hidden="true"><path pathLength="1" d="M0 58C60 34 110 40 150 52S330 98 450 86C392 60 390 12 426 12C442 12 450 24 450 36C450 24 458 12 474 12C510 12 508 60 450 86C570 98 690 40 750 52S850 70 900 44"/><path class="reflet" pathLength="1" d="M0 58C60 34 110 40 150 52S330 98 450 86C392 60 390 12 426 12C442 12 450 24 450 36C450 24 458 12 474 12C510 12 508 60 450 86C570 98 690 40 750 52S850 70 900 44"/><circle cx="150" cy="52" r="7"/><circle cx="750" cy="52" r="7"/></svg>
-    <ol id="etapes"></ol>
-  </div>
   <div class="cadres">
     <div class="cadre rect" data-photo="0"></div>
     <div class="cadre ovale" data-photo="1"></div>
+    <p class="legende"><b class="script">La demande</b> en Thaïlande, 2025</p>
     <div class="cadre rect" data-photo="2"></div>
   </div>
   <div class="parc">
@@ -174,7 +171,7 @@
 </footer>
 <a class="flot" id="flot" href="#rsvp">Répondre</a>
 
-<script src="config.js"></script>
-<script src="app.js"></script>
+<script src="config.js?2"></script>
+<script src="app.js?2"></script>
 </body>
 </html>
