@@ -709,3 +709,4 @@ box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 1px rgba(120,112,84,.34),.7px .7
 /* Notre histoire : la demande, seule et un peu plus grande */
 .mur .cadres .ovale{width:min(84%,340px)}
 @media(min-width:761px) and (max-aspect-ratio:1/1){.cabine{--a:-8deg;left:calc(var(--w)*(.1 - var(--l)/2))}}
+@media(max-width:760px){.cabine{--a:-14deg;left:calc(var(--w)*(.268 - var(--l)/2))}}
