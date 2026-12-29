@@ -655,3 +655,9 @@ footer::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:-1px;h
 .ferme .env::after{opacity:.14}
 /* RSVP : une phrase par ligne, coupee joliment sur telephone */
 .chapo span{display:block;text-wrap:balance}.chapo span+span{margin-top:.35em}.chapo span:empty{display:none}
+/* Photomaton : papier photo brillant, legerement bombe, avec sa tranche et une ombre qui s'eloigne vers le bas */
+.cabine{background:linear-gradient(90deg,#f1ecdc,#fffef8 7% 90%,#ece6d3);box-shadow:inset 0 0 0 .5px rgba(120,104,60,.35),1px 1px 0 #e3dcc6,1.5px 2px 2px rgba(50,42,24,.35),4px 12px 18px -6px rgba(38,40,22,.5)}
+.cabine>*{box-shadow:inset 0 0 0 1px rgba(90,78,44,.22),inset 0 2px 5px rgba(60,52,28,.22)}
+.cabine::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,#fff0 22%,rgba(255,255,255,.34) 31%,rgba(255,255,255,.1) 41%,#fff0 47%,#fff0 66%,rgba(255,255,255,.2) 73%,#fff0 80%),linear-gradient(rgba(255,255,255,.12),#fff0 45%,rgba(50,46,24,.13))}
+/* Tant que l'enveloppe est fermee : si ses images tardent, on ne voit que du vert sauge, jamais le carton ni le parc */
+.ferme .hero{background:#75855f}.ferme .hero::before,.ferme .slot{opacity:0}
