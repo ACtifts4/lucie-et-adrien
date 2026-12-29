@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="style.css">
 <script>
 // Enveloppe fermee : la meme que l'ouverte, vue de tout pres (--S : grossissement qui remplit l'ecran)
-(r=>{const z=()=>r.style.setProperty("--S",(Math.max(innerWidth*1.02,innerHeight*2.1)/(innerWidth<761?Math.min(innerWidth*.9,innerHeight*.57,620):innerWidth>innerHeight?Math.min(innerWidth*.46,innerHeight*.57,620):Math.min(innerWidth*.66,innerHeight*.5,560))).toFixed(4));r.classList.add("ferme");z();addEventListener("resize",()=>r.classList.contains("ferme")&&z())})(document.documentElement)
+(r=>{const z=()=>r.style.setProperty("--S",(Math.max(innerWidth*1.02,innerHeight*1.9)/(innerWidth<761?Math.min(innerWidth*.9,innerHeight*.57,620):innerWidth>innerHeight?Math.min(innerWidth*.46,innerHeight*.57,620):Math.min(innerWidth*.66,innerHeight*.5,560))).toFixed(4));r.classList.add("ferme");z();addEventListener("resize",()=>r.classList.contains("ferme")&&z())})(document.documentElement)
 </script>
 </head>
 <body>

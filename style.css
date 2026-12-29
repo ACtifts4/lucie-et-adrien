@@ -635,7 +635,7 @@ p,li,label,legend,small,h3{text-wrap:pretty}
 footer{z-index:1;overflow:visible;background:#f8f2e3 url(img/canson-ivoire.webp) 0 0/300px;padding-top:clamp(140px,15.500vw,232px)}
 footer::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:-1px;height:clamp(112px,12.500vw,190px);pointer-events:none;background:#7b9170 url(img/canson.webp) 0 0/300px;background-blend-mode:soft-light;-webkit-mask:url(img/lavis.webp?2) 50% 0/auto 100% repeat-x;mask:url(img/lavis.webp?2) 50% 0/auto 100% repeat-x}
 /* Entre « Dormir sur place » et le RSVP : exactement la dentelle du carton « Serez-vous des notres », festons vers le bas */
-.rsvp::before{content:"";position:absolute;z-index:0;left:0;right:0;top:-1px;height:34px;background:linear-gradient(#f4eed9,#f4eed9) 0 0/100% 5px no-repeat,url(img/dentelle-bas.svg?3) 50% 0/34px 34px repeat-x;pointer-events:none}
+.rsvp::before{content:"";position:absolute;z-index:0;left:0;right:0;top:-1px;height:34px;background:linear-gradient(#f9f6e8,#f9f6e8) 0 0/100% 5px no-repeat,url(img/dentelle-bas.svg?4) 50% 0/34px 34px repeat-x;pointer-events:none}
 /* Guirlande posee sur la jonction : lavis.webp suit sa courbe, meme cadre */
 .guirlande{position:absolute;z-index:-1;left:0;right:0;top:-1px;height:clamp(112px,12.500vw,190px);background:url(img/guirlande.webp?2) 50% 0/auto 100% repeat-x;pointer-events:none}
 /* La photo de la demande dans l'ovale, les deux autres en dessous */
