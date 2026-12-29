@@ -722,3 +722,4 @@ box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 1px rgba(120,112,84,.34),.7px .7
 @media(max-width:760px){.jour li:nth-child(2),.jour li:nth-child(4){transition-delay:0s}.jour li:nth-child(3),.jour li:nth-child(5){transition-delay:.08s}}
 /* Dormir sur place : sauge doux et chaud, de la famille de l'enveloppe */
 .dormir{background:#c8cfb2 url(img/canson-sauge.webp) 0 0/300px}.dormir .veille{color:#3c482c}
+.recit span{display:block;text-wrap:balance}.recit span+span{margin-top:.55em}

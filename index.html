@@ -22,7 +22,7 @@
 <link rel="preload" as="image" href="img/env-rabat.webp?2">
 <link rel="preload" as="image" href="img/sceau.webp?2">
 <link rel="preload" as="image" href="img/carton-dore.webp?10">
-<link rel="stylesheet" href="style.css?19">
+<link rel="stylesheet" href="style.css?20">
 <script>
 // Enveloppe fermee : la meme que l'ouverte, vue de tout pres (--S : grossissement qui remplit l'ecran ; --E : enveloppe plus haute sur ecran vertical, pour la voir de plus loin)
 (r=>{const z=()=>{const E=innerHeight>innerWidth?innerWidth<761?1.45:1.2:1;r.style.setProperty("--E",E);r.style.setProperty("--S",(Math.max(innerWidth*1.02,innerHeight*1.9/E)/(innerWidth<761?Math.min(innerWidth*.9,innerHeight*.57,620):innerWidth>innerHeight?Math.min(innerWidth*.46,innerHeight*.57,620):Math.min(innerWidth*.66,innerHeight*.5,560))).toFixed(4))};r.classList.add("ferme");z();addEventListener("resize",()=>r.classList.contains("ferme")&&z())})(document.documentElement)
@@ -66,7 +66,7 @@
 <section class="mur" id="nous" aria-labelledby="tNous">
   <p class="caps">Notre histoire</p>
   <h2 id="tNous" class="script">Lucie <i>&amp;</i> Adrien</h2>
-  <p class="recit" id="recit">Cinq ans d’amour, une demande en mariage au bout du monde, et l’art de se chamailler tous les jours pour s’aimer encore plus fort. La suite, c’est avec vous que nous voulons l’écrire.</p>
+  <p class="recit" id="recit"><span>Cinq ans d’amour, une demande en mariage au bout du monde, et l’art de se chamailler tous les jours pour s’aimer encore plus fort.</span><span>La suite, c’est avec vous que nous voulons l’écrire.</span></p>
   <div class="cadres">
     <div class="cadre ovale" data-photo="0"></div>
     <p class="legende"><b class="script">La demande</b> en Thaïlande, 2025</p>
@@ -170,6 +170,6 @@
 <a class="flot" id="flot" href="#rsvp">Répondre</a>
 
 <script src="config.js?7"></script>
-<script src="app.js?12"></script>
+<script src="app.js?13"></script>
 </body>
 </html>

@@ -83,7 +83,8 @@ $("cabine").append(...bande());
 
 /* ── Lieu, horaires, prix ── */
 document.querySelectorAll("[data-lieu]").forEach(e => { e.textContent = C.lieu ? "Au " + C.lieu : ""; e.hidden = !C.lieu });
-if (C.histoire) $("recit").textContent = C.histoire;
+// Une phrase par ligne : retour a la ligne apres chaque point
+if (C.histoire) $("recit").replaceChildren(...C.histoire.split(/([.!?…]+)\s+/).reduce((L, x, i) => (i % 2 ? L[L.length - 1] += x : x && L.push(x), L), []).map(t => el("span", { textContent: t })));
 if (ou) {
   if (C.lieu) $("nomLieu").textContent = C.lieu;
   $("txtLieu").replaceChildren(C.adresse || "");
