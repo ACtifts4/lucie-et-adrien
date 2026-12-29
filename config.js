@@ -19,14 +19,13 @@ window.MARIAGE = {
   // Nuit sur place, en euros par personne
   prixNuit: 25,
 
-  // Vos photos dans les cadres dorés. Mettez-les dans le dossier img/,
-  // puis écrivez leur nom, ex. "img/nous-1.jpg". Vide = votre monogramme.
-  // Ordre : 1 = le grand ovale (la demande), puis les quatre photos du dessous.
-  photos: ["img/demande.webp", "img/palmiers.webp", "img/porte.webp", "img/soleil.webp", "img/neige.webp"],
+  // La photo de la demande, dans le grand ovale. Mettez-la dans le dossier img/,
+  // puis écrivez son nom, ex. "img/nous-1.jpg". Vide = votre monogramme.
+  photos: ["img/demande.webp"],
 
-  // La bande photomaton qui sort de l'enveloppe : 4 petites photos, de haut en bas.
+  // La bande photomaton qui sort de l'enveloppe : 5 petites photos, de haut en bas.
   // Presque carrées, ex. "img/cabine-1.jpg". Vide = votre monogramme.
-  photomaton: ["img/chateau-nous.webp", "img/grimace.webp", "img/calin.webp", "img/lac.webp"],
+  photomaton: ["img/chateau-nous.webp", "img/cabine-palmiers.webp", "img/grimace.webp", "img/cabine-soleil.webp", "img/cabine-neige.webp"],
 
   // Date limite de réponse, ex. "1er mai 2028". Vide = rien ne s'affiche.
   repondreAvant: "30 mai 2028",

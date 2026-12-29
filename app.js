@@ -58,7 +58,7 @@ document.querySelectorAll("[data-photo]").forEach(e => {
 /* ── Petit « ouin » de bébé quand on répond non ── */
 // Sons charges et decodes d'avance : ils partent a l'instant du clic
 const sons = {}, prets = {}; let ondes = null, joue = null;
-["yeah", "ouin", "waf"].forEach(n => sons[n] = fetch(`img/${n}.mp3`).then(r => r.ok ? r.arrayBuffer() : null).catch(() => null));
+["yeah", "ouin"].forEach(n => sons[n] = fetch(`img/${n}.mp3`).then(r => r.ok ? r.arrayBuffer() : null).catch(() => null));
 const preparer = () => {
   const Ctx = window.AudioContext || window.webkitAudioContext;
   if (!ondes && Ctx) {
@@ -207,11 +207,10 @@ function coeurs(bouton) {
 
 /* ── Mouvement : chaque élément se pose quand il arrive à l'écran ── */
 /* ── Le King Charles caché sous le saule ── */
-let niche, voix; $("toutou").addEventListener("click", e => {
-  // A chaque appui : il sort (ou refretille), aboie, et « Waf ! » s'affiche au meme moment
-  const t = e.currentTarget, dehors = t.classList.contains("sorti"); clearTimeout(niche); clearTimeout(voix); preparer();
+let niche; $("toutou").addEventListener("click", e => {
+  // A chaque appui : il sort (ou refretille) et « Waf ! » s'affiche au meme moment
+  const t = e.currentTarget, dehors = t.classList.contains("sorti"); clearTimeout(niche);
   if (dehors) { t.classList.remove("sorti"); t.style.transition = "none"; t.offsetWidth; t.classList.add("sorti"); t.offsetWidth; t.style.transition = "" } else t.classList.add("sorti");
-  voix = setTimeout(() => son("waf", .5), dehors ? 60 : 480);
   niche = setTimeout(() => t.classList.remove("sorti"), 4500);
 });
 
