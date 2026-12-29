@@ -58,7 +58,7 @@ document.querySelectorAll("[data-photo]").forEach(e => {
 /* ── Petit « ouin » de bébé quand on répond non ── */
 // Sons charges et decodes d'avance : ils partent a l'instant du clic
 const sons = {}, prets = {}; let ondes = null, joue = null;
-["yeah", "ouin"].forEach(n => sons[n] = fetch(`img/${n}.mp3`).then(r => r.ok ? r.arrayBuffer() : null).catch(() => null));
+["yeah", "ouin", "waf"].forEach(n => sons[n] = fetch(`img/${n}.mp3`).then(r => r.ok ? r.arrayBuffer() : null).catch(() => null));
 const preparer = () => {
   const Ctx = window.AudioContext || window.webkitAudioContext;
   if (!ondes && Ctx) {
@@ -207,9 +207,12 @@ function coeurs(bouton) {
 
 /* ── Mouvement : chaque élément se pose quand il arrive à l'écran ── */
 /* ── Le King Charles caché sous le saule ── */
-let niche; $("toutou").addEventListener("click", e => {
-  const t = e.currentTarget; clearTimeout(niche);
-  if (t.classList.toggle("sorti")) niche = setTimeout(() => t.classList.remove("sorti"), 4500);
+let niche, voix; $("toutou").addEventListener("click", e => {
+  // A chaque appui : il sort (ou refretille), aboie, et « Waf ! » s'affiche au meme moment
+  const t = e.currentTarget, dehors = t.classList.contains("sorti"); clearTimeout(niche); clearTimeout(voix); preparer();
+  if (dehors) { t.classList.remove("sorti"); t.style.transition = "none"; t.offsetWidth; t.classList.add("sorti"); t.offsetWidth; t.style.transition = "" } else t.classList.add("sorti");
+  voix = setTimeout(() => son("waf", .5), dehors ? 60 : 480);
+  niche = setTimeout(() => t.classList.remove("sorti"), 4500);
 });
 
 const poses = document.querySelectorAll(".recit,.jour li,.cadres .cadre,.lieu>div,.adieu");
@@ -284,4 +287,32 @@ if (!matchMedia("(prefers-reduced-motion:reduce)").matches) {
   let la = false; const carton = document.querySelector(".adieu");
   new IntersectionObserver(([x]) => { la = x.isIntersecting; if (la) pluie() }, { threshold: .3 }).observe(carton);
   planche.onload = () => { if (la) pluie() };
+}
+
+/* ── Papillons : deux a l'ouverture de l'enveloppe, un sur le programme. Ils traversent l'ecran et disparaissent ── */
+if (!matchMedia("(prefers-reduced-motion:reduce)").matches) {
+  const h = (a, b) => a + Math.random() * (b - a);
+  // P = quatre points du trajet, en fraction de l'ecran
+  const vole = (P, { sorte = 0, duree = 5, attente = 0 } = {}) => setTimeout(() => {
+    const e = document.createElement("div"); e.className = "papillon" + (sorte ? " sauge" : ""); e.setAttribute("aria-hidden", "true"); e.innerHTML = "<i></i><i></i><b></b>";
+    document.body.append(e);
+    const [g, d] = e.children, ph = h(0, 6), W = innerWidth, H = innerHeight;
+    const lieu = t => { const u = 1 - t, q = k => u * u * u * P[0][k] + 3 * u * u * t * P[1][k] + 3 * u * t * t * P[2][k] + t * t * t * P[3][k];
+      return [q(0) * W + Math.sin(t * 17 + ph) * 13, q(1) * H + Math.sin(t * 27 + ph) * 11] };
+    let t0;
+    requestAnimationFrame(function image(n) {
+      t0 ??= n; const s = (n - t0) / 1000, t = s / duree; if (t >= 1) return e.remove();
+      const [x, y] = lieu(t), [x2, y2] = lieu(t + .012), bat = .2 + .8 * Math.abs(Math.cos(s * 15 + Math.sin(s * 2.3) * 2));
+      e.style.transform = `translate(${x}px,${y}px) rotate(${Math.atan2(y2 - y, x2 - x) + 1.571}rad)`;
+      g.style.transform = `scaleX(${-bat})`; d.style.transform = `scaleX(${bat})`;
+      e.style.opacity = Math.min(.88, t * 9, (1 - t) * 9);
+      requestAnimationFrame(image);
+    });
+  }, attente * 1000);
+  const envol = () => { vole([[.18, .82], [-.05, .35], [.5, .3], [1.12, .06]], { duree: 5, attente: 1.9 }); vole([[.8, .86], [1.05, .5], [.62, .16], [-.14, .12]], { sorte: 1, duree: 5.6, attente: 2.7 }) };
+  const racine = document.documentElement;
+  if (racine.classList.contains("ferme")) new MutationObserver((_, o) => { if (!racine.classList.contains("ferme")) { o.disconnect(); envol() } }).observe(racine, { attributes: true, attributeFilter: ["class"] });
+  else envol();
+  let dernier = -1e6;
+  new IntersectionObserver(([x]) => { if (x.isIntersecting && performance.now() - dernier > 12000) { dernier = performance.now(); vole([[-.12, .62], [.35, .2], [.6, .75], [1.12, .22]], { sorte: Math.random() < .5 ? 1 : 0, duree: 5.2, attente: .3 }) } }, { rootMargin: "-35% 0px -35% 0px" }).observe(document.getElementById("programme"));
 }

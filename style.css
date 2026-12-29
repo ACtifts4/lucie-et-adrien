@@ -682,3 +682,10 @@ footer::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:-1px;h
 box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 1px rgba(120,112,84,.28),.7px .7px 0 #f1eee4,1.4px 1.4px 0 #dcd7c7,2.1px 2.1px 0 #c3bca7,3px 4px 4px rgba(38,40,22,.42),7px 14px 16px -3px rgba(38,40,22,.42),12px 26px 30px -10px rgba(38,40,22,.4)}
 .cabine>*{border-radius:1px;box-shadow:0 0 0 .6px rgba(70,64,44,.4),1.2px 1.2px 0 .4px #fff,-.8px -.8px 1.6px .4px rgba(70,64,44,.42)}
 @media(max-width:760px){.cabine{--a:-5deg;left:calc(var(--w)*(.148 - var(--l)/2))}}
+/* Page de fin : une touche de verdure du parc, au pied du carton */
+footer::after{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;height:min(78%,620px);opacity:.8;pointer-events:none;background:url(img/fin-arbre.webp?2) 100% calc(100% - 14px)/auto 80% no-repeat,url(img/fin-buisson.webp) -2% calc(100% - 14px)/auto 36% no-repeat}
+@media(max-width:760px){footer{padding-bottom:96px}footer::after{height:400px;background-size:auto 88%,auto 34%;background-position:calc(100% + 26px) calc(100% - 10px),-46px calc(100% - 10px)}}
+/* Papillons de passage */
+.papillon{--s:clamp(21px,2.200vw,30px);position:fixed;z-index:40;left:0;top:0;width:0;height:0;pointer-events:none;will-change:transform;filter:drop-shadow(2px 5px 3px rgba(50,48,26,.22))}
+.papillon>*{position:absolute;left:0;top:calc(var(--s)*-.5);width:calc(var(--s)*.8);height:var(--s);background:url(img/papillon.webp) 0 0/300% 100%;transform-origin:2% 50%}
+.papillon.sauge>i{background-position:50% 0}.papillon>b{left:calc(var(--s)*-.4);background-position:100% 0}
