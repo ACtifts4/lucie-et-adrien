@@ -77,7 +77,7 @@ const son = (n, force) => {
 
 /* ── Bande photomaton ── */
 const bande = () => (C.photomaton || ["", "", "", ""]).map(p => p ? el("img", { src: p, alt: "Lucie & Adrien" }) : el("div", { className: "mono", ariaHidden: "true" }, el("span", {}, "L ", el("i", { textContent: "&" }), " A")));
-$("cabine").append(...bande(), el("b", { className: "la", ariaHidden: "true" }, "L", el("i", { textContent: "&" }), "A"));
+$("cabine").append(...bande(), el("i", { className: "la", ariaHidden: "true" }));
 
 
 

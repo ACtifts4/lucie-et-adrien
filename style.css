@@ -444,7 +444,7 @@ html:not(.ferme) .sceau{top:52.500%}
 @media(max-width:760px){.mots .aide{font-size:14px;letter-spacing:.08em}}
 /* L'invitation : carton Canson epais, bords dechires a la main (le bas reste dans l'enveloppe) */
 .carte{background:none;box-shadow:none}
-.carte::before{content:"";position:absolute;inset:calc(var(--w)*-.0374) calc(var(--w)*-.0374) 0;background:url(img/carton-dore.webp?12) 50% 0/100% auto no-repeat}
+.carte::before{content:"";position:absolute;inset:calc(var(--w)*-.0374) calc(var(--w)*-.0374) 0;background:url(img/carton-dore.webp?13) 50% 0/100% auto no-repeat}
 /* Les deux enveloppes, fermee puis ouverte, dans le meme vert sauge */
 .dos{background:#7f8c6d}
 .mots,.mots .script,.mots .aide{color:#28331d}
@@ -737,9 +737,8 @@ box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 1px rgba(120,112,84,.34),.7px .7
 .cabine{--u:calc(var(--l)*var(--w));padding:calc(var(--u)*.055) calc(var(--u)*.055) calc(var(--u)*.34);gap:calc(var(--u)*.04)}
 .cabine::before{background-image:url(img/bande-blanche.webp)}
 .cabine>img,.cabine>.mono{box-shadow:none;filter:grayscale(1) sepia(.16) contrast(1.04)}
-/* Initiales : partout l'ecriture des prenoms, « & » droit comme entre Lucie et Adrien */
-.la{margin:0;font:400 1em/1 var(--script);white-space:nowrap;text-align:center}
-.la i{font:400 .5em/1 var(--serif);margin:0 .06em 0 .22em;vertical-align:.14em}
-.carte>.la{position:absolute;z-index:1;left:0;right:0;top:calc(var(--w)*.228);font-size:calc(var(--w)*.06);color:#7a5a1e}
+/* Initiales du carton et du photomaton : la meme ecriture que le sceau (img/initiales.webp?3) */
+.la{margin:0;aspect-ratio:900/244;background:currentColor;-webkit-mask:url(img/initiales.webp?3) 50%/100% 100% no-repeat;mask:url(img/initiales.webp?3) 50%/100% 100% no-repeat}
+.carte>.la{position:absolute;z-index:1;left:50%;top:calc(var(--w)*.2455);width:calc(var(--w)*.097);transform:translate(-50%,-50%);color:#7a5a1e}
 .ferme .carte>.la{visibility:hidden}
-.cabine>.la{position:absolute;left:0;right:0;bottom:calc(var(--u)*.058);width:auto;height:auto;aspect-ratio:auto;font-size:calc(var(--u)*.19);color:#5f7550;background:none;box-shadow:none;filter:none}
+.cabine>.la{position:absolute;left:50%;bottom:calc(var(--u)*.17);width:calc(var(--u)*.5);height:auto;aspect-ratio:900/244;transform:translate(-50%,50%);color:#5f7550;background:currentColor;box-shadow:none;border-radius:0;filter:none}
