@@ -247,3 +247,40 @@ const NB = "\u00a0", propre = n => {
 propre(document.body);
 new MutationObserver(L => L.forEach(m => m.addedNodes.forEach(propre))).observe(document.body, { childList: true, subtree: true });
 }
+
+/* ── Page de fin : quelques petales blancs et ivoire se detachent de la guirlande, a chaque arrivee ── */
+if (!matchMedia("(prefers-reduced-motion:reduce)").matches) {
+  const fin = document.querySelector("footer"), planche = new Image(), h = (a, b) => a + Math.random() * (b - a);
+  let enCours = false;
+  const pluie = () => {
+    if (enCours || !planche.naturalWidth) return; enCours = true;
+    const W = fin.clientWidth, H = fin.clientHeight, d = Math.min(devicePixelRatio || 1, 2), petit = W < 600;
+    const toile = Object.assign(document.createElement("canvas"), { className: "petales", width: W * d, height: H * d }), c = toile.getContext("2d");
+    fin.append(toile);
+    const haut = Math.min(190, Math.max(112, W * .125)) * .7, n = petit ? 34 : 64;
+    // Petit = plus loin : plus lent et plus pale
+    const L = Array.from({ length: n }, (_, i) => { const z = h(.55, 1); return {
+      x: (i * .618 % 1) * W, y: haut + h(-20, 20), z, t: z * (petit ? 38 : 50), v: z * h(62, 88), debut: i ? h(0, 7) : 0, k: Math.random() < .15 ? 5 : Math.floor(h(0, 5)),
+      rot: h(0, 6.28), vr: h(-.5, .5), ph: h(0, 6.28), bal: h(.7, 1.2), amp: h(16, 38), bat: h(.8, 1.7) } });
+    let avant = performance.now(), age = 0;
+    requestAnimationFrame(function image(t) {
+      const dt = Math.min(.05, Math.max(0, (t - avant) / 1000)); avant = t; age += dt;
+      c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, W, H);
+      let reste = false;
+      for (const p of L) {
+        const a = age - p.debut; if (a < 0) { reste = true; continue }
+        const o = a * p.bal + p.ph, y = p.y + p.v * a + Math.sin(o * 2) * 7; if (y > H) continue; reste = true;
+        c.save(); c.translate(p.x + (Math.sin(o) - Math.sin(p.ph)) * p.amp + a * 5, y); c.rotate(p.rot + p.vr * a + Math.cos(o) * .55);
+        c.scale(.28 + .72 * Math.abs(Math.cos(a * p.bat + p.ph)), 1);
+        c.globalAlpha = Math.min(1, a / .9, (H - y) / 90) * (.55 + .45 * p.z);
+        c.drawImage(planche, p.k * 200, 0, 200, 200, -p.t / 2, -p.t / 2, p.t, p.t); c.restore();
+      }
+      if (reste) requestAnimationFrame(image); else { toile.remove(); enCours = false }
+    });
+  };
+  // L'image n'est chargee qu'en approchant du bas
+  new IntersectionObserver(([x], o) => { if (x.isIntersecting) { planche.src = "img/petales.webp"; o.disconnect() } }, { rootMargin: "1200px" }).observe(fin);
+  let la = false; const carton = document.querySelector(".adieu");
+  new IntersectionObserver(([x]) => { la = x.isIntersecting; if (la) pluie() }, { threshold: .3 }).observe(carton);
+  planche.onload = () => { if (la) pluie() };
+}
