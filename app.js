@@ -58,7 +58,7 @@ document.querySelectorAll("[data-photo]").forEach(e => {
 /* ── Petit « ouin » de bébé quand on répond non ── */
 // Sons charges et decodes d'avance : ils partent a l'instant du clic
 const sons = {}, prets = {}; let ondes = null, joue = null;
-["ouin"].forEach(n => sons[n] = fetch(`img/${n}.mp3`).then(r => r.ok ? r.arrayBuffer() : null).catch(() => null));
+["ouin", "waf-vrai"].forEach(n => sons[n] = fetch(`img/${n}.mp3`).then(r => r.ok ? r.arrayBuffer() : null).catch(() => null));
 const preparer = () => {
   const Ctx = window.AudioContext || window.webkitAudioContext;
   if (!ondes && Ctx) {
@@ -77,7 +77,7 @@ const son = (n, force) => {
 
 /* ── Bande photomaton ── */
 const bande = () => (C.photomaton || ["", "", "", ""]).map(p => p ? el("img", { src: p, alt: "Lucie & Adrien" }) : el("div", { className: "mono", ariaHidden: "true" }, el("span", {}, "L ", el("i", { textContent: "&" }), " A")));
-$("cabine").append(...bande());
+$("cabine").append(...bande(), el("b", { className: "la", ariaHidden: "true" }, "L", el("i", { textContent: "&" }), "A"));
 
 
 
@@ -208,10 +208,11 @@ function coeurs(bouton) {
 
 /* ── Mouvement : chaque élément se pose quand il arrive à l'écran ── */
 /* ── Le King Charles caché sous le saule ── */
-let niche; $("toutou").addEventListener("click", e => {
-  // A chaque appui : il sort (ou refretille) et « Waf ! » s'affiche au meme moment
+let niche, voix; $("toutou").addEventListener("click", e => {
+  // A chaque appui : il sort (ou refretille), aboie (vrai petit chien, domaine public) et « Waf ! » s'affiche au meme moment
   const t = e.currentTarget, dehors = t.classList.contains("sorti"); clearTimeout(niche);
   if (dehors) { t.classList.remove("sorti"); t.style.transition = "none"; t.offsetWidth; t.classList.add("sorti"); t.offsetWidth; t.style.transition = "" } else t.classList.add("sorti");
+  clearTimeout(voix); voix = setTimeout(() => son("waf-vrai", .45), dehors ? 60 : 480);
   niche = setTimeout(() => t.classList.remove("sorti"), 4500);
 });
 
