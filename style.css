@@ -713,3 +713,10 @@ box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 1px rgba(120,112,84,.34),.7px .7
 .petit img{filter:drop-shadow(1px 2px 1.500px rgba(32,34,18,.42)) drop-shadow(4px 9px 6px rgba(32,34,18,.36)) drop-shadow(9px 20px 16px rgba(32,34,18,.40))}
 /* Photomaton : ombre plus sombre dessous, accordee au Save the date */
 .cabine{box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 1px rgba(120,112,84,.34),.7px .7px 0 #f1eee4,1.4px 1.4px 0 #dcd7c7,2.1px 2.1px 0 #bdb59e,3px 4px 3px rgba(26,28,14,.55),8px 12px 10px rgba(26,28,14,.46),14px 24px 22px -2px rgba(26,28,14,.50)}
+/* Du programme a la nuit : l'ivoire se fond doucement dans le vert, sans ligne */
+.dormir::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:0;height:clamp(230px,30vw,340px);pointer-events:none;background:#f8f2e3 url(img/canson-ivoire.webp) 0 0/300px;
+-webkit-mask-image:linear-gradient(#000 0,rgba(0,0,0,.92) 14%,rgba(0,0,0,.7) 34%,rgba(0,0,0,.36) 60%,rgba(0,0,0,.1) 84%,#0000);mask-image:linear-gradient(#000 0,rgba(0,0,0,.92) 14%,rgba(0,0,0,.7) 34%,rgba(0,0,0,.36) 60%,rgba(0,0,0,.1) 84%,#0000)}
+/* Programme : tout se pose plus vite */
+.jour li.pose{transition-duration:.65s}
+.jour li:nth-child(2){transition-delay:.08s}.jour li:nth-child(3){transition-delay:.16s}.jour li:nth-child(4){transition-delay:.12s}.jour li:nth-child(5){transition-delay:.2s}
+@media(max-width:760px){.jour li:nth-child(2),.jour li:nth-child(4){transition-delay:0s}.jour li:nth-child(3),.jour li:nth-child(5){transition-delay:.08s}}

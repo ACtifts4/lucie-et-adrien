@@ -288,7 +288,7 @@ if (!matchMedia("(prefers-reduced-motion:reduce)").matches) {
   planche.onload = () => { if (la) pluie() };
 }
 
-/* ── Papillons : une envolee au clic sur l'enveloppe, un sur le programme. Ils traversent l'ecran et disparaissent ── */
+/* ── Papillons : une envolee au clic sur l'enveloppe. Ils traversent l'ecran et disparaissent ── */
 if (!matchMedia("(prefers-reduced-motion:reduce)").matches) {
   const h = (a, b) => a + Math.random() * (b - a);
   // P = quatre points du trajet, en fraction de l'ecran
@@ -315,6 +315,4 @@ if (!matchMedia("(prefers-reduced-motion:reduce)").matches) {
       vole([[x, y], [x + (a - x) * .2 + h(-.12, .12), y - .12], [x + (a - x) * .6 + h(-.1, .1), y + (b - y) * .55 + .1], [a, b]], { sorte: i % 2, duree: h(1.5, 1.75), attente: i * .03 }));
   };
   if (document.documentElement.classList.contains("ferme")) new MutationObserver((_, o) => { if (!document.documentElement.classList.contains("ferme")) { o.disconnect(); envol() } }).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
-  let dernier = -1e6;
-  new IntersectionObserver(([x]) => { if (x.isIntersecting && performance.now() - dernier > 12000) { dernier = performance.now(); vole([[-.12, .62], [.35, .2], [.6, .75], [1.12, .22]], { sorte: Math.random() < .5 ? 1 : 0, duree: 5.2, attente: .3 }) } }, { rootMargin: "-35% 0px -35% 0px" }).observe(document.getElementById("programme"));
 }
