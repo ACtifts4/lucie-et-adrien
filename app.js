@@ -58,7 +58,7 @@ document.querySelectorAll("[data-photo]").forEach(e => {
 /* ── Petit « ouin » de bébé quand on répond non ── */
 // Sons charges et decodes d'avance : ils partent a l'instant du clic
 const sons = {}, prets = {}; let ondes = null, joue = null;
-["yeah", "ouin"].forEach(n => sons[n] = fetch(`img/${n}.mp3`).then(r => r.ok ? r.arrayBuffer() : null).catch(() => null));
+["ouin"].forEach(n => sons[n] = fetch(`img/${n}.mp3`).then(r => r.ok ? r.arrayBuffer() : null).catch(() => null));
 const preparer = () => {
   const Ctx = window.AudioContext || window.webkitAudioContext;
   if (!ondes && Ctx) {
@@ -124,7 +124,7 @@ function ajouter(focus) {
   bloc.q = { nom: nom.parentNode, vient, dort };
   ote.addEventListener("click", () => { bloc.remove(); ranger(); $("ajout").focus() });
   bloc.addEventListener("input", e => { faute(e.target.closest(".faux"), ""); suite.hidden = val(vient) === "Non"; total() });
-  vient.addEventListener("change", e => { if (e.target.value === "Oui") { son("yeah", .8); coeurs(e.target.parentNode) } else son("ouin", .6); });
+  vient.addEventListener("change", e => { if (e.target.value === "Oui") { try { joue?.stop() } catch { } coeurs(e.target.parentNode) } else son("ouin", .6); });
   gens.append(bloc); ranger(); if (focus) nom.focus();
 }
 function ranger() {
