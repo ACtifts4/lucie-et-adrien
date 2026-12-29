@@ -627,15 +627,6 @@ html:not(.ferme):not(.vu) :is(.rabat,.ext,.rabat .int){animation-duration:1.600s
 @keyframes surgit{0%{opacity:0;transform:scale(.35) rotate(-10deg)}30%{opacity:1}55%{transform:scale(1.09) rotate(3deg)}78%{transform:scale(.97) rotate(-1deg)}100%{transform:none}}
 @keyframes etiquette{0%{transform:none}7%{transform:rotate(-15deg)}17%{transform:rotate(13deg)}28%{transform:rotate(-10deg)}39%{transform:rotate(7deg)}50%{transform:rotate(-4deg)}60%{transform:rotate(1.800deg)}70%,100%{transform:none}}
 @media(prefers-reduced-motion:reduce){.cle.la svg,.cle.la .etq{animation:none}}
-/* Pancarte suspendue au feuillage */
-.pancarte{position:absolute;z-index:3;pointer-events:none;width:15.500svh;left:50%;top:7.200svh;margin-left:-7.750svh;transform-origin:50% -60svh;animation:pend 1.900s cubic-bezier(.2,.9,.3,1) 2.300s both}
-.pancarte svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 1px 1px rgba(50,42,24,.35)) drop-shadow(0 6px 8px rgba(50,42,24,.28))}
-.pancarte .fond{fill:#fffdf5}.pancarte .gr{font:400 74px var(--script);fill:#3f4d30}.pancarte .pe{font:400 24px var(--serif);letter-spacing:6px;fill:#8a6420}
-.ferme .pancarte{visibility:hidden;animation:none}.vu .pancarte{animation-delay:.6s}
-@keyframes pend{0%{transform:translateY(-32svh)}62%{transform:translateY(0) rotate(.8deg)}82%{transform:rotate(-.4deg)}100%{transform:none}}
-@media(min-aspect-ratio:3/5){.pancarte{width:min(19vw,17svh);margin-left:0;left:79.500%;top:11svh}}
-@media(min-aspect-ratio:1/1){.pancarte{width:21svh;left:calc(50% + var(--w)*.49);top:7svh}}
-@media(prefers-reduced-motion:reduce){.pancarte{animation:none}}
 /* Textes : lignes equilibrees, jamais un mot ou un signe seul */
 p,li,label,legend,small,h3{text-wrap:pretty}
 .jour p,.fil p,.dormir p,.lieu p,.rsvp>p,.recit,.adieu p,h2,h3,legend{text-wrap:balance}
