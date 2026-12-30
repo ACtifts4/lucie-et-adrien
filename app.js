@@ -6,9 +6,11 @@ const el = (n, p = {}, ...k) => { const e = Object.assign(document.createElement
 let vue = false; try { vue = sessionStorage.getItem("ouverte") === "1" } catch (e) {}
 const ouvrir = () => { racine.classList.remove("ferme"); document.getElementById("ouvrir").disabled = true; try { sessionStorage.setItem("ouverte", "1") } catch (e) {} };
 // Le sceau cede, le rabat pivote, la vue recule, puis l'invitation monte (tout est regle dans style.css)
-const deplier = () => { if (racine.classList.contains("ferme")) ouvrir() };
+const deplier = () => { if (racine.classList.contains("ferme") && !racine.classList.contains("attend")) ouvrir() };
+// L'enveloppe n'apparait qu'entiere : poche, rabat et sceau prets a etre peints, puis le voile sauge s'efface (delai de secours dans index.html)
+Promise.all([...document.querySelectorAll(".env .poche, .env .ext > img, .env .sceau img")].map(i => i.decode().catch(() => {}))).then(() => setTimeout(() => racine.classList.remove("attend"), 60));
 document.getElementById("pli").addEventListener("click", deplier);
-if (vue || location.hash.length > 1) { racine.classList.add("vu"); ouvrir(); if (location.hash.length > 1) document.querySelector(location.hash.replace(/[^#\w-]/g, ""))?.scrollIntoView() }
+if (vue || location.hash.length > 1) { racine.classList.add("vu"); racine.classList.remove("attend"); ouvrir(); if (location.hash.length > 1) document.querySelector(location.hash.replace(/[^#\w-]/g, ""))?.scrollIntoView() }
 
 /* ── Prénom de l'invité : ajoutez ?pour=Camille+et+Paul à la fin du lien ── */
 const invite = (new URLSearchParams(location.search).get("pour") || "").normalize("NFC").replace(/[^\p{L}\p{M}\s'’&,.-]/gu, "").replace(/\s+/g, " ").trim().slice(0, 40);
@@ -216,7 +218,7 @@ let niche, voix; $("toutou").addEventListener("click", e => {
   niche = setTimeout(() => t.classList.remove("sorti"), 4500);
 });
 
-const poses = document.querySelectorAll(".recit,.jour li,.cadres .cadre,.lieu>div,.adieu");
+const poses = document.querySelectorAll(".recit,.jour li,.cadres .cadre,.lieu>div");
 const pose = new IntersectionObserver(L => L.forEach(x => { if (x.isIntersecting) { x.target.classList.add("la"); pose.unobserve(x.target) } }), { threshold: .15 });
 poses.forEach(e => { e.classList.add("pose"); pose.observe(e) });
 // La cle surgit quand on la voit vraiment, et recommence a chaque passage

@@ -677,6 +677,10 @@ footer::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:-1px;h
 .pli{--bas-sceau:calc(max(102vw,190svh/var(--E,1))*var(--E,1)*.031)}
 .ferme .sceau{transform:translateY(calc(var(--w)*.031)) scale(calc(.16667*(.55 + .45*var(--E,1))),calc(.16667*(.55 + .45*var(--E,1))/var(--E,1)))}
 .halo,.cachet,.hero .mots{translate:0 var(--bas-sceau)}
+/* Chargement : un voile sauge uni cache l'enveloppe tant qu'elle n'est pas entiere, pour ne jamais voir a travers */
+.pli::before{content:"";position:absolute;inset:0;background:#82906c;opacity:0;pointer-events:none;transition:opacity .45s ease-in}
+.attend .pli::before{opacity:1;transition:none}.vu .pli::before{content:none}
+.attend .halo,.attend .hero .mots{opacity:0}
 /* Photomaton : bande de papier blanc epais. Tranche visible a droite et en bas, photos en creux, ombre qui se decolle vers le bas */
 .cabine{border-radius:1.5px;background:linear-gradient(100deg,rgba(255,255,255,.9),rgba(255,255,255,0) 22% 74%,rgba(120,112,84,.13)),#fdfdfb;
 box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 1px rgba(120,112,84,.28),.7px .7px 0 #f1eee4,1.4px 1.4px 0 #dcd7c7,2.1px 2.1px 0 #c3bca7,3px 4px 4px rgba(38,40,22,.42),7px 14px 16px -3px rgba(38,40,22,.42),12px 26px 30px -10px rgba(38,40,22,.4)}
