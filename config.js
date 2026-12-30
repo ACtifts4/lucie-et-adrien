@@ -31,5 +31,5 @@ window.MARIAGE = {
   repondreAvant: "30 mai 2028",
 
   // Adresse de votre Google Sheet (voir LISEZ-MOI.md, étape 1)
-  reponses: ""
+  reponses: "https://script.google.com/macros/s/AKfycbwXV1l8fijCR_wjIMb9X5xAGZKdBA6MVF6lDusstZarQ7lqAXsVcwum1sXqhE56MxfX/exec"
 };
