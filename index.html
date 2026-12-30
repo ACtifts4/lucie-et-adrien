@@ -9,8 +9,8 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Mariage de Lucie &amp; Adrien">
 <meta property="og:description" content="Vous êtes invités ! La date, le lieu et votre réponse, tout est ici.">
-<meta property="og:url" content="https://lucie-et-adrien.github.io/">
-<meta property="og:image" content="https://lucie-et-adrien.github.io/img/partage.jpg">
+<meta property="og:url" content="https://actifts4.github.io/lucie-et-adrien/">
+<meta property="og:image" content="https://actifts4.github.io/lucie-et-adrien/img/partage.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#f6f5f0">
@@ -22,7 +22,7 @@
 <link rel="preload" as="image" href="img/env-rabat.webp?2">
 <link rel="preload" as="image" href="img/sceau.webp?4">
 <link rel="preload" as="image" href="img/carton-dore.webp?13">
-<link rel="stylesheet" href="style.css?40">
+<link rel="stylesheet" href="style.css?41">
 <script>
 // Enveloppe fermee : la meme que l'ouverte, vue de tout pres (--S : grossissement qui remplit l'ecran ; --E : enveloppe plus haute sur ecran vertical, pour la voir de plus loin)
 (r=>{const z=()=>{const E=innerHeight>innerWidth?innerWidth<761?1.45:1.2:1;r.style.setProperty("--E",E);r.style.setProperty("--S",(Math.max(innerWidth*1.02,innerHeight*1.9/E)/(innerWidth<761?Math.min(innerWidth*.9,innerHeight*.57,620):innerWidth>innerHeight?Math.min(innerWidth*.46,innerHeight*.57,620):Math.min(innerWidth*.66,innerHeight*.5,560))).toFixed(4))};r.classList.add("ferme","attend");setTimeout(()=>r.classList.remove("attend"),15000);z();addEventListener("resize",()=>r.classList.contains("ferme")&&z())})(document.documentElement)
@@ -137,12 +137,25 @@
   <div class="lettre">
     <form id="form" novalidate>
       <h2 id="tRsvp" class="script">Serez-vous des nôtres ?</h2>
-      <p class="chapo"><span>On espère très fort que oui !</span> <span>Une seule réponse suffit pour toute la maison.</span> <span id="avant"></span></p>
-      <div id="gens"></div>
-      <button type="button" class="ajout" id="ajout">Ajouter une personne</button>
+      <p class="chapo"><span>On espère très fort que oui !</span> <span>Une seule réponse suffit pour toute la famille.</span> <span id="avant"></span></p>
+      <div class="etape">
+        <h3>1. Qui vient ?</h3>
+        <p class="aide-q">Commencez par vous, puis ajoutez les personnes de votre famille.</p>
+        <div id="gens"></div>
+        <button type="button" class="ajout plus" id="ajout">+ Ajouter une personne</button>
+      </div>
+      <div class="etape" id="sejour">
+        <h3>2. L’arrivée et la nuit</h3>
+        <div id="nuit"></div>
+        <p class="total" id="total" aria-live="polite" hidden></p>
+      </div>
+      <div class="etape" id="table">
+        <h3>3. À table <small>facultatif</small></h3>
+        <p class="aide-q">Un régime ou une allergie ? Sinon, passez à la suite.</p>
+        <div id="regimes"></div>
+      </div>
       <label class="champ" for="mot">Un petit mot pour nous <small>facultatif</small><textarea id="mot" rows="3" maxlength="1000"></textarea></label>
       <div class="miel" aria-hidden="true"><label>Ne pas remplir<input id="site" tabindex="-1" autocomplete="off"></label></div>
-      <p class="total" id="total" aria-live="polite" hidden></p>
       <p class="erreur" id="erreur" role="alert" hidden></p>
       <button class="envoi" id="envoi" type="submit">Envoyer notre réponse</button>
       <p class="prive">Vos réponses, allergies comprises, servent uniquement à organiser le mariage.</p>
@@ -169,6 +182,6 @@
 </footer>
 
 <script src="config.js?8"></script>
-<script src="app.js?21"></script>
+<script src="app.js?22"></script>
 </body>
 </html>

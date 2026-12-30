@@ -108,37 +108,50 @@ function question(texte, type, nom, choix, deux) {
     el("div", { className: "choix" + (deux ? " deux" : "") }, ...choix.map(([v, t], i) =>
       el("label", {}, el("input", { type, name: nom, value: v, id: `${nom}-${i}` }), el("span", { textContent: t })))));
 }
+const val = q => q.querySelector("input:checked")?.value || "";
+/* 2. L'arrivée et la nuit : une seule fois pour toute la famille. Si une partie seulement dort sur place, on décoche des prénoms */
+const arrive = question("Vous arrivez quel jour\u00a0?", "radio", "arrive", [["Samedi", "Le samedi, jour J"], ["Vendredi", "Dès le vendredi"]], true);
+arrive.querySelector("input").checked = true;
+const dort = question("Vous dormez sur place\u00a0?", "radio", "dort", [["Oui", `Oui (${C.prixNuit} € par personne)`], ["Non", "Non"]], true);
+const lits = el("div", { className: "choix" }), qui = el("fieldset", { className: "q", id: "qui", hidden: true }, el("legend", { textContent: "Qui dort sur place\u00a0?" }), el("small", { className: "aide-q", textContent: "Touchez un prénom pour l’enlever ou le remettre." }), lits);
+$("nuit").append(arrive, dort, qui);
+/* 1. Une fiche courte par personne : le nom, puis oui ou non. Sa ligne « à table » et son prénom pour la nuit suivent tout seuls */
 function ajouter(focus) {
   const k = "p" + (++n), nom = el("input", { id: k + "-nom", autocomplete: n === 1 ? "name" : "off", maxLength: 100 });
-  const vient = question("Vous venez\u00a0?", "radio", k + "-vient", [["Oui", "Oui, avec joie"], ["Non", "Non, j’ai mieux à faire"]], true);
-  const dort = question("Vous dormez sur place\u00a0?", "radio", k + "-dort", [["Oui", `Oui (${C.prixNuit} € la nuit)`], ["Non", "Non"]], true);
-  const arrive = question("Vous arrivez quel jour\u00a0?", "radio", k + "-arrive", [["Samedi", "Le samedi, jour J"], ["Vendredi", "Dès le vendredi"]], true);
-  arrive.querySelector("input").checked = true;
-  arrive.append(el("small", { className: "aide-q", textContent: "Arriver la veille, c’est possible : il suffit de nous le préciser ici." }));
-  const regime = question("Un régime alimentaire particulier\u00a0?", "checkbox", k + "-regime", REG.map(r => [r, r]));
+  const vient = question("", "radio", k + "-vient", [["Oui", "Oui, avec joie"], ["Non", "Non, j’ai mieux à faire"]], true);
+  const ote = el("button", { type: "button", textContent: "Retirer" }), tete = el("span");
+  const bloc = el("fieldset", { className: "pers" }, el("legend", {}, tete, ote), el("label", { className: "champ" }, "Prénom et nom", nom), vient);
+  const coche = el("input", { type: "checkbox", id: k + "-lit", checked: true }), pre = el("span");
+  const regime = question("", "checkbox", k + "-regime", REG.map(r => [r, r]));
   const all = el("input", { id: k + "-all", maxLength: 300, placeholder: "Arachides, fruits de mer…" });
-  const suite = el("div", {}, arrive, dort, regime, el("label", { className: "champ" }, "Allergies ou autres précisions", all));
-  const ote = el("button", { type: "button", textContent: "Retirer" });
-  const tete = el("span");
-  const bloc = el("fieldset", { className: "pers" }, el("legend", {}, tete, ote), el("label", { className: "champ" }, "Prénom et nom", nom), vient, suite);
-  const val = q => q.querySelector("input:checked")?.value || "";
-  bloc.lire = () => { const v = val(vient) === "Oui"; return { nom: nom.value.trim(), vient: val(vient), arrive: v ? val(arrive) : "", dort: v ? val(dort) : "", regime: v ? [...regime.querySelectorAll(":checked")].map(i => i.value).join(", ") : "", allergies: v ? all.value.trim() : "" } };
-  bloc.q = { nom: nom.parentNode, vient, dort };
-  ote.addEventListener("click", () => { bloc.remove(); ranger(); $("ajout").focus() });
-  bloc.addEventListener("input", e => { faute(e.target.closest(".faux"), ""); suite.hidden = val(vient) === "Non"; total() });
+  bloc.lit = el("label", {}, coche, pre);
+  bloc.table = el("div", { className: "convive" }, regime, el("label", { className: "champ" }, "Allergies ou autres précisions", all));
+  bloc.vient = () => val(vient) !== "Non";
+  bloc.vide = () => !nom.value.trim() && !val(vient);
+  bloc.nommer = (i, seul) => {
+    const t = nom.value.trim(), p = t.split(/\s+/)[0] || (i ? `Personne ${i + 1}` : "Vous");
+    tete.textContent = i ? `Personne ${i + 1}` : "Vous";
+    vient.querySelector("legend").textContent = i ? `${t ? p : "Cette personne"} vient\u00a0?` : "Vous venez\u00a0?";
+    regime.querySelector("legend").textContent = seul ? "Un régime alimentaire particulier\u00a0?" : t || p;
+    pre.textContent = p;
+  };
+  bloc.lire = () => { const v = val(vient) === "Oui", d = val(dort); return { nom: nom.value.trim(), vient: val(vient), arrive: v ? val(arrive) : "", dort: v ? (d === "Oui" && !qui.hidden && !coche.checked ? "Non" : d) : "", regime: v ? [...regime.querySelectorAll(":checked")].map(i => i.value).join(", ") : "", allergies: v ? all.value.trim() : "" } };
+  bloc.q = { nom: nom.parentNode, vient };
+  ote.addEventListener("click", () => { retirer(bloc); ranger(); $("ajout").focus() });
   vient.addEventListener("change", e => { if (e.target.value === "Oui") { try { joue?.stop() } catch { } coeurs(e.target.parentNode) } else son("ouin", .6); });
-  gens.append(bloc); ranger(); if (focus) nom.focus();
+  gens.append(bloc); lits.append(bloc.lit); $("regimes").append(bloc.table); ranger(); if (focus) nom.focus();
 }
+function retirer(b) { b.lit.remove(); b.table.remove(); b.remove() }
 function ranger() {
-  const L = [...gens.children];
-  L.forEach((b, i) => { b.querySelector("legend span").textContent = i ? `Personne ${i + 1}` : "Vous"; b.querySelector("legend button").hidden = L.length < 2 });
-  total();
-}
-function total() {
-  const d = [...gens.children].map(b => b.lire()).filter(p => p.dort === "Oui").length;
+  const L = [...gens.children], V = L.filter(b => b.vient());
+  L.forEach((b, i) => { b.nommer(i, V.length < 2); b.querySelector("legend button").hidden = !i; b.lit.hidden = b.table.hidden = !b.vient() });
+  $("sejour").hidden = $("table").hidden = !V.length;
+  qui.hidden = V.length < 2 || val(dort) !== "Oui";
+  const d = L.map(b => b.lire()).filter(p => p.dort === "Oui").length;
   $("total").hidden = !d;
   $("total").textContent = d ? `${d} personne${d > 1 ? "s" : ""} sur place : ${d * C.prixNuit} € pour la nuit de samedi à dimanche.` : "";
 }
+$("form").addEventListener("input", e => { faute(e.target.closest(".faux"), ""); ranger() });
 function faute(q, texte) {
   if (!q) return; q.classList.toggle("faux", !!texte); q.querySelector(".msg")?.remove();
   q.querySelectorAll("input").forEach(i => texte ? i.setAttribute("aria-invalid", "true") : i.removeAttribute("aria-invalid"));
@@ -151,11 +164,14 @@ ajouter();
 $("form").addEventListener("submit", async e => {
   e.preventDefault(); erreur("");
   if ($("site").value) return;
+  [...gens.children].forEach((b, i) => { if (i && b.vide()) retirer(b) }); ranger(); // fiche ajoutee puis laissee vide : on l'oublie
   const blocs = [...gens.children], personnes = blocs.map(b => b.lire()); let premier;
   blocs.forEach((b, i) => {
-    const p = personnes[i], v = [["nom", !p.nom, "Écrivez le prénom et le nom."], ["vient", !p.vient, "Choisissez oui ou non."], ["dort", p.vient === "Oui" && !p.dort, "Choisissez oui ou non."]];
+    const p = personnes[i], v = [["nom", !p.nom, "Écrivez le prénom et le nom."], ["vient", !p.vient, "Choisissez oui ou non."]];
     v.forEach(([c, ko, t]) => { faute(b.q[c], ko ? t : ""); if (ko) premier ||= b.q[c].querySelector("input") });
   });
+  const lit = personnes.some(p => p.vient === "Oui") && !val(dort);
+  faute(dort, lit ? "Choisissez oui ou non." : ""); if (lit) premier ||= dort.querySelector("input");
   if (premier) { premier.focus(); return }
   if (!C.reponses) { erreur("Aperçu du site : l’envoi n’est pas encore activé, votre réponse n’a pas été enregistrée."); return }
   const b = $("envoi"), t = b.textContent; b.disabled = true; b.textContent = "Envoi en cours…";
